@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
 import type { CorePage } from '../lib/page';
+import type { Mode } from '../types';
 import { Dashicon } from './ui';
 
 // WordPress's own Cancel and Replace links, in the top bar. With serious findings, Replace
@@ -9,9 +10,11 @@ import { Dashicon } from './ui';
 export default function Actions( {
 	page,
 	serious,
+	mode = 'upload',
 }: {
 	page: CorePage;
 	serious: number;
+	mode?: Mode;
 } ) {
 	const [ armed, setArmed ] = useState( false );
 	const timer = useRef< number >( 0 );
@@ -46,26 +49,38 @@ export default function Actions( {
 					}
 				>
 					{ armed && <Dashicon name="warning" /> }
-					{ armed
-						? __( 'Click again to replace anyway', 'patchmark' )
-						: replace.label ||
-							__( 'Replace current with uploaded', 'patchmark' ) }
+					{ armed && mode === 'update'
+						? __( 'Click again to update anyway', 'patchmark' )
+						: armed
+							? __( 'Click again to replace anyway', 'patchmark' )
+							: replace.label ||
+								__(
+									'Replace current with uploaded',
+									'patchmark'
+								) }
 				</a>
 			) : (
-				<button
-					type="button"
-					className="button button-primary"
-					disabled
-				>
-					{ __( 'Can’t replace', 'patchmark' ) }
-				</button>
+				mode === 'upload' && (
+					<button
+						type="button"
+						className="button button-primary"
+						disabled
+					>
+						{ __( 'Can’t replace', 'patchmark' ) }
+					</button>
+				)
 			) }
 			{ serious > 0 && (
 				<span id="pmk-replace-hint" className="screen-reader-text">
-					{ __(
-						'There are serious findings. Replacing takes a second click.',
-						'patchmark'
-					) }
+					{ mode === 'update'
+						? __(
+								'There are serious findings. Updating takes a second click.',
+								'patchmark'
+							)
+						: __(
+								'There are serious findings. Replacing takes a second click.',
+								'patchmark'
+							) }
 				</span>
 			) }
 		</div>

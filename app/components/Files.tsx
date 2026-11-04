@@ -4,7 +4,6 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import type { Target } from '../App';
 import { diffLines, stats, type DiffStats } from '../lib/diff';
 import { num } from '../lib/format';
-import { buildPatch } from '../lib/patch';
 import type { FileEntry, Report, Status } from '../types';
 import DiffView, { type ViewMode } from './DiffView';
 import { Dashicon, Empty, STATUS_LABELS, StatusBadge } from './ui';
@@ -201,21 +200,6 @@ export default function Files( {
 			return next;
 		} );
 
-	const downloadPatch = () => {
-		const text = buildPatch( files );
-		const url = URL.createObjectURL(
-			new Blob( [ text ], { type: 'text/x-diff' } )
-		);
-		const a = document.createElement( 'a' );
-		const { folder, oldVersion, newVersion } = report.plugin;
-		a.href = url;
-		a.download = `${ folder }-${ oldVersion || 'installed' }-to-${ newVersion || 'uploaded' }.patch`;
-		document.body.appendChild( a );
-		a.click();
-		a.remove();
-		window.setTimeout( () => URL.revokeObjectURL( url ), 1000 );
-	};
-
 	if ( files.length === 0 ) {
 		return (
 			<Empty
@@ -314,18 +298,6 @@ export default function Files( {
 						</button>
 					) ) }
 				</div>
-				<button
-					type="button"
-					className="button"
-					onClick={ downloadPatch }
-					title={ __(
-						'Download the text changes as a patch for git apply',
-						'patchmark'
-					) }
-				>
-					<Dashicon name="download" />
-					{ __( '.patch', 'patchmark' ) }
-				</button>
 			</div>
 
 			<div className="pmk-browser">

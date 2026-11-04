@@ -1,0 +1,1508 @@
+# Copyright (C) 2026 CC Software
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Patchmark 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/ClearanceClarence-Software/Patchmark/issues\n"
+"POT-Creation-Date: 2026-11-04T13:30:01+00:00\n"
+"PO-Revision-Date: 2026-11-04 15:00+0000\n"
+"Last-Translator: ClearanceClarence\n"
+"Language-Team: Norwegian (Bokmål)\n"
+"Language: nb_NO\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: patchmark\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: patchmark.php src/Screen.php:40 src/Screen.php:41 src/Screen.php:142
+msgid "Patchmark"
+msgstr "Patchmark"
+
+#. Plugin URI of the plugin
+#: patchmark.php
+msgid "https://github.com/ClearanceClarence-Software/Patchmark"
+msgstr "https://github.com/ClearanceClarence-Software/Patchmark"
+
+#. Description of the plugin
+#: patchmark.php
+msgid ""
+"See exactly what a plugin or theme zip, or an update from WordPress.org, "
+"changes before it replaces the installed copy, and check installed plugins "
+"against WordPress.org."
+msgstr ""
+"Se nøyaktig hva en zip-fil for en utvidelse eller et tema, eller en "
+"oppdatering fra WordPress.org, endrer før den erstatter den installerte "
+"kopien, og sjekk installerte utvidelser mot WordPress.org."
+
+#. Author of the plugin
+#: patchmark.php
+msgid "CC Software"
+msgstr "CC Software"
+
+#. Author URI of the plugin
+#: patchmark.php
+msgid "https://github.com/ClearanceClarence-Software"
+msgstr "https://github.com/ClearanceClarence-Software"
+
+#: src/Integrity.php:36 src/Remote.php:150
+msgid "That plugin is not installed."
+msgstr "Den utvidelsen er ikke installert."
+
+#: src/Integrity.php:57
+msgid ""
+"Not on WordPress.org, or WordPress.org has no checksums for this version."
+msgstr ""
+"Finnes ikke på WordPress.org, eller WordPress.org har ingen kontrollsummer "
+"for denne versjonen."
+
+#: src/Remote.php:52
+msgid ""
+"Patchmark needs direct access to the file system to unpack the download. "
+"Upload the zip on Plugins › Add New instead; the review is shown there too."
+msgstr ""
+"Patchmark trenger direkte tilgang til filsystemet for å pakke ut "
+"nedlastingen. Last heller opp zip-filen under Utvidelser › Legg til ny; "
+"gjennomgangen vises der også."
+
+#: src/Remote.php:57
+msgid "Could not create a temporary folder."
+msgstr "Kunne ikke opprette en midlertidig mappe."
+
+#. translators: %d: HTTP status code.
+#: src/Remote.php:122
+#, php-format
+msgid "WordPress.org answered with HTTP %d."
+msgstr "WordPress.org svarte med HTTP %d."
+
+#: src/Remote.php:157
+msgid ""
+"WordPress has not found an update for this plugin. Check for updates on "
+"Dashboard › Updates and try again."
+msgstr ""
+"WordPress har ikke funnet noen oppdatering for denne utvidelsen. Se etter "
+"oppdateringer under Kontrollpanel › Oppdateringer og prøv igjen."
+
+#. translators: %s: version.
+#: src/Remote.php:170
+#, php-format
+msgid ""
+"WordPress.org has no copy of version %s of this plugin, so there is nothing "
+"to compare with. Plugins from elsewhere can only be checked by uploading "
+"their zip."
+msgstr ""
+"WordPress.org har ingen kopi av versjon %s av denne utvidelsen, så det "
+"finnes ingenting å sammenligne med. Utvidelser fra andre steder kan bare "
+"sjekkes ved å laste opp zip-filen deres."
+
+#: src/Report.php:158
+msgid "WordPress.org"
+msgstr "WordPress.org"
+
+#: src/Report.php:159 src/Report.php:164 src/Report.php:169
+#: build/index.js:4029
+msgid "Installed"
+msgstr "Installert"
+
+#: src/Report.php:165
+msgid "Update"
+msgstr "Oppdatering"
+
+#: src/Report.php:170 build/index.js:4030
+msgid "Uploaded"
+msgstr "Opplastet"
+
+#: src/Report.php:216
+msgid "Theme name"
+msgstr "Temanavn"
+
+#: src/Report.php:216
+msgid "Plugin name"
+msgstr "Navn på utvidelse"
+
+#: src/Report.php:217
+msgid "Version"
+msgstr "Versjon"
+
+#: src/Report.php:218
+msgid "Author"
+msgstr "Forfatter"
+
+#: src/Report.php:219
+msgid "Requires WordPress"
+msgstr "Krever WordPress"
+
+#: src/Report.php:220
+msgid "Requires PHP"
+msgstr "Krever PHP"
+
+#: src/Report.php:224
+msgid "Parent theme"
+msgstr "Foreldretema"
+
+#: src/Report.php:225 src/Report.php:233
+msgid "Description"
+msgstr "Beskrivelse"
+
+#: src/Report.php:226
+msgid "Theme URI"
+msgstr "Theme URI"
+
+#: src/Report.php:227 src/Report.php:235 src/Review.php:314
+msgid "Author URI"
+msgstr "Author URI"
+
+#: src/Report.php:228 src/Report.php:236
+msgid "Update URI"
+msgstr "Update URI"
+
+#: src/Report.php:229 src/Report.php:237
+msgid "Text domain"
+msgstr "Tekstdomene"
+
+#: src/Report.php:234 src/Review.php:313
+msgid "Plugin URI"
+msgstr "Plugin URI"
+
+#: src/Report.php:238
+msgid "Requires plugins"
+msgstr "Krever utvidelser"
+
+#: src/Report.php:239
+msgid "Network only"
+msgstr "Kun for nettverk"
+
+#: src/Report.php:248 src/Report.php:249
+msgid "Yes"
+msgstr "Ja"
+
+#: src/Report.php:248 src/Report.php:249
+msgid "No"
+msgstr "Nei"
+
+#. translators: 1: uploaded version, 2: installed version.
+#: src/Review.php:258
+#, php-format
+msgid "This is an older version (%1$s) than the one installed (%2$s)"
+msgstr "Dette er en eldre versjon (%1$s) enn den som er installert (%2$s)"
+
+#: src/Review.php:259
+msgid ""
+"Database changes made by the newer version are not undone. Check the "
+"changelog below for what you give up."
+msgstr ""
+"Databaseendringer gjort av den nyere versjonen blir ikke tilbakestilt. Se "
+"endringsloggen nedenfor for hva du går glipp av."
+
+#. translators: %s: version.
+#: src/Review.php:269
+#, php-format
+msgid "Both are version %s, but the files differ"
+msgstr "Begge er versjon %s, men filene er forskjellige"
+
+#: src/Review.php:270
+msgid ""
+"Two different builds with one version number make it hard to tell later "
+"which one a site runs. Consider bumping the version."
+msgstr ""
+"To ulike bygg med samme versjonsnummer gjør det vanskelig å se i ettertid "
+"hvilket et nettsted kjører. Vurder å øke versjonsnummeret."
+
+#: src/Review.php:280
+msgid "The theme name is different"
+msgstr "Temanavnet er annerledes"
+
+#: src/Review.php:280
+msgid "The plugin name is different"
+msgstr "Navnet på utvidelsen er annerledes"
+
+#. translators: 1: installed name, 2: new name.
+#: src/Review.php:282
+#, php-format
+msgid ""
+"\"%1$s\" would be replaced by \"%2$s\". The new copy may be something else "
+"that happens to use the same folder name."
+msgstr ""
+"“%1$s” vil bli erstattet av “%2$s”. Den nye kopien kan være noe helt annet "
+"som tilfeldigvis bruker samme mappenavn."
+
+#: src/Review.php:292
+msgid "The author is different"
+msgstr "Forfatteren er annerledes"
+
+#. translators: 1: installed author, 2: new author.
+#: src/Review.php:294
+#, php-format
+msgid ""
+"Installed: %1$s. New: %2$s. Plugins and themes do change hands, but make "
+"sure this copy came from someone you trust."
+msgstr ""
+"Installert: %1$s. Ny: %2$s. Utvidelser og temaer bytter av og til eier, men "
+"sørg for at denne kopien kommer fra noen du stoler på."
+
+#: src/Review.php:304
+msgid "Future updates would come from somewhere else"
+msgstr "Fremtidige oppdateringer vil komme fra et annet sted"
+
+#. translators: %s: Update URI.
+#: src/Review.php:306
+#, php-format
+msgid ""
+"The new version sets Update URI to %s. WordPress then stops offering updates"
+" from WordPress.org, and whoever controls that address decides what the next"
+" update contains."
+msgstr ""
+"Den nye versjonen setter Update URI til %s. WordPress slutter da å tilby "
+"oppdateringer fra WordPress.org, og den som kontrollerer den adressen "
+"bestemmer hva neste oppdatering inneholder."
+
+#: src/Review.php:309
+msgid "The Update URI header was removed"
+msgstr "Update URI-feltet ble fjernet"
+
+#: src/Review.php:309
+msgid "Updates will be looked up on WordPress.org by the plugin folder name."
+msgstr ""
+"Oppdateringer vil bli slått opp på WordPress.org ut fra mappenavnet til "
+"utvidelsen."
+
+#. translators: 1: header name, 2: old host, 3: new host.
+#: src/Review.php:320
+#, php-format
+msgid "%1$s moved from %2$s to %3$s"
+msgstr "%1$s er flyttet fra %2$s til %3$s"
+
+#: src/Review.php:326 src/Review.php:332
+msgid "WordPress will refuse to install it."
+msgstr "WordPress vil nekte å installere den."
+
+#. translators: 1: required PHP version, 2: server PHP version.
+#: src/Review.php:328
+#, php-format
+msgid "Needs PHP %1$s, this server runs %2$s"
+msgstr "Krever PHP %1$s, denne serveren kjører %2$s"
+
+#. translators: 1: required WordPress version, 2: installed WordPress version.
+#: src/Review.php:334
+#, php-format
+msgid "Needs WordPress %1$s, this site runs %2$s"
+msgstr "Krever WordPress %1$s, dette nettstedet kjører %2$s"
+
+#. translators: 1: old minimum, 2: new minimum.
+#: src/Review.php:338
+#, php-format
+msgid "Minimum PHP goes from %1$s to %2$s"
+msgstr "Minimumskravet til PHP endres fra %1$s til %2$s"
+
+#. translators: 1: old minimum, 2: new minimum.
+#: src/Review.php:338
+msgid "This server meets it."
+msgstr "Denne serveren oppfyller kravet."
+
+#. translators: %s: comma-separated plugin slugs.
+#: src/Review.php:364
+msgid "Needs plugins that are not active"
+msgstr "Krever utvidelser som ikke er aktive"
+
+#. translators: %s: comma-separated plugin slugs.
+#: src/Review.php:364
+#, php-format
+msgid ""
+"Requires Plugins lists %s. WordPress will not activate it until they are "
+"installed and active."
+msgstr ""
+"Requires Plugins oppgir %s. WordPress vil ikke aktivere den før disse er "
+"installert og aktive."
+
+#. translators: 1: old main file, 2: new main file.
+#: src/Review.php:380
+#, php-format
+msgid "The main file is renamed from %1$s to %2$s"
+msgstr "Hovedfilen har fått nytt navn, fra %1$s til %2$s"
+
+#: src/Review.php:381
+msgid ""
+"WordPress tracks active plugins by this file name, so the plugin will be "
+"deactivated after the replacement. Activate it again afterwards."
+msgstr ""
+"WordPress holder styr på aktive utvidelser ut fra dette filnavnet, så "
+"utvidelsen blir deaktivert etter erstatningen. Aktiver den igjen etterpå."
+
+#. translators: 1: old text domain, 2: new text domain.
+#: src/Review.php:387
+#, php-format
+msgid "Text domain changes from %1$s to %2$s"
+msgstr "Tekstdomenet endres fra %1$s til %2$s"
+
+#. translators: 1: old text domain, 2: new text domain.
+#: src/Review.php:387
+msgid "Existing translations may stop loading."
+msgstr "Eksisterende oversettelser kan slutte å lastes inn."
+
+#: src/Review.php:391
+msgid "It becomes a network-only plugin"
+msgstr "Den blir en utvidelse kun for nettverk"
+
+#: src/Review.php:391
+msgid "On multisite it can then only be activated network-wide."
+msgstr "På multisite kan den da bare aktiveres for hele nettverket."
+
+#. translators: 1: stable tag, 2: version.
+#: src/Review.php:397
+#, php-format
+msgid "readme.txt says Stable tag %1$s, style.css says Version %2$s"
+msgstr "readme.txt oppgir Stable tag %1$s, style.css oppgir Version %2$s"
+
+#. translators: 1: stable tag, 2: version.
+#: src/Review.php:397
+#, php-format
+msgid "readme.txt says Stable tag %1$s, the plugin says Version %2$s"
+msgstr "readme.txt oppgir Stable tag %1$s, utvidelsen oppgir Version %2$s"
+
+#. translators: %s: parent theme folder.
+#: src/Review.php:415
+#, php-format
+msgid "Needs the parent theme %s, which is not installed"
+msgstr "Krever foreldretemaet %s, som ikke er installert"
+
+#: src/Review.php:416
+msgid ""
+"A child theme without its parent breaks the site's front end. Install the "
+"parent first."
+msgstr ""
+"Et undertema uten foreldretemaet sitt ødelegger nettstedets forside. "
+"Installer foreldretemaet først."
+
+#. translators: %s: parent theme folder.
+#: src/Review.php:421
+#, php-format
+msgid "Becomes a child theme of %s"
+msgstr "Blir et undertema av %s"
+
+#: src/Review.php:423
+msgid "Is no longer a child theme"
+msgstr "Er ikke lenger et undertema"
+
+#. translators: 1: old parent theme, 2: new parent theme.
+#: src/Review.php:426
+#, php-format
+msgid "The parent theme changes from %1$s to %2$s"
+msgstr "Foreldretemaet endres fra %1$s til %2$s"
+
+#: src/Review.php:428
+msgid ""
+"Templates and styles will come from a different place after the replacement."
+msgstr "Maler og stiler vil komme fra et annet sted etter erstatningen."
+
+#: src/Review.php:433
+msgid "This is the active theme"
+msgstr "Dette er det aktive temaet"
+
+#: src/Review.php:433 src/Review.php:435
+msgid "Visitors see the new version as soon as it replaces the installed one."
+msgstr ""
+"Besøkende ser den nye versjonen så snart den erstatter den installerte."
+
+#: src/Review.php:435
+msgid "This is the parent of the active theme"
+msgstr "Dette er foreldretemaet til det aktive temaet"
+
+#. translators: %d: number of PHP files.
+#: src/Review.php:459
+#, php-format
+msgid "%d PHP file differs from WordPress.org's copy"
+msgid_plural "%d PHP files differ from WordPress.org's copy"
+msgstr[0] "%d PHP-fil avviker fra kopien på WordPress.org"
+msgstr[1] "%d PHP-filer avviker fra kopien på WordPress.org"
+
+#: src/Review.php:462
+msgid ""
+"PHP that was added or changed after installation runs on every request. If "
+"you didn't edit it yourself, treat the site as compromised: replace the "
+"plugin with a fresh copy and look for other changes."
+msgstr ""
+"PHP som er lagt til eller endret etter installasjonen, kjøres ved hver "
+"forespørsel. Hvis du ikke endret den selv, bør du anse nettstedet som "
+"kompromittert: erstatt utvidelsen med en ny kopi og se etter andre "
+"endringer."
+
+#. translators: %d: number of files.
+#: src/Review.php:470
+#, php-format
+msgid "%d file differs from WordPress.org's copy"
+msgid_plural "%d files differ from WordPress.org's copy"
+msgstr[0] "%d fil avviker fra kopien på WordPress.org"
+msgstr[1] "%d filer avviker fra kopien på WordPress.org"
+
+#: src/Review.php:473
+msgid ""
+"No PHP was changed, but other files were. Check that the changes are yours."
+msgstr ""
+"Ingen PHP ble endret, men andre filer ble det. Sjekk at endringene er dine."
+
+#: src/Review.php:514
+msgid "Adds or changes server configuration files"
+msgstr "Legger til eller endrer konfigurasjonsfiler for serveren"
+
+#: src/Review.php:514
+msgid ""
+"Files such as .htaccess and .user.ini change how the web server or PHP "
+"behaves for the whole folder. Plugins rarely need them; read them before "
+"replacing."
+msgstr ""
+"Filer som .htaccess og .user.ini endrer hvordan webserveren eller PHP "
+"oppfører seg for hele mappen. Utvidelser trenger dem sjelden; les dem før du"
+" erstatter."
+
+#: src/Review.php:517
+msgid "PHP files with unusual extensions"
+msgstr "PHP-filer med uvanlige filendelser"
+
+#: src/Review.php:517
+msgid ""
+"Extensions like .phtml or .phar, and names like image.jpg.php, are a classic"
+" way to slip code past a quick look."
+msgstr ""
+"Filendelser som .phtml eller .phar, og navn som image.jpg.php, er en "
+"klassisk måte å smugle kode forbi en rask gjennomgang på."
+
+#: src/Review.php:520
+msgid "PHP files in asset folders"
+msgstr "PHP-filer i ressursmapper"
+
+#: src/Review.php:520
+msgid ""
+"PHP code in folders meant for images, fonts or styles is unusual. Check that"
+" these files belong there."
+msgstr ""
+"PHP-kode i mapper beregnet på bilder, skrifttyper eller stiler er uvanlig. "
+"Sjekk at disse filene hører hjemme der."
+
+#: src/Review.php:523
+msgid "Contains executables or scripts"
+msgstr "Inneholder kjørbare filer eller skript"
+
+#: src/Review.php:523
+msgid "A WordPress plugin does not normally ship programs or shell scripts."
+msgstr ""
+"En WordPress-utvidelse leveres normalt ikke med programmer eller "
+"skallskript."
+
+#: src/Review.php:526
+msgid "Bundles archives"
+msgstr "Inneholder arkiver"
+
+#: src/Review.php:526
+msgid "The contents of archives inside the zip are not compared."
+msgstr "Innholdet i arkiver inne i zip-filen blir ikke sammenlignet."
+
+#: src/Review.php:529
+msgid "Adds hidden files"
+msgstr "Legger til skjulte filer"
+
+#: src/Review.php:529
+msgid "Files starting with a dot are hidden in most file browsers."
+msgstr "Filer som begynner med punktum, er skjult i de fleste filbehandlere."
+
+#: src/Review.php:535
+msgid "Almost nothing is shared with the installed copy"
+msgstr "Nesten ingenting er felles med den installerte kopien"
+
+#: src/Review.php:535
+msgid ""
+"Most files were removed or replaced. This may be a complete rewrite, or a "
+"different plugin."
+msgstr ""
+"De fleste filene ble fjernet eller erstattet. Dette kan være en fullstendig "
+"omskriving, eller en annen utvidelse."
+
+#: src/Review.php:544
+msgid "Runs code built from strings"
+msgstr "Kjører kode bygd fra strenger"
+
+#: src/Review.php:544
+msgid ""
+"eval() and similar calls run text as code. Combined with decoding (base64 "
+"and friends) it is the most common shape of injected malware."
+msgstr ""
+"eval() og lignende kall kjører tekst som kode. Kombinert med dekoding "
+"(base64 og lignende) er dette den vanligste formen for injisert skadevare."
+
+#: src/Review.php:545
+msgid "Includes files named by the request"
+msgstr "Inkluderer filer angitt i forespørselen"
+
+#: src/Review.php:545
+msgid ""
+"include or require with a value taken from $_GET, $_POST, $_REQUEST or "
+"$_COOKIE lets a visitor choose which file runs."
+msgstr ""
+"include eller require med en verdi hentet fra $_GET, $_POST, $_REQUEST eller"
+" $_COOKIE lar en besøkende velge hvilken fil som kjøres."
+
+#: src/Review.php:546
+msgid "Unserializes data from the request"
+msgstr "Deserialiserer data fra forespørselen"
+
+#: src/Review.php:546
+msgid ""
+"unserialize() on visitor input can create objects the attacker chooses. "
+"Plugins should use JSON instead."
+msgstr ""
+"unserialize() på inndata fra besøkende kan opprette objekter som angriperen "
+"velger. Utvidelser bør bruke JSON i stedet."
+
+#: src/Review.php:547
+msgid "Runs shell commands"
+msgstr "Kjører skallkommandoer"
+
+#: src/Review.php:547
+msgid ""
+"exec(), shell_exec(), system(), backticks and similar run programs on the "
+"server."
+msgstr ""
+"exec(), shell_exec(), system(), backticks og lignende kjører programmer på "
+"serveren."
+
+#: src/Review.php:548
+msgid "Long encoded strings"
+msgstr "Lange kodede strenger"
+
+#: src/Review.php:548
+msgid ""
+"Strings of thousands of base64 characters usually hide code or data. Fonts "
+"and images inlined as data URIs are the harmless exception."
+msgstr ""
+"Strenger på tusenvis av base64-tegn skjuler som regel kode eller data. "
+"Skrifttyper og bilder innebygd som data-URI-er er det harmløse unntaket."
+
+#: src/Review.php:549
+msgid "Creates functions at runtime"
+msgstr "Oppretter funksjoner under kjøring"
+
+#: src/Review.php:549
+msgid "create_function() and assert() can run strings as code."
+msgstr "create_function() og assert() kan kjøre strenger som kode."
+
+#: src/Review.php:550
+msgid "Creates users, roles or logins"
+msgstr "Oppretter brukere, roller eller innlogginger"
+
+#: src/Review.php:550
+msgid ""
+"New code that creates accounts, adds roles or sets login cookies. Expected "
+"in membership plugins, a red flag anywhere else."
+msgstr ""
+"Ny kode som oppretter kontoer, legger til roller eller setter "
+"innloggingscookies. Forventet i medlemsutvidelser, et varsku alle andre "
+"steder."
+
+#: src/Review.php:551
+msgid "Decodes obfuscated data"
+msgstr "Dekoder tilslørte data"
+
+#: src/Review.php:551
+msgid ""
+"base64_decode(), gzinflate(), str_rot13() and similar. Common and often "
+"harmless, but worth knowing what is being decoded."
+msgstr ""
+"base64_decode(), gzinflate(), str_rot13() og lignende. Vanlig og ofte "
+"harmløst, men verdt å vite hva som dekodes."
+
+#: src/Review.php:552
+msgid "New outgoing requests"
+msgstr "Nye utgående forespørsler"
+
+#: src/Review.php:552
+msgid ""
+"Code that contacts other servers. Check where it connects and what it sends."
+msgstr ""
+"Kode som kontakter andre servere. Sjekk hvor den kobler til og hva den "
+"sender."
+
+#: src/Review.php:553
+msgid "Writes files"
+msgstr "Skriver filer"
+
+#: src/Review.php:553
+msgid "New code that writes files to disk."
+msgstr "Ny kode som skriver filer til disk."
+
+#: src/Review.php:554
+msgid "Hides names in escapes or character codes"
+msgstr "Skjuler navn i escape-sekvenser eller tegnkoder"
+
+#: src/Review.php:554
+msgid ""
+"Strings spelled as \\x65\\x76… or chr(101).chr(118)… keep function names out"
+" of sight of searches. Real plugins have no reason to do this."
+msgstr ""
+"Strenger skrevet som \\x65\\x76… eller chr(101).chr(118)… skjuler "
+"funksjonsnavn for søk. Ekte utvidelser har ingen grunn til å gjøre dette."
+
+#: src/Review.php:555
+msgid "Very long lines of PHP"
+msgstr "Svært lange PHP-linjer"
+
+#: src/Review.php:555
+msgid ""
+"Thousands of characters of code on one line. PHP is rarely minified; "
+"injected code often is."
+msgstr ""
+"Tusenvis av tegn med kode på én linje. PHP blir sjelden minifisert; injisert"
+" kode blir det ofte."
+
+#: src/Review.php:556
+msgid "Gives roles new capabilities"
+msgstr "Gir roller nye rettigheter"
+
+#: src/Review.php:556
+msgid ""
+"add_cap() changes what a role may do, for every user with that role, and the"
+" change stays after the plugin is removed."
+msgstr ""
+"add_cap() endrer hva en rolle har lov til, for alle brukere med den rollen, "
+"og endringen blir værende etter at utvidelsen er fjernet."
+
+#: src/Review.php:557
+msgid "Sends data from visitors’ browsers"
+msgstr "Sender data fra de besøkendes nettlesere"
+
+#: src/Review.php:557
+msgid ""
+"navigator.sendBeacon() posts data in the background, often for analytics. "
+"Check where it goes and whether your privacy policy covers it."
+msgstr ""
+"navigator.sendBeacon() sender data i bakgrunnen, ofte for analyse. Sjekk "
+"hvor dataene går og om personvernerklæringen din dekker det."
+
+#: src/Review.php:592
+msgid "Decodes text and runs it as code"
+msgstr "Dekoder tekst og kjører den som kode"
+
+#. translators: %d: number of web addresses.
+#: src/Review.php:616
+#, php-format
+msgid "%d new web address in the code"
+msgid_plural "%d new web addresses in the code"
+msgstr[0] "%d ny nettadresse i koden"
+msgstr[1] "%d nye nettadresser i koden"
+
+#: src/Review.php:625
+msgid "Some large files were not scanned"
+msgstr "Noen store filer ble ikke skannet"
+
+#: src/Review.php:625
+msgid ""
+"Files over 2 MB, and anything past 40 MB of changed code, are compared but "
+"not read for the checks above."
+msgstr ""
+"Filer over 2 MB, og alt utover 40 MB med endret kode, blir sammenlignet, men"
+" ikke lest for kontrollene ovenfor."
+
+#: src/Review.php:637
+msgid "Schedules new background tasks"
+msgstr "Planlegger nye bakgrunnsoppgaver"
+
+#: src/Review.php:637
+msgid ""
+"WP-Cron events run on their own schedule, also when nobody is looking at the"
+" site."
+msgstr ""
+"WP-Cron-hendelser kjører etter sin egen tidsplan, også når ingen ser på "
+"nettstedet."
+
+#: src/Review.php:638
+msgid "Creates new database tables"
+msgstr "Oppretter nye databasetabeller"
+
+#: src/Review.php:638
+msgid "Tables usually stay in the database after the plugin is removed."
+msgstr ""
+"Tabeller blir som regel liggende i databasen etter at utvidelsen er fjernet."
+
+#: src/Review.php:639
+msgid "Adds admin screens"
+msgstr "Legger til adminsider"
+
+#: src/Review.php:639
+msgid "New pages in wp-admin."
+msgstr "Nye sider i wp-admin."
+
+#: src/Screen.php:105
+msgid "Back to Plugins"
+msgstr "Tilbake til Utvidelser"
+
+#: src/Screen.php:105
+msgid "Back to the check"
+msgstr "Tilbake til kontrollen"
+
+#. translators: %s: version.
+#: src/Screen.php:112
+#, php-format
+msgid "Update to %s"
+msgstr "Oppdater til %s"
+
+#: src/Screen.php:143
+msgid "Loading…"
+msgstr "Laster inn …"
+
+#: src/Screen.php:144
+msgid "Patchmark needs JavaScript to show its checks."
+msgstr "Patchmark trenger JavaScript for å vise kontrollene sine."
+
+#: src/Updates.php:55
+msgid "Review the changes first"
+msgstr "Gå gjennom endringene først"
+
+#: src/Updates.php:67
+msgid "Check plugins"
+msgstr "Sjekk utvidelser"
+
+#. translators: %s: error message.
+#: src/Upload.php:141
+#, php-format
+msgid "Patchmark could not compare the files: %s"
+msgstr "Patchmark kunne ikke sammenligne filene: %s"
+
+#. translators: 1: changed files, 2: unchanged files, 3: findings.
+#: src/Upload.php:153
+#, php-format
+msgid ""
+"%1$d files changed, %2$d unchanged, %3$d findings. Turn on JavaScript to see"
+" the details."
+msgstr ""
+"%1$d filer endret, %2$d uendret, %3$d funn. Slå på JavaScript for å se "
+"detaljene."
+
+#: src/Upload.php:159
+msgid "Loading the comparison…"
+msgstr "Laster inn sammenligningen …"
+
+#: build/index.js:3884 build/index.js:4082
+msgid "Added"
+msgstr "Lagt til"
+
+#: build/index.js:3885 build/index.js:4078
+msgid "Removed"
+msgstr "Fjernet"
+
+#: build/index.js:3886
+msgid "Moved"
+msgstr "Flyttet"
+
+#: build/index.js:3887 build/index.js:6643
+msgid "Modified"
+msgstr "Endret"
+
+#: build/index.js:3888
+msgid "Whitespace only"
+msgstr "Kun mellomrom"
+
+#: build/index.js:3999
+msgid "Cancel and go back"
+msgstr "Avbryt og gå tilbake"
+
+#: build/index.js:4007
+msgid "Click again to update anyway"
+msgstr "Klikk igjen for å oppdatere likevel"
+
+#: build/index.js:4007
+msgid "Click again to replace anyway"
+msgstr "Klikk igjen for å erstatte likevel"
+
+#: build/index.js:4007
+msgid "Replace current with uploaded"
+msgstr "Erstatt gjeldende med opplastet"
+
+#: build/index.js:4012
+msgid "Can’t replace"
+msgstr "Kan ikke erstatte"
+
+#: build/index.js:4016
+msgid "There are serious findings. Updating takes a second click."
+msgstr "Det finnes alvorlige funn. Oppdatering krever et klikk til."
+
+#: build/index.js:4016
+msgid "There are serious findings. Replacing takes a second click."
+msgstr "Det finnes alvorlige funn. Erstatning krever et klikk til."
+
+#: build/index.js:4038
+msgid "Functions"
+msgstr "Funksjoner"
+
+#: build/index.js:4038
+msgid "Classes"
+msgstr "Klasser"
+
+#: build/index.js:4038
+msgid "Public methods"
+msgstr "Offentlige metoder"
+
+#: build/index.js:4038
+msgid "Hooks it fires"
+msgstr "Hooks den utløser"
+
+#: build/index.js:4038
+msgid "REST routes"
+msgstr "REST-ruter"
+
+#: build/index.js:4038
+msgid "Shortcodes"
+msgstr "Kortkoder"
+
+#: build/index.js:4038
+msgid "Post types"
+msgstr "Innleggstyper"
+
+#: build/index.js:4038
+msgid "Blocks"
+msgstr "Blokker"
+
+#: build/index.js:4038
+msgid "Scheduled events"
+msgstr "Planlagte hendelser"
+
+#: build/index.js:4038
+msgid "Admin screens"
+msgstr "Adminsider"
+
+#: build/index.js:4038
+msgid "Database tables"
+msgstr "Databasetabeller"
+
+#: build/index.js:4038
+msgid "Options it saves"
+msgstr "Alternativer den lagrer"
+
+#: build/index.js:4038
+msgid "Capabilities it grants"
+msgstr "Rettigheter den gir"
+
+#: build/index.js:4059
+msgid "No functions, classes, hooks or routes were added or removed."
+msgstr ""
+"Ingen funksjoner, klasser, hooks eller ruter ble lagt til eller fjernet."
+
+#: build/index.js:4060
+msgid ""
+"Code that calls into this plugin, such as a theme or another plugin, keeps "
+"working as far as names go."
+msgstr ""
+"Kode som kaller denne utvidelsen, for eksempel et tema eller en annen "
+"utvidelse, fortsetter å virke når det gjelder navn."
+
+#. translators: %d: number of removed names
+#: build/index.js:4072
+msgid "%d name is removed."
+msgid_plural "%d names are removed."
+msgstr[0] "%d navn er fjernet."
+msgstr[1] "%d navn er fjernet."
+
+#: build/index.js:4073
+msgid ""
+"A theme, snippet or other plugin that uses one of them will fail or silently"
+" stop working after the replacement. Search your site’s code for them first."
+msgstr ""
+"Et tema, en kodesnutt eller en annen utvidelse som bruker et av dem, vil "
+"feile eller slutte å virke uten varsel etter erstatningen. Søk etter dem i "
+"nettstedets kode først."
+
+#: build/index.js:4089
+msgid "Bundled libraries (Composer)"
+msgstr "Medfølgende biblioteker (Composer)"
+
+#: build/index.js:4096
+msgid "Package"
+msgstr "Pakke"
+
+#: build/index.js:4116
+msgid "removed"
+msgstr "fjernet"
+
+#: build/index.js:4124
+msgid ""
+"Read from the PHP in files that changed. Names built at runtime (for example"
+" hooks with a variable name) are shown as written in the code."
+msgstr ""
+"Hentet fra PHP-koden i filer som er endret. Navn som bygges under kjøring "
+"(for eksempel hooks med variabelt navn), vises slik de er skrevet i koden."
+
+#: build/index.js:4124
+msgid "Some very large files were not read."
+msgstr "Noen svært store filer ble ikke lest."
+
+#: build/index.js:4140
+msgid "Nothing"
+msgstr "Ingenting"
+
+#. translators: %d: number of more items
+#: build/index.js:4158 build/index.js:5672
+msgid "and %d more"
+msgstr "og %d til"
+
+#: build/index.js:4180
+msgid "No changelog entries between these versions."
+msgstr "Ingen oppføringer i endringsloggen mellom disse versjonene."
+
+#. translators: %s: file name
+#: build/index.js:4182
+msgid ""
+"%s has a changelog, but no entry for a version after the installed one."
+msgstr ""
+"%s har en endringslogg, men ingen oppføring for en versjon etter den "
+"installerte."
+
+#: build/index.js:4182
+msgid "The upload has no readme.txt or CHANGELOG.md to read it from."
+msgstr "Opplastingen har ingen readme.txt eller CHANGELOG.md å lese den fra."
+
+#. translators: 1: installed version, 2: uploaded version, 3: file name
+#: build/index.js:4190
+msgid ""
+"Going back from %1$s to %2$s removes these changes (from the installed "
+"%3$s):"
+msgstr ""
+"Å gå tilbake fra %1$s til %2$s fjerner disse endringene (fra den installerte"
+" %3$s):"
+
+#. translators: 1: installed version, 2: uploaded version, 3: file name
+#: build/index.js:4191
+msgid "Changes after %1$s, up to %2$s, from %3$s:"
+msgstr "Endringer etter %1$s, til og med %2$s, fra %3$s:"
+
+#: build/index.js:4198
+msgid "Upgrade notice:"
+msgstr "Oppgraderingsmerknad:"
+
+#. translators: %d: number of older entries
+#: build/index.js:4224
+msgid "%d older entries are not shown."
+msgstr "%d eldre oppføringer vises ikke."
+
+#. translators: %s: number of bytes
+#: build/index.js:4546
+msgid "%s byte"
+msgid_plural "%s bytes"
+msgstr[0] "%s byte"
+msgstr[1] "%s byte"
+
+#: build/index.js:4564
+msgid "same size"
+msgstr "samme størrelse"
+
+#: build/index.js:4903
+msgid "Moved without changes. The contents are identical."
+msgstr "Flyttet uten endringer. Innholdet er identisk."
+
+#: build/index.js:4906
+msgid "Binary file. Only the size and checksum are compared."
+msgstr "Binærfil. Bare størrelse og kontrollsum sammenlignes."
+
+#: build/index.js:4906
+msgid ""
+"This file is over 512 KB, so its contents are not shown. It was still "
+"compared and checked."
+msgstr ""
+"Denne filen er over 512 KB, så innholdet vises ikke. Den ble likevel "
+"sammenlignet og sjekket."
+
+#: build/index.js:4906
+msgid ""
+"Left out to keep the page light: the upload has more changed text than fits."
+" It was still compared and checked."
+msgstr ""
+"Utelatt for å holde siden lett: opplastingen har mer endret tekst enn det er"
+" plass til. Den ble likevel sammenlignet og sjekket."
+
+#: build/index.js:4909
+msgid ""
+"Only line endings or trailing spaces differ. Turn off “Ignore whitespace” to"
+" see them."
+msgstr ""
+"Bare linjeskift eller mellomrom på slutten av linjer er forskjellige. Slå av"
+" “Ignorer mellomrom” for å se dem."
+
+#: build/index.js:4912
+msgid "The file is empty."
+msgstr "Filen er tom."
+
+#. translators: %s: number of lines
+#: build/index.js:4940
+msgid "Show %s unchanged line"
+msgid_plural "Show %s unchanged lines"
+msgstr[0] "Vis %s uendret linje"
+msgstr[1] "Vis %s uendrede linjer"
+
+#. translators: %s: number of lines
+#: build/index.js:4958
+msgid "Show all %s lines"
+msgstr "Vis alle %s linjer"
+
+#: build/index.js:5146
+msgid "None"
+msgstr "Ingen"
+
+#: build/index.js:5282
+msgid "The upload is identical to the installed copy."
+msgstr "Opplastingen er identisk med den installerte kopien."
+
+#. translators: %s: number of files
+#: build/index.js:5284
+msgid "All %s files have the same contents."
+msgstr "Alle %s filer har samme innhold."
+
+#: build/index.js:5298 build/index.js:5303
+msgid "Filter files"
+msgstr "Filtrer filer"
+
+#: build/index.js:5314
+msgid "Search contents"
+msgstr "Søk i innhold"
+
+#: build/index.js:5318
+msgid "Show"
+msgstr "Vis"
+
+#: build/index.js:5341
+msgid "Ignore whitespace"
+msgstr "Ignorer mellomrom"
+
+#: build/index.js:5345
+msgid "Layout"
+msgstr "Oppsett"
+
+#: build/index.js:5346
+msgid "Split"
+msgstr "Delt"
+
+#: build/index.js:5346
+msgid "Unified"
+msgstr "Samlet"
+
+#: build/index.js:5361
+msgid "Changed files"
+msgstr "Endrede filer"
+
+#: build/index.js:5365
+msgid "No files match."
+msgstr "Ingen filer samsvarer."
+
+#. translators: %s: number of files
+#: build/index.js:5385
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] "%s fil"
+msgstr[1] "%s filer"
+
+#: build/index.js:5401
+msgid "Pick a file to see its changes."
+msgstr "Velg en fil for å se endringene i den."
+
+#: build/index.js:5543 build/index.js:5779
+msgid "Serious"
+msgstr "Alvorlig"
+
+#: build/index.js:5544 build/index.js:5781 build/index.js:6636
+msgid "Check"
+msgstr "Sjekk"
+
+#: build/index.js:5545 build/index.js:5781
+msgid "Note"
+msgstr "Merknad"
+
+#: build/index.js:5563 build/index.js:5805 build/index.js:5866
+msgid "Nothing unusual found."
+msgstr "Ingenting uvanlig funnet."
+
+#: build/index.js:5564
+msgid ""
+"The header (name, author, version, update source, requirements, main file), "
+"file names and locations, and the changed code (eval, shell commands, "
+"decoding, request input, new web addresses, user and login changes) were "
+"checked. A clean review is not a guarantee: only install code from sources "
+"you trust."
+msgstr ""
+"Feltene i hodet (navn, forfatter, versjon, oppdateringskilde, krav, "
+"hovedfil), filnavn og plasseringer, og den endrede koden (eval, "
+"skallkommandoer, dekoding, inndata fra forespørsler, nye nettadresser, "
+"endringer i brukere og innlogging) ble sjekket. En ren gjennomgang er ingen "
+"garanti: installer bare kode fra kilder du stoler på."
+
+#: build/index.js:5575
+msgid "Theme header"
+msgstr "Temahode"
+
+#: build/index.js:5575
+msgid "Plugin header"
+msgstr "Utvidelseshode"
+
+#: build/index.js:5584
+msgid "Field"
+msgstr "Felt"
+
+#: build/index.js:5625
+msgid ""
+"One of the packages has more than 20,000 files; the rest were not compared."
+msgstr "En av pakkene har mer enn 20 000 filer; resten ble ikke sammenlignet."
+
+#. translators: %s: number of files
+#: build/index.js:5626
+msgid ""
+"The contents of %s file were left out of the viewer to keep the page light. "
+"It is still listed and was still checked."
+msgid_plural ""
+"The contents of %s files were left out of the viewer to keep the page light."
+" They are still listed and were still checked."
+msgstr[0] ""
+"Innholdet i %s fil ble utelatt fra visningen for å holde siden lett. Den er "
+"likevel oppført og ble likevel sjekket."
+msgstr[1] ""
+"Innholdet i %s filer ble utelatt fra visningen for å holde siden lett. De er"
+" likevel oppført og ble likevel sjekket."
+
+#. translators: %d: number of places
+#: build/index.js:5667
+msgid "%d places"
+msgstr "%d steder"
+
+#. translators: 1: new side, 2: old side, 3: added files, 4: modified files,
+#. 5: removed files, 6: renamed files, 7: unchanged files
+#: build/index.js:5790
+msgid ""
+"%1$s compared with %2$s: %3$d added, %4$d modified, %5$d removed, %6$d "
+"renamed, %7$d unchanged."
+msgstr ""
+"%1$s sammenlignet med %2$s: %3$d lagt til, %4$d endret, %5$d fjernet, %6$d "
+"omdøpt, %7$d uendret."
+
+#: build/index.js:5803 build/index.js:5893
+msgid "Findings"
+msgstr "Funn"
+
+#: build/index.js:5819 build/index.js:5867
+msgid "Headers"
+msgstr "Hodefelt"
+
+#: build/index.js:5826 build/index.js:5896 build/index.js:6132
+msgid "Files"
+msgstr "Filer"
+
+#. translators: %d: number of files
+#: build/index.js:5832
+msgid "…and %d more"
+msgstr "… og %d til"
+
+#: build/index.js:5837 build/index.js:5898
+msgid "Diff"
+msgstr "Diff"
+
+#. translators: 1: Patchmark version, 2: date
+#: build/index.js:5900
+msgid "Made with Patchmark %1$s on %2$s."
+msgstr "Laget med Patchmark %1$s den %2$s."
+
+#: build/index.js:6003
+msgid "Switch to the light theme"
+msgstr "Bytt til lyst tema"
+
+#: build/index.js:6003
+msgid "Switch to the dark theme"
+msgstr "Bytt til mørkt tema"
+
+#: build/index.js:6008
+msgid "Dark theme"
+msgstr "Mørkt tema"
+
+#: build/index.js:6041
+msgid "Report (HTML)"
+msgstr "Rapport (HTML)"
+
+#: build/index.js:6042
+msgid "Opens in any browser; print it to PDF"
+msgstr "Åpnes i alle nettlesere; skriv den ut til PDF"
+
+#: build/index.js:6046
+msgid "Report (Markdown)"
+msgstr "Rapport (Markdown)"
+
+#: build/index.js:6047
+msgid "For tickets, pull requests and chat"
+msgstr "For saker, pull requests og chat"
+
+#: build/index.js:6051
+msgid "Patch"
+msgstr "Patch"
+
+#: build/index.js:6052
+msgid "Applies with git apply"
+msgstr "Tas i bruk med git apply"
+
+#: build/index.js:6066
+msgid "Export"
+msgstr "Eksporter"
+
+#: build/index.js:6127 build/index.js:6305
+msgid "Review"
+msgstr "Gjennomgang"
+
+#: build/index.js:6137
+msgid "Changelog"
+msgstr "Endringslogg"
+
+#: build/index.js:6142
+msgid "API changes"
+msgstr "API-endringer"
+
+#: build/index.js:6172
+msgid "What the update from WordPress.org changes, before you install it"
+msgstr "Hva oppdateringen fra WordPress.org endrer, før du installerer den"
+
+#: build/index.js:6174
+msgid ""
+"Your installed copy, compared with WordPress.org’s original of the same "
+"version"
+msgstr ""
+"Din installerte kopi, sammenlignet med originalen på WordPress.org av samme "
+"versjon"
+
+#: build/index.js:6177
+msgid "Reviewing"
+msgstr "Gjennomgår"
+
+#: build/index.js:6182
+msgid "What the upload changes, before it replaces the installed copy"
+msgstr "Hva opplastingen endrer, før den erstatter den installerte kopien"
+
+#. translators: %d: number of serious findings
+#: build/index.js:6191
+msgid "%d serious finding"
+msgid_plural "%d serious findings"
+msgstr[0] "%d alvorlig funn"
+msgstr[1] "%d alvorlige funn"
+
+#. translators: %d: number of findings to check
+#: build/index.js:6199
+msgid "%d thing to check"
+msgid_plural "%d things to check"
+msgstr[0] "%d ting å sjekke"
+msgstr[1] "%d ting å sjekke"
+
+#: build/index.js:6206
+msgid "Matches WordPress.org’s copy"
+msgstr "Samsvarer med kopien på WordPress.org"
+
+#: build/index.js:6206
+msgid "Nothing unusual found"
+msgstr "Ingenting uvanlig funnet"
+
+#: build/index.js:6229
+msgid "WordPress won’t replace the theme:"
+msgstr "WordPress vil ikke erstatte temaet:"
+
+#: build/index.js:6229
+msgid "WordPress won’t replace the plugin:"
+msgstr "WordPress vil ikke erstatte utvidelsen:"
+
+#: build/index.js:6256
+msgid "upgrade"
+msgstr "oppgradering"
+
+#: build/index.js:6256
+msgid "downgrade"
+msgstr "nedgradering"
+
+#: build/index.js:6256
+msgid "same version"
+msgstr "samme versjon"
+
+#: build/index.js:6264
+msgid "Files changed"
+msgstr "Endrede filer"
+
+#. translators: %s: number of unchanged files
+#: build/index.js:6269
+msgid "of %s"
+msgstr "av %s"
+
+#: build/index.js:6274
+msgid "Breakdown"
+msgstr "Fordeling"
+
+#: build/index.js:6293
+msgid "Size"
+msgstr "Størrelse"
+
+#. translators: 1: milliseconds, 2: plugin or theme folder
+#: build/index.js:6350
+msgid ""
+"Compared in %1$s ms. Folder: %2$s. Nothing is stored; leaving this page "
+"discards the review."
+msgstr ""
+"Sammenlignet på %1$s ms. Mappe: %2$s. Ingenting lagres; forlater du denne "
+"siden, forkastes gjennomgangen."
+
+#: build/index.js:6365
+msgid "The check failed."
+msgstr "Kontrollen mislyktes."
+
+#: build/index.js:6437
+msgid "Installed plugins, checked against WordPress.org"
+msgstr "Installerte utvidelser, sjekket mot WordPress.org"
+
+#: build/index.js:6444
+msgid "Stop"
+msgstr "Stopp"
+
+#: build/index.js:6450
+msgid "Check all plugins"
+msgstr "Sjekk alle utvidelser"
+
+#: build/index.js:6460
+msgid "Plugin integrity"
+msgstr "Integritet for utvidelser"
+
+#: build/index.js:6463
+msgid ""
+"WordPress.org publishes a checksum for every file of every plugin version it"
+" hosts. A file that doesn’t match was changed after it was installed: by "
+"you, by another plugin, or by an attacker. Plugins from elsewhere can’t be "
+"checked this way; review their updates by uploading the zip."
+msgstr ""
+"WordPress.org publiserer en kontrollsum for hver fil i hver versjon av "
+"utvidelsene som ligger der. En fil som ikke samsvarer, er endret etter at "
+"den ble installert: av deg, av en annen utvidelse eller av en angriper. "
+"Utvidelser fra andre steder kan ikke sjekkes på denne måten; gå gjennom "
+"oppdateringene deres ved å laste opp zip-filen."
+
+#. translators: %d: number of plugins
+#: build/index.js:6472
+msgid "%d plugin was changed"
+msgid_plural "%d plugins were changed"
+msgstr[0] "%d utvidelse ble endret"
+msgstr[1] "%d utvidelser ble endret"
+
+#. translators: 1: checked, 2: total
+#: build/index.js:6473
+msgid "%1$d of %2$d checked, nothing changed"
+msgstr "%1$d av %2$d sjekket, ingenting endret"
+
+#: build/index.js:6478
+msgid "Matches"
+msgstr "Samsvarer"
+
+#: build/index.js:6485
+msgid "Changed"
+msgstr "Endret"
+
+#: build/index.js:6492
+msgid "Can’t check"
+msgstr "Kan ikke sjekkes"
+
+#: build/index.js:6506
+msgid "Plugin"
+msgstr "Utvidelse"
+
+#: build/index.js:6509
+msgid "Result"
+msgstr "Resultat"
+
+#: build/index.js:6514
+msgid "Actions"
+msgstr "Handlinger"
+
+#: build/index.js:6540
+msgid ""
+"Checksums are downloaded from downloads.wordpress.org when you run a check. "
+"Nothing is stored."
+msgstr ""
+"Kontrollsummer lastes ned fra downloads.wordpress.org når du kjører en "
+"kontroll. Ingenting lagres."
+
+#: build/index.js:6561
+msgid "Checking…"
+msgstr "Sjekker …"
+
+#. translators: %s: number of files
+#: build/index.js:6576
+msgid "All %s files match"
+msgstr "Alle %s filer samsvarer"
+
+#. translators: %d: number of files
+#: build/index.js:6580
+msgid "%d modified"
+msgid_plural "%d modified"
+msgstr[0] "%d endret"
+msgstr[1] "%d endret"
+
+#. translators: %d: number of files
+#: build/index.js:6581
+msgid "%d added"
+msgid_plural "%d added"
+msgstr[0] "%d lagt til"
+msgstr[1] "%d lagt til"
+
+#. translators: %d: number of files
+#: build/index.js:6582
+msgid "%d missing"
+msgid_plural "%d missing"
+msgstr[0] "%d mangler"
+msgstr[1] "%d mangler"
+
+#: build/index.js:6590
+msgid "Changed:"
+msgstr "Endret:"
+
+#: build/index.js:6602
+msgid "Not checked yet"
+msgstr "Ikke sjekket ennå"
+
+#: build/index.js:6616
+msgid "Active"
+msgstr "Aktiv"
+
+#: build/index.js:6625
+msgid "See what changed"
+msgstr "Se hva som er endret"
+
+#. translators: %s: version
+#: build/index.js:6630
+msgid "Review update to %s"
+msgstr "Gå gjennom oppdatering til %s"
+
+#: build/index.js:6636
+msgid "Check again"
+msgstr "Sjekk igjen"
+
+#: build/index.js:6643
+msgid "Not in WordPress.org’s copy"
+msgstr "Finnes ikke i kopien på WordPress.org"
+
+#: build/index.js:6643
+msgid "Missing"
+msgstr "Mangler"
+
+#. translators: %d: number of files
+#: build/index.js:6657
+msgid "…and %d more."
+msgstr "… og %d til."
+
+#: build/index.js:6745
+msgid "The review could not be built."
+msgstr "Gjennomgangen kunne ikke bygges."
+
+#. translators: %s: plugin name
+#: build/index.js:6754
+msgid "Downloading the update to %s and comparing it…"
+msgstr "Laster ned oppdateringen til %s og sammenligner den …"
+
+#. translators: %s: plugin name
+#: build/index.js:6755
+msgid "Downloading WordPress.org’s copy of %s and comparing it…"
+msgstr "Laster ned kopien av %s fra WordPress.org og sammenligner den …"
+
+#: build/index.js:6777
+msgid "No review this time"
+msgstr "Ingen gjennomgang denne gangen"

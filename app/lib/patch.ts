@@ -48,7 +48,7 @@ export function buildPatch( files: FileEntry[] ): string {
 	return [ ...head, ...out ].join( '\n' ) + '\n';
 }
 
-function hunks( oldText: string, newText: string ): string[] {
+export function hunks( oldText: string, newText: string ): string[] {
 	const rows = diffLines( oldText, newText, false, true );
 	const oldEnd = oldText !== '' && ! oldText.endsWith( '\n' );
 	const newEnd = newText !== '' && ! newText.endsWith( '\n' );

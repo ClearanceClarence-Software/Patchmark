@@ -14,7 +14,10 @@
 // phpcs:ignoreFile -- Test script.
 
 use ClearanceClarence\Patchmark\CodeScan;
-use ClearanceClarence\Patchmark\Plugin;
+use ClearanceClarence\Patchmark\Integrity;
+use ClearanceClarence\Patchmark\Markdown;
+use ClearanceClarence\Patchmark\Package;
+use ClearanceClarence\Patchmark\Report;
 
 $pass = 0;
 $fail = 0;
@@ -61,7 +64,7 @@ $put(
 	)
 );
 
-$r = Plugin::build( "$root/upload/check-shop", "$root/installed/check-shop", 'check-shop', array() );
+$r = Report::build( array( 'new' => "$root/upload/check-shop", 'old' => "$root/installed/check-shop", 'folder' => 'check-shop' ) );
 $ids = wp_list_pluck( $r['findings'], 'severity', 'id' );
 $by  = array();
 foreach ( $r['files'] as $f ) {
@@ -87,12 +90,12 @@ $t( 'changelog between versions', array( '1.1.0', '1.0.1' ) === wp_list_pluck( $
 $t( 'upgrade notice', 'Read this.' === $r['changelog']['notice'] );
 
 // Downgrade: the entries given up come from the installed readme.
-$down = Plugin::build( "$root/installed/check-shop", "$root/upload/check-shop", 'check-shop', array() );
+$down = Report::build( array( 'new' => "$root/installed/check-shop", 'old' => "$root/upload/check-shop", 'folder' => 'check-shop' ) );
 $t( 'downgrade finding', isset( wp_list_pluck( $down['findings'], 'severity', 'id' )['downgrade'] ) );
 $t( 'downgrade changelog', true === $down['changelog']['downgrade'] && array( '1.1.0', '1.0.1' ) === wp_list_pluck( $down['changelog']['entries'], 'version' ), $down['changelog'] );
 
 // Identical copies.
-$same = Plugin::build( "$root/installed/check-shop", "$root/installed/check-shop", 'check-shop', array() );
+$same = Report::build( array( 'new' => "$root/installed/check-shop", 'old' => "$root/installed/check-shop", 'folder' => 'check-shop' ) );
 $t( 'identical copies', array() === $same['files'] && 5 === $same['counts']['unchanged'] );
 
 // Scanner details.
@@ -100,6 +103,72 @@ $scan = CodeScan::scan( "<?php\n\$a = `id`;\n\\exec( 'ls' );\nunserialize( \$_CO
 $t( 'backticks and namespaced exec', array( 2, 3 ) === $scan['signals']['shell'], $scan['signals'] );
 $t( 'unserialize of input', array( 4 ) === $scan['signals']['unserialize_input'] );
 $t( 'documentation hosts ignored', array() === CodeScan::hosts( 'see https://developer.wordpress.org/x and https://www.php.net/y' ) );
+
+
+// More signals.
+$ids  = static function ( $report ) {
+	return wp_list_pluck( $report['findings'], 'id' );
+};
+$put( "$root/s1/sig", array( 'sig.php' => "<?php\n/**\n * Plugin Name: Sig\n * Version: 1.0\n */\n" ) );
+$put(
+	"$root/s2/sig",
+	array(
+		'sig.php'    => "<?php\n/**\n * Plugin Name: Sig\n * Version: 1.1\n */\n" .
+			"wp_schedule_event( time(), 'hourly', 'sig_sync' );\n" .
+			"\$sql = \"CREATE TABLE {\$wpdb->prefix}sig_log ( id int )\";\n" .
+			"add_menu_page( 'Sig', 'Sig', 'manage_options', 'sig-admin', 'cb' );\n" .
+			"get_role( 'editor' )->add_cap( 'manage_options' );\n" .
+			"\$f = " . '"\x65\x76\x61\x6c\x28\x24\x5f\x50";' . "\n",
+		'js/track.js' => "navigator.sendBeacon( '/collect', data );\n",
+	)
+);
+$sig = Report::build( array( 'old' => "$root/s1/sig", 'new' => "$root/s2/sig", 'folder' => 'sig' ) );
+$got = $ids( $sig );
+foreach ( array( 'surface-cron', 'surface-tables', 'surface-admin_pages', 'code-capability', 'code-obfuscated', 'code-beacon' ) as $want ) {
+	$t( "finding $want", in_array( $want, $got, true ), $got );
+}
+$added = (array) $sig['api']['added'];
+$t( 'api added kinds', array( 'sig_sync' ) === $added['cron'] && array( 'sig_log' ) === $added['tables'] && array( 'sig-admin' ) === $added['admin_pages'] && array( 'manage_options' ) === $added['capabilities'], $added );
+
+// Themes.
+$put( "$root/t1/check-theme", array( 'style.css' => "/*\nTheme Name: Check Theme\nVersion: 1.0\nAuthor: Kari\n*/\n", 'index.php' => "<?php\n" ) );
+$put( "$root/t2/check-theme", array( 'style.css' => "/*\nTheme Name: Check Theme\nVersion: 2.0\nAuthor: Kari\nTemplate: no-such-parent-theme\n*/\n", 'index.php' => "<?php\n" ) );
+$theme = Report::build( array( 'type' => 'theme', 'old' => "$root/t1/check-theme", 'new' => "$root/t2/check-theme", 'folder' => 'check-theme' ) );
+$t( 'theme versions from style.css', '1.0' === $theme['plugin']['oldVersion'] && '2.0' === $theme['plugin']['newVersion'], $theme['plugin'] );
+$t( 'missing parent theme is serious', in_array( 'parent-missing', $ids( $theme ), true ), $ids( $theme ) );
+$t( 'theme header rows', in_array( 'Template', wp_list_pluck( $theme['headers'], 'key' ), true ) );
+
+// Modes and labels.
+$int = Report::build( array( 'mode' => 'integrity', 'old' => "$root/installed/check-shop", 'new' => "$root/upload/check-shop", 'folder' => 'check-shop' ) );
+$t( 'integrity labels', 'WordPress.org' === $int['labels']['old'] && 'Installed' === $int['labels']['new'] );
+$t( 'integrity has no changelog', null === $int['changelog'] );
+$t( 'integrity flags changed PHP', in_array( 'integrity-php', $ids( $int ), true ), $ids( $int ) );
+
+// Checksums.
+$sums = array();
+foreach ( ( new Package( "$root/installed/check-shop" ) )->files() as $rel => $info ) {
+	$sums[ $rel ] = array(
+		'md5'    => array( $info['hash'] ),
+		'sha256' => array(),
+	);
+}
+$base = array_fill_keys( array( 'modified', 'added', 'missing' ), array() ) + array(
+	'status'  => '',
+	'checked' => 0,
+	'more'    => 0,
+);
+$ok   = Integrity::compare( $base, $sums, new Package( "$root/installed/check-shop" ) );
+$t( 'checksums match', 'ok' === $ok['status'] && count( $sums ) === $ok['checked'], $ok );
+$sums['readme.txt']['md5'] = array( str_repeat( '0', 32 ) );
+$sums['gone.php']          = array( 'md5' => array( 'x' ), 'sha256' => array() );
+$put( "$root/installed/check-shop", array( 'new.php' => "<?php\n" ) );
+$bad = Integrity::compare( $base, $sums, new Package( "$root/installed/check-shop" ) );
+$t( 'checksums find modified, added and missing', 'changed' === $bad['status'] && array( 'readme.txt' ) === $bad['modified'] && array( 'new.php' ) === $bad['added'] && array( 'gone.php' ) === $bad['missing'], $bad );
+
+// Markdown for WP-CLI.
+$md = Markdown::report( $sig, true );
+$t( 'markdown has findings and a diff', false !== strpos( $md, '## Findings' ) && false !== strpos( $md, "--- /dev/null\n+++ b/js/track.js\n@@ -0,0 +1 @@" ), $md );
+$t( 'unified diff hunk', "@@ -1,3 +1,3 @@\n a\n-b\n+B\n c\n" === Markdown::unified( "a\nb\nc\n", "a\nB\nc\n" ), Markdown::unified( "a\nb\nc\n", "a\nB\nc\n" ) );
 
 // Clean up.
 require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-base.php';

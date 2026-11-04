@@ -1,4 +1,5 @@
-import { createRoot } from '@wordpress/element';
+import { createRoot, useEffect, useState } from '@wordpress/element';
+import type { ReactNode } from 'react';
 
 // Bundled, so wp-admin never calls out to Google Fonts. Same faces as Routemark: Bricolage
 // Grotesque for the wordmark only, Atkinson Hyperlegible for everything else.
@@ -10,15 +11,63 @@ import '@fontsource/atkinson-hyperlegible-mono/latin-400.css';
 import '@fontsource/atkinson-hyperlegible-mono/latin-700.css';
 
 import App from './App';
+import Integrity from './components/Integrity';
+import Loader from './components/Loader';
 import { readCorePage, takeOver } from './lib/page';
+import { applyTheme, saveTheme, Theme, type ThemeName } from './lib/theme';
+import type { Config, IntegrityPlugin, Report } from './types';
 import './viewer.scss';
 
+function Root( {
+	initial,
+	children,
+}: {
+	initial: ThemeName;
+	children: ReactNode;
+} ) {
+	const [ theme, setTheme ] = useState< ThemeName >( initial );
+	useEffect( () => applyTheme( theme ), [ theme ] );
+	const toggle = () => {
+		const next = theme === 'dark' ? 'light' : 'dark';
+		setTheme( next );
+		saveTheme( next );
+	};
+	return (
+		<Theme.Provider value={ { theme, toggle } }>
+			{ children }
+		</Theme.Provider>
+	);
+}
+
 const mount = document.getElementById( 'patchmark' );
-if ( mount && window.patchmarkReport ) {
+const config: Config = window.patchmarkConfig ?? {
+	view: 'review',
+	theme: 'light',
+	rest: '',
+	nonce: '',
+	version: '',
+};
+const data = window.patchmarkReport;
+
+let view: ReactNode = null;
+if ( config.view === 'integrity' && data && 'plugins' in data ) {
+	view = (
+		<Integrity
+			config={ config }
+			plugins={ data.plugins as IntegrityPlugin[] }
+		/>
+	);
+} else if ( config.fetch ) {
+	view = <Loader config={ config } />;
+} else if ( data && 'files' in data ) {
 	// Read WordPress's links and messages before they are hidden.
-	const page = readCorePage();
+	view = <App report={ data as Report } page={ readCorePage() } />;
+}
+
+if ( mount && view ) {
 	takeOver();
+	applyTheme( config.theme );
 	createRoot( mount ).render(
-		<App report={ window.patchmarkReport } page={ page } />
+		<Root initial={ config.theme }>{ view }</Root>
 	);
 }

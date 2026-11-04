@@ -2,6 +2,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 
 import type { Report, SymbolKind } from '../types';
 import { Dashicon, Empty } from './ui';
+import { useLabels } from '../lib/context';
 
 const KINDS: Array< [ SymbolKind, string ] > = [
 	[ 'functions', __( 'Functions', 'patchmark' ) ],
@@ -12,6 +13,11 @@ const KINDS: Array< [ SymbolKind, string ] > = [
 	[ 'shortcodes', __( 'Shortcodes', 'patchmark' ) ],
 	[ 'post_types', __( 'Post types', 'patchmark' ) ],
 	[ 'blocks', __( 'Blocks', 'patchmark' ) ],
+	[ 'cron', __( 'Scheduled events', 'patchmark' ) ],
+	[ 'admin_pages', __( 'Admin screens', 'patchmark' ) ],
+	[ 'tables', __( 'Database tables', 'patchmark' ) ],
+	[ 'options', __( 'Options it saves', 'patchmark' ) ],
+	[ 'capabilities', __( 'Capabilities it grants', 'patchmark' ) ],
 ];
 
 type Api = Report[ 'api' ];
@@ -32,6 +38,7 @@ export function apiCount( api: Api ) {
 const MAX_SHOWN = 40;
 
 export default function ApiChanges( { api }: { api: Api } ) {
+	const labels = useLabels();
 	const { total, removed } = apiCount( api );
 
 	if ( total === 0 ) {
@@ -101,12 +108,8 @@ export default function ApiChanges( { api }: { api: Api } ) {
 								<th scope="col">
 									{ __( 'Package', 'patchmark' ) }
 								</th>
-								<th scope="col">
-									{ __( 'Installed', 'patchmark' ) }
-								</th>
-								<th scope="col">
-									{ __( 'Uploaded', 'patchmark' ) }
-								</th>
+								<th scope="col">{ labels.old }</th>
+								<th scope="col">{ labels.new }</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -179,7 +182,7 @@ function Side( {
 							{ list.length > MAX_SHOWN && (
 								<li className="pmk-muted">
 									{ sprintf(
-										/* translators: %d: number of more names */
+										/* translators: %d: number of more items */
 										__( 'and %d more', 'patchmark' ),
 										list.length - MAX_SHOWN
 									) }

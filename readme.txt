@@ -1,18 +1,24 @@
 === Patchmark ===
 Contributors: cccode
-Tags: plugin update, diff, security, changelog, code review
+Tags: plugin update, diff, security, integrity, code review
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-See exactly what a plugin zip changes before it replaces the installed copy: files, risky code, changelog and removed functions.
+See what a plugin or theme zip, or an update, changes before it replaces the installed copy. Check plugins against WordPress.org.
 
 == Description ==
 
-When you upload a zip for a plugin that is already installed, WordPress shows a small table (name, version, author, requirements) and a button to replace it. Patchmark takes over that screen and turns it into a proper review, with Cancel and Replace in its top bar. When there are serious findings, Replace takes a second click.
+When you upload a zip for a plugin or theme that is already installed, WordPress shows a small table (name, version, author, requirements) and a button to replace it. Patchmark takes over that screen and turns it into a proper review, with Cancel and Replace in its top bar. When there are serious findings, Replace takes a second click.
+
+The same review is available in three more places:
+
+* **Updates from WordPress.org.** Every update row on the Plugins screen gets a **Review the changes first** link. Patchmark downloads the update, compares it with what you have, and puts **Update** in its top bar.
+* **Integrity check.** Tools › Patchmark checks installed plugins against the checksums WordPress.org publishes for every version it hosts, and lists files that were modified, added or deleted since installation. **See what changed** opens a full review of your copy against WordPress.org's original.
+* **WP-CLI.** `wp patchmark diff`, `wp patchmark update` and `wp patchmark check` print the same findings as a table, JSON or Markdown, and exit with status 1 on serious findings, for deploy scripts and CI.
 
 = Review =
 
@@ -20,7 +26,9 @@ Everything worth a second look, most serious first, each linked to the exact fil
 
 * **Header changes**: older version than installed, same version with different files, a different plugin name or author, a new **Update URI** (future updates would come from somewhere else), new requirements, missing required plugins, a renamed main file (the plugin would be deactivated), a changed text domain.
 * **Unusual files**: .htaccess and .user.ini, PHP files with odd extensions (.phtml, .phar, image.jpg.php), PHP in image or font folders, executables and shell scripts, bundled archives.
-* **Risky code** that is new in the upload: eval and decode-and-run, shell commands, includes and unserialize of request data, long encoded strings, code that creates users or roles, new outgoing requests and new web addresses.
+* **Risky code** that is new in the upload: eval and decode-and-run, shell commands, includes and unserialize of request data, long encoded strings, names hidden in \x escapes or chr() chains, minified PHP, code that creates users or roles or grants capabilities, browser beacons, new outgoing requests and new web addresses.
+* **What it adds to the site**: new scheduled events, database tables and admin screens.
+* **Themes**: a parent theme that isn't installed, a changed parent theme, and whether the theme (or its parent) is the one visitors see.
 
 PHP is read with the tokenizer, so `$db->exec()` or "eval" in a comment is not mistaken for the real thing, and only code that was not in the installed copy of the same file is reported.
 
@@ -38,29 +46,51 @@ The entries from readme.txt (or CHANGELOG.md) between the installed and the uplo
 
 = API changes =
 
-Functions, classes, public methods, hooks, REST routes, shortcodes, post types and blocks the upload adds or removes, plus Composer libraries that are added, removed or updated. Removed names are what breaks themes, snippets and other plugins that rely on them.
+Functions, classes, public methods, hooks, REST routes, shortcodes, post types, blocks, scheduled events, admin screens, database tables, options and capabilities the new version adds or removes, plus Composer libraries that are added, removed or updated. Removed names are what breaks themes, snippets and other plugins that rely on them.
+
+= Export =
+
+Save any review as an HTML report (opens in any browser, prints to PDF), as Markdown for a ticket or pull request, or as a .patch. It is built in your browser from what is already on the page.
+
+= Dark theme =
+
+One click in the top bar. The choice is saved for your user and applies on every screen Patchmark shows.
 
 = Light =
 
-Nothing runs except on the upload screen, and only when the plugin is already installed. Only files that changed are read. Nothing is stored in the database and nothing is sent anywhere; leaving the page discards the review.
+Nothing runs on the front end. On the upload screen Patchmark only steps in when the plugin or theme is already installed, and only files that changed are read. Reviews are never stored: leaving the page discards them. The only thing saved is your light or dark choice, as user meta.
 
 A clean review is not a guarantee. Only install code from sources you trust.
 
 == Installation ==
 
 1. Install and activate Patchmark.
-2. Go to **Plugins › Add New › Upload Plugin** and upload a zip of a plugin you already have installed.
-3. Read the review, then choose **Replace current with uploaded** or **Cancel and go back** in its top bar.
+2. Upload a zip of a plugin or theme you already have installed (**Plugins › Add New › Upload Plugin**, or **Appearance › Themes › Add New › Upload Theme**), or click **Review the changes first** next to a plugin update.
+3. Read the review, then choose **Replace** or **Update**, or **Cancel**, in its top bar.
+4. To check installed plugins against WordPress.org, go to **Tools › Patchmark**.
 
 == Frequently Asked Questions ==
 
 = Where are the settings? =
 
-There are none. The review appears on the upload screen when it has something to compare.
+There are none. The review appears on the upload screen when it has something to compare, and the integrity check is under Tools › Patchmark.
 
 = Does it work for themes? =
 
-Not yet. Plugins only.
+Yes, for theme zips you upload. Update reviews and the integrity check are for plugins, since WordPress.org only publishes checksums for plugins.
+
+= Which plugins can the integrity check verify? =
+
+Plugins hosted on WordPress.org, at a version WordPress.org still has. Premium plugins and plugins from GitHub show as "can't check"; review their updates by uploading the zip.
+
+= How do I use it from the command line? =
+
+    wp patchmark diff woocommerce ~/woocommerce.9.4.0.zip
+    wp patchmark diff ./old-folder ./new.zip --format=markdown > review.md
+    wp patchmark update akismet --fail-on=warn
+    wp patchmark check --all --diff
+
+Each side of `diff` can be a folder, a zip, or the folder name of an installed plugin or theme. `--format` is table, json or markdown. The commands exit with status 1 when there are serious findings (or, for `check`, changed plugins).
 
 = How large a plugin can it handle? =
 
@@ -76,6 +106,18 @@ No. It points at changes worth reading. It can't prove a plugin is safe, and it 
 2. The file browser with a split diff and word highlights.
 3. Changelog entries between the two versions, with the upgrade notice.
 4. API changes: removed and added functions, hooks and routes, and bundled libraries.
+5. Tools › Patchmark: installed plugins checked against WordPress.org's checksums.
+6. Reviewing an update from WordPress.org before installing it, in the dark theme.
+
+== External services ==
+
+Patchmark contacts WordPress.org only when you ask it to, and only downloads.wordpress.org:
+
+* **Review the changes first** downloads the update package WordPress has already found for that plugin (the same URL WordPress would install from).
+* **Check** and **Check all plugins** on Tools › Patchmark download the checksum list for each plugin's installed version from `https://downloads.wordpress.org/plugin-checksums/<slug>/<version>.json`.
+* **See what changed** downloads WordPress.org's zip of the installed version from `https://downloads.wordpress.org/plugin/<slug>.<version>.zip`.
+
+The requests carry the plugin slug and version in the address, and the headers WordPress sends with every request it makes (including your site's address in the user agent). Nothing about your site's content or users is sent. WordPress.org's terms: https://wordpress.org/about/privacy/
 
 == Development ==
 
@@ -97,6 +139,17 @@ Patchmark bundles the Bricolage Grotesque font (Copyright 2022 The Bricolage Gro
 Syntax highlighting uses Prism (https://prismjs.com), MIT license, bundled with the plugin.
 
 == Changelog ==
+
+= 1.1.0 =
+* New: themes. Uploading a zip for an installed theme gets the same review, with checks for a missing or changed parent theme and the active theme.
+* New: review updates from WordPress.org before installing them, from a link in each update row on the Plugins screen.
+* New: Tools › Patchmark checks installed plugins against WordPress.org's checksums, and compares a changed plugin with WordPress.org's original.
+* New: WP-CLI commands `wp patchmark diff`, `update` and `check`, with table, JSON and Markdown output and an exit status for CI.
+* New: export a review as an HTML report or Markdown, next to the .patch download.
+* New: dark theme, saved per user.
+* New checks: names hidden in escapes or chr() chains, minified PHP, preg_replace /e, strrev, add_cap(), navigator.sendBeacon(), and new scheduled events, database tables and admin screens.
+* API changes now also list scheduled events, admin screens, database tables, options and capabilities.
+* A translation template is included, ready for translate.wordpress.org.
 
 = 1.0.0 =
 * First release: takes over the "already installed" upload screen with a review, a file browser with split and unified diffs, the changelog in between and API changes.

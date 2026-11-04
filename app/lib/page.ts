@@ -26,7 +26,7 @@ export function readCorePage(): CorePage {
 		'a.update-from-upload-overwrite'
 	);
 	const cancelLink = wrap?.querySelector< HTMLAnchorElement >(
-		'a[href*="upload-plugin-cancel-overwrite"]'
+		'a[href*="cancel-overwrite"]'
 	);
 
 	const noticeEl = wrap?.querySelector( '.update-from-upload-notice' );
@@ -65,6 +65,14 @@ export function readCorePage(): CorePage {
 			: null,
 		blocked,
 	};
+}
+
+// The same shape, for screens Patchmark draws itself (update and integrity reviews).
+export function ownPage(
+	replace: { url: string; label: string } | null,
+	cancel: { url: string; label: string } | null
+): CorePage {
+	return { zip: '', replace, cancel, notice: null, blocked: [] };
 }
 
 // The full-page layout is switched on from here, so without JavaScript the regular WordPress

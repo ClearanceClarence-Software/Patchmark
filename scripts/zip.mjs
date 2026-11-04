@@ -1,4 +1,4 @@
-// Builds dist/unified-blocklist-<version>.zip with only what the plugin needs to run.
+// Builds dist/patchmark-<version>.zip with only what the plugin needs to run.
 // Run `npm run build` first (`npm run zip` does both).
 //
 // The list is kept explicit on purpose: anything not named here (app source,
@@ -7,7 +7,8 @@ import { createWriteStream, existsSync, mkdirSync, readFileSync } from 'node:fs'
 import archiver from 'archiver';
 
 const SLUG = 'patchmark';
-const FILES = [ `${ SLUG }.php`, 'readme.txt' ];
+// The template only: translations come from translate.wordpress.org as language packs.
+const FILES = [ `${ SLUG }.php`, 'readme.txt', `languages/${ SLUG }.pot` ];
 const DIRS = [ 'src', 'build', 'licenses' ];
 
 const { version } = JSON.parse( readFileSync( 'package.json', 'utf8' ) );
@@ -27,7 +28,7 @@ const target = `dist/${ SLUG }-${ version }.zip`;
 const zip = archiver( 'zip', { zlib: { level: 9 } } );
 zip.pipe( createWriteStream( target ) );
 
-// Everything goes under unified-blocklist/, so it unzips straight into wp-content/plugins.
+// Everything goes under patchmark/, so it unzips straight into wp-content/plugins.
 FILES.forEach( ( f ) => zip.file( f, { name: `${ SLUG }/${ f }` } ) );
 DIRS.forEach( ( d ) => zip.directory( d, `${ SLUG }/${ d }` ) );
 

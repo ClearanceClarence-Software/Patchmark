@@ -1,0 +1,1340 @@
+# Copyright (C) 2026 CC Software
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Patchmark 1.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/ClearanceClarence-Software/Patchmark/issues\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-04T13:30:01+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: patchmark\n"
+
+#. Plugin Name of the plugin
+#: patchmark.php
+#: src/Screen.php:40
+#: src/Screen.php:41
+#: src/Screen.php:142
+msgid "Patchmark"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: patchmark.php
+msgid "https://github.com/ClearanceClarence-Software/Patchmark"
+msgstr ""
+
+#. Description of the plugin
+#: patchmark.php
+msgid "See exactly what a plugin or theme zip, or an update from WordPress.org, changes before it replaces the installed copy, and check installed plugins against WordPress.org."
+msgstr ""
+
+#. Author of the plugin
+#: patchmark.php
+msgid "CC Software"
+msgstr ""
+
+#. Author URI of the plugin
+#: patchmark.php
+msgid "https://github.com/ClearanceClarence-Software"
+msgstr ""
+
+#: src/Integrity.php:36
+#: src/Remote.php:150
+msgid "That plugin is not installed."
+msgstr ""
+
+#: src/Integrity.php:57
+msgid "Not on WordPress.org, or WordPress.org has no checksums for this version."
+msgstr ""
+
+#: src/Remote.php:52
+msgid "Patchmark needs direct access to the file system to unpack the download. Upload the zip on Plugins › Add New instead; the review is shown there too."
+msgstr ""
+
+#: src/Remote.php:57
+msgid "Could not create a temporary folder."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: src/Remote.php:122
+#, php-format
+msgid "WordPress.org answered with HTTP %d."
+msgstr ""
+
+#: src/Remote.php:157
+msgid "WordPress has not found an update for this plugin. Check for updates on Dashboard › Updates and try again."
+msgstr ""
+
+#. translators: %s: version.
+#: src/Remote.php:170
+#, php-format
+msgid "WordPress.org has no copy of version %s of this plugin, so there is nothing to compare with. Plugins from elsewhere can only be checked by uploading their zip."
+msgstr ""
+
+#: src/Report.php:158
+msgid "WordPress.org"
+msgstr ""
+
+#: src/Report.php:159
+#: src/Report.php:164
+#: src/Report.php:169
+#: build/index.js:4029
+msgid "Installed"
+msgstr ""
+
+#: src/Report.php:165
+msgid "Update"
+msgstr ""
+
+#: src/Report.php:170
+#: build/index.js:4030
+msgid "Uploaded"
+msgstr ""
+
+#: src/Report.php:216
+msgid "Theme name"
+msgstr ""
+
+#: src/Report.php:216
+msgid "Plugin name"
+msgstr ""
+
+#: src/Report.php:217
+msgid "Version"
+msgstr ""
+
+#: src/Report.php:218
+msgid "Author"
+msgstr ""
+
+#: src/Report.php:219
+msgid "Requires WordPress"
+msgstr ""
+
+#: src/Report.php:220
+msgid "Requires PHP"
+msgstr ""
+
+#: src/Report.php:224
+msgid "Parent theme"
+msgstr ""
+
+#: src/Report.php:225
+#: src/Report.php:233
+msgid "Description"
+msgstr ""
+
+#: src/Report.php:226
+msgid "Theme URI"
+msgstr ""
+
+#: src/Report.php:227
+#: src/Report.php:235
+#: src/Review.php:314
+msgid "Author URI"
+msgstr ""
+
+#: src/Report.php:228
+#: src/Report.php:236
+msgid "Update URI"
+msgstr ""
+
+#: src/Report.php:229
+#: src/Report.php:237
+msgid "Text domain"
+msgstr ""
+
+#: src/Report.php:234
+#: src/Review.php:313
+msgid "Plugin URI"
+msgstr ""
+
+#: src/Report.php:238
+msgid "Requires plugins"
+msgstr ""
+
+#: src/Report.php:239
+msgid "Network only"
+msgstr ""
+
+#: src/Report.php:248
+#: src/Report.php:249
+msgid "Yes"
+msgstr ""
+
+#: src/Report.php:248
+#: src/Report.php:249
+msgid "No"
+msgstr ""
+
+#. translators: 1: uploaded version, 2: installed version.
+#: src/Review.php:258
+#, php-format
+msgid "This is an older version (%1$s) than the one installed (%2$s)"
+msgstr ""
+
+#: src/Review.php:259
+msgid "Database changes made by the newer version are not undone. Check the changelog below for what you give up."
+msgstr ""
+
+#. translators: %s: version.
+#: src/Review.php:269
+#, php-format
+msgid "Both are version %s, but the files differ"
+msgstr ""
+
+#: src/Review.php:270
+msgid "Two different builds with one version number make it hard to tell later which one a site runs. Consider bumping the version."
+msgstr ""
+
+#: src/Review.php:280
+msgid "The theme name is different"
+msgstr ""
+
+#: src/Review.php:280
+msgid "The plugin name is different"
+msgstr ""
+
+#. translators: 1: installed name, 2: new name.
+#: src/Review.php:282
+#, php-format
+msgid "\"%1$s\" would be replaced by \"%2$s\". The new copy may be something else that happens to use the same folder name."
+msgstr ""
+
+#: src/Review.php:292
+msgid "The author is different"
+msgstr ""
+
+#. translators: 1: installed author, 2: new author.
+#: src/Review.php:294
+#, php-format
+msgid "Installed: %1$s. New: %2$s. Plugins and themes do change hands, but make sure this copy came from someone you trust."
+msgstr ""
+
+#: src/Review.php:304
+msgid "Future updates would come from somewhere else"
+msgstr ""
+
+#. translators: %s: Update URI.
+#: src/Review.php:306
+#, php-format
+msgid "The new version sets Update URI to %s. WordPress then stops offering updates from WordPress.org, and whoever controls that address decides what the next update contains."
+msgstr ""
+
+#: src/Review.php:309
+msgid "The Update URI header was removed"
+msgstr ""
+
+#: src/Review.php:309
+msgid "Updates will be looked up on WordPress.org by the plugin folder name."
+msgstr ""
+
+#. translators: 1: header name, 2: old host, 3: new host.
+#: src/Review.php:320
+#, php-format
+msgid "%1$s moved from %2$s to %3$s"
+msgstr ""
+
+#: src/Review.php:326
+#: src/Review.php:332
+msgid "WordPress will refuse to install it."
+msgstr ""
+
+#. translators: 1: required PHP version, 2: server PHP version.
+#: src/Review.php:328
+#, php-format
+msgid "Needs PHP %1$s, this server runs %2$s"
+msgstr ""
+
+#. translators: 1: required WordPress version, 2: installed WordPress version.
+#: src/Review.php:334
+#, php-format
+msgid "Needs WordPress %1$s, this site runs %2$s"
+msgstr ""
+
+#. translators: 1: old minimum, 2: new minimum.
+#: src/Review.php:338
+#, php-format
+msgid "Minimum PHP goes from %1$s to %2$s"
+msgstr ""
+
+#. translators: 1: old minimum, 2: new minimum.
+#: src/Review.php:338
+msgid "This server meets it."
+msgstr ""
+
+#. translators: %s: comma-separated plugin slugs.
+#: src/Review.php:364
+msgid "Needs plugins that are not active"
+msgstr ""
+
+#. translators: %s: comma-separated plugin slugs.
+#: src/Review.php:364
+#, php-format
+msgid "Requires Plugins lists %s. WordPress will not activate it until they are installed and active."
+msgstr ""
+
+#. translators: 1: old main file, 2: new main file.
+#: src/Review.php:380
+#, php-format
+msgid "The main file is renamed from %1$s to %2$s"
+msgstr ""
+
+#: src/Review.php:381
+msgid "WordPress tracks active plugins by this file name, so the plugin will be deactivated after the replacement. Activate it again afterwards."
+msgstr ""
+
+#. translators: 1: old text domain, 2: new text domain.
+#: src/Review.php:387
+#, php-format
+msgid "Text domain changes from %1$s to %2$s"
+msgstr ""
+
+#. translators: 1: old text domain, 2: new text domain.
+#: src/Review.php:387
+msgid "Existing translations may stop loading."
+msgstr ""
+
+#: src/Review.php:391
+msgid "It becomes a network-only plugin"
+msgstr ""
+
+#: src/Review.php:391
+msgid "On multisite it can then only be activated network-wide."
+msgstr ""
+
+#. translators: 1: stable tag, 2: version.
+#: src/Review.php:397
+#, php-format
+msgid "readme.txt says Stable tag %1$s, style.css says Version %2$s"
+msgstr ""
+
+#. translators: 1: stable tag, 2: version.
+#: src/Review.php:397
+#, php-format
+msgid "readme.txt says Stable tag %1$s, the plugin says Version %2$s"
+msgstr ""
+
+#. translators: %s: parent theme folder.
+#: src/Review.php:415
+#, php-format
+msgid "Needs the parent theme %s, which is not installed"
+msgstr ""
+
+#: src/Review.php:416
+msgid "A child theme without its parent breaks the site's front end. Install the parent first."
+msgstr ""
+
+#. translators: %s: parent theme folder.
+#: src/Review.php:421
+#, php-format
+msgid "Becomes a child theme of %s"
+msgstr ""
+
+#: src/Review.php:423
+msgid "Is no longer a child theme"
+msgstr ""
+
+#. translators: 1: old parent theme, 2: new parent theme.
+#: src/Review.php:426
+#, php-format
+msgid "The parent theme changes from %1$s to %2$s"
+msgstr ""
+
+#: src/Review.php:428
+msgid "Templates and styles will come from a different place after the replacement."
+msgstr ""
+
+#: src/Review.php:433
+msgid "This is the active theme"
+msgstr ""
+
+#: src/Review.php:433
+#: src/Review.php:435
+msgid "Visitors see the new version as soon as it replaces the installed one."
+msgstr ""
+
+#: src/Review.php:435
+msgid "This is the parent of the active theme"
+msgstr ""
+
+#. translators: %d: number of PHP files.
+#: src/Review.php:459
+#, php-format
+msgid "%d PHP file differs from WordPress.org's copy"
+msgid_plural "%d PHP files differ from WordPress.org's copy"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Review.php:462
+msgid "PHP that was added or changed after installation runs on every request. If you didn't edit it yourself, treat the site as compromised: replace the plugin with a fresh copy and look for other changes."
+msgstr ""
+
+#. translators: %d: number of files.
+#: src/Review.php:470
+#, php-format
+msgid "%d file differs from WordPress.org's copy"
+msgid_plural "%d files differ from WordPress.org's copy"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Review.php:473
+msgid "No PHP was changed, but other files were. Check that the changes are yours."
+msgstr ""
+
+#: src/Review.php:514
+msgid "Adds or changes server configuration files"
+msgstr ""
+
+#: src/Review.php:514
+msgid "Files such as .htaccess and .user.ini change how the web server or PHP behaves for the whole folder. Plugins rarely need them; read them before replacing."
+msgstr ""
+
+#: src/Review.php:517
+msgid "PHP files with unusual extensions"
+msgstr ""
+
+#: src/Review.php:517
+msgid "Extensions like .phtml or .phar, and names like image.jpg.php, are a classic way to slip code past a quick look."
+msgstr ""
+
+#: src/Review.php:520
+msgid "PHP files in asset folders"
+msgstr ""
+
+#: src/Review.php:520
+msgid "PHP code in folders meant for images, fonts or styles is unusual. Check that these files belong there."
+msgstr ""
+
+#: src/Review.php:523
+msgid "Contains executables or scripts"
+msgstr ""
+
+#: src/Review.php:523
+msgid "A WordPress plugin does not normally ship programs or shell scripts."
+msgstr ""
+
+#: src/Review.php:526
+msgid "Bundles archives"
+msgstr ""
+
+#: src/Review.php:526
+msgid "The contents of archives inside the zip are not compared."
+msgstr ""
+
+#: src/Review.php:529
+msgid "Adds hidden files"
+msgstr ""
+
+#: src/Review.php:529
+msgid "Files starting with a dot are hidden in most file browsers."
+msgstr ""
+
+#: src/Review.php:535
+msgid "Almost nothing is shared with the installed copy"
+msgstr ""
+
+#: src/Review.php:535
+msgid "Most files were removed or replaced. This may be a complete rewrite, or a different plugin."
+msgstr ""
+
+#: src/Review.php:544
+msgid "Runs code built from strings"
+msgstr ""
+
+#: src/Review.php:544
+msgid "eval() and similar calls run text as code. Combined with decoding (base64 and friends) it is the most common shape of injected malware."
+msgstr ""
+
+#: src/Review.php:545
+msgid "Includes files named by the request"
+msgstr ""
+
+#: src/Review.php:545
+msgid "include or require with a value taken from $_GET, $_POST, $_REQUEST or $_COOKIE lets a visitor choose which file runs."
+msgstr ""
+
+#: src/Review.php:546
+msgid "Unserializes data from the request"
+msgstr ""
+
+#: src/Review.php:546
+msgid "unserialize() on visitor input can create objects the attacker chooses. Plugins should use JSON instead."
+msgstr ""
+
+#: src/Review.php:547
+msgid "Runs shell commands"
+msgstr ""
+
+#: src/Review.php:547
+msgid "exec(), shell_exec(), system(), backticks and similar run programs on the server."
+msgstr ""
+
+#: src/Review.php:548
+msgid "Long encoded strings"
+msgstr ""
+
+#: src/Review.php:548
+msgid "Strings of thousands of base64 characters usually hide code or data. Fonts and images inlined as data URIs are the harmless exception."
+msgstr ""
+
+#: src/Review.php:549
+msgid "Creates functions at runtime"
+msgstr ""
+
+#: src/Review.php:549
+msgid "create_function() and assert() can run strings as code."
+msgstr ""
+
+#: src/Review.php:550
+msgid "Creates users, roles or logins"
+msgstr ""
+
+#: src/Review.php:550
+msgid "New code that creates accounts, adds roles or sets login cookies. Expected in membership plugins, a red flag anywhere else."
+msgstr ""
+
+#: src/Review.php:551
+msgid "Decodes obfuscated data"
+msgstr ""
+
+#: src/Review.php:551
+msgid "base64_decode(), gzinflate(), str_rot13() and similar. Common and often harmless, but worth knowing what is being decoded."
+msgstr ""
+
+#: src/Review.php:552
+msgid "New outgoing requests"
+msgstr ""
+
+#: src/Review.php:552
+msgid "Code that contacts other servers. Check where it connects and what it sends."
+msgstr ""
+
+#: src/Review.php:553
+msgid "Writes files"
+msgstr ""
+
+#: src/Review.php:553
+msgid "New code that writes files to disk."
+msgstr ""
+
+#: src/Review.php:554
+msgid "Hides names in escapes or character codes"
+msgstr ""
+
+#: src/Review.php:554
+msgid "Strings spelled as \\x65\\x76… or chr(101).chr(118)… keep function names out of sight of searches. Real plugins have no reason to do this."
+msgstr ""
+
+#: src/Review.php:555
+msgid "Very long lines of PHP"
+msgstr ""
+
+#: src/Review.php:555
+msgid "Thousands of characters of code on one line. PHP is rarely minified; injected code often is."
+msgstr ""
+
+#: src/Review.php:556
+msgid "Gives roles new capabilities"
+msgstr ""
+
+#: src/Review.php:556
+msgid "add_cap() changes what a role may do, for every user with that role, and the change stays after the plugin is removed."
+msgstr ""
+
+#: src/Review.php:557
+msgid "Sends data from visitors’ browsers"
+msgstr ""
+
+#: src/Review.php:557
+msgid "navigator.sendBeacon() posts data in the background, often for analytics. Check where it goes and whether your privacy policy covers it."
+msgstr ""
+
+#: src/Review.php:592
+msgid "Decodes text and runs it as code"
+msgstr ""
+
+#. translators: %d: number of web addresses.
+#: src/Review.php:616
+#, php-format
+msgid "%d new web address in the code"
+msgid_plural "%d new web addresses in the code"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Review.php:625
+msgid "Some large files were not scanned"
+msgstr ""
+
+#: src/Review.php:625
+msgid "Files over 2 MB, and anything past 40 MB of changed code, are compared but not read for the checks above."
+msgstr ""
+
+#: src/Review.php:637
+msgid "Schedules new background tasks"
+msgstr ""
+
+#: src/Review.php:637
+msgid "WP-Cron events run on their own schedule, also when nobody is looking at the site."
+msgstr ""
+
+#: src/Review.php:638
+msgid "Creates new database tables"
+msgstr ""
+
+#: src/Review.php:638
+msgid "Tables usually stay in the database after the plugin is removed."
+msgstr ""
+
+#: src/Review.php:639
+msgid "Adds admin screens"
+msgstr ""
+
+#: src/Review.php:639
+msgid "New pages in wp-admin."
+msgstr ""
+
+#: src/Screen.php:105
+msgid "Back to Plugins"
+msgstr ""
+
+#: src/Screen.php:105
+msgid "Back to the check"
+msgstr ""
+
+#. translators: %s: version.
+#: src/Screen.php:112
+#, php-format
+msgid "Update to %s"
+msgstr ""
+
+#: src/Screen.php:143
+msgid "Loading…"
+msgstr ""
+
+#: src/Screen.php:144
+msgid "Patchmark needs JavaScript to show its checks."
+msgstr ""
+
+#: src/Updates.php:55
+msgid "Review the changes first"
+msgstr ""
+
+#: src/Updates.php:67
+msgid "Check plugins"
+msgstr ""
+
+#. translators: %s: error message.
+#: src/Upload.php:141
+#, php-format
+msgid "Patchmark could not compare the files: %s"
+msgstr ""
+
+#. translators: 1: changed files, 2: unchanged files, 3: findings.
+#: src/Upload.php:153
+#, php-format
+msgid "%1$d files changed, %2$d unchanged, %3$d findings. Turn on JavaScript to see the details."
+msgstr ""
+
+#: src/Upload.php:159
+msgid "Loading the comparison…"
+msgstr ""
+
+#: build/index.js:3884
+#: build/index.js:4082
+msgid "Added"
+msgstr ""
+
+#: build/index.js:3885
+#: build/index.js:4078
+msgid "Removed"
+msgstr ""
+
+#: build/index.js:3886
+msgid "Moved"
+msgstr ""
+
+#: build/index.js:3887
+#: build/index.js:6643
+msgid "Modified"
+msgstr ""
+
+#: build/index.js:3888
+msgid "Whitespace only"
+msgstr ""
+
+#: build/index.js:3999
+msgid "Cancel and go back"
+msgstr ""
+
+#: build/index.js:4007
+msgid "Click again to update anyway"
+msgstr ""
+
+#: build/index.js:4007
+msgid "Click again to replace anyway"
+msgstr ""
+
+#: build/index.js:4007
+msgid "Replace current with uploaded"
+msgstr ""
+
+#: build/index.js:4012
+msgid "Can’t replace"
+msgstr ""
+
+#: build/index.js:4016
+msgid "There are serious findings. Updating takes a second click."
+msgstr ""
+
+#: build/index.js:4016
+msgid "There are serious findings. Replacing takes a second click."
+msgstr ""
+
+#: build/index.js:4038
+msgid "Functions"
+msgstr ""
+
+#: build/index.js:4038
+msgid "Classes"
+msgstr ""
+
+#: build/index.js:4038
+msgid "Public methods"
+msgstr ""
+
+#: build/index.js:4038
+msgid "Hooks it fires"
+msgstr ""
+
+#: build/index.js:4038
+msgid "REST routes"
+msgstr ""
+
+#: build/index.js:4038
+msgid "Shortcodes"
+msgstr ""
+
+#: build/index.js:4038
+msgid "Post types"
+msgstr ""
+
+#: build/index.js:4038
+msgid "Blocks"
+msgstr ""
+
+#: build/index.js:4038
+msgid "Scheduled events"
+msgstr ""
+
+#: build/index.js:4038
+msgid "Admin screens"
+msgstr ""
+
+#: build/index.js:4038
+msgid "Database tables"
+msgstr ""
+
+#: build/index.js:4038
+msgid "Options it saves"
+msgstr ""
+
+#: build/index.js:4038
+msgid "Capabilities it grants"
+msgstr ""
+
+#: build/index.js:4059
+msgid "No functions, classes, hooks or routes were added or removed."
+msgstr ""
+
+#: build/index.js:4060
+msgid "Code that calls into this plugin, such as a theme or another plugin, keeps working as far as names go."
+msgstr ""
+
+#. translators: %d: number of removed names
+#: build/index.js:4072
+#, js-format
+msgid "%d name is removed."
+msgid_plural "%d names are removed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:4073
+msgid "A theme, snippet or other plugin that uses one of them will fail or silently stop working after the replacement. Search your site’s code for them first."
+msgstr ""
+
+#: build/index.js:4089
+msgid "Bundled libraries (Composer)"
+msgstr ""
+
+#: build/index.js:4096
+msgid "Package"
+msgstr ""
+
+#: build/index.js:4116
+msgid "removed"
+msgstr ""
+
+#: build/index.js:4124
+msgid "Read from the PHP in files that changed. Names built at runtime (for example hooks with a variable name) are shown as written in the code."
+msgstr ""
+
+#: build/index.js:4124
+msgid "Some very large files were not read."
+msgstr ""
+
+#: build/index.js:4140
+msgid "Nothing"
+msgstr ""
+
+#. translators: %d: number of more items
+#: build/index.js:4158
+#: build/index.js:5672
+#, js-format
+msgid "and %d more"
+msgstr ""
+
+#: build/index.js:4180
+msgid "No changelog entries between these versions."
+msgstr ""
+
+#. translators: %s: file name
+#: build/index.js:4182
+#, js-format
+msgid "%s has a changelog, but no entry for a version after the installed one."
+msgstr ""
+
+#: build/index.js:4182
+msgid "The upload has no readme.txt or CHANGELOG.md to read it from."
+msgstr ""
+
+#. translators: 1: installed version, 2: uploaded version, 3: file name
+#: build/index.js:4190
+#, js-format
+msgid "Going back from %1$s to %2$s removes these changes (from the installed %3$s):"
+msgstr ""
+
+#. translators: 1: installed version, 2: uploaded version, 3: file name
+#: build/index.js:4191
+#, js-format
+msgid "Changes after %1$s, up to %2$s, from %3$s:"
+msgstr ""
+
+#: build/index.js:4198
+msgid "Upgrade notice:"
+msgstr ""
+
+#. translators: %d: number of older entries
+#: build/index.js:4224
+#, js-format
+msgid "%d older entries are not shown."
+msgstr ""
+
+#. translators: %s: number of bytes
+#: build/index.js:4546
+#, js-format
+msgid "%s byte"
+msgid_plural "%s bytes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:4564
+msgid "same size"
+msgstr ""
+
+#: build/index.js:4903
+msgid "Moved without changes. The contents are identical."
+msgstr ""
+
+#: build/index.js:4906
+msgid "Binary file. Only the size and checksum are compared."
+msgstr ""
+
+#: build/index.js:4906
+msgid "This file is over 512 KB, so its contents are not shown. It was still compared and checked."
+msgstr ""
+
+#: build/index.js:4906
+msgid "Left out to keep the page light: the upload has more changed text than fits. It was still compared and checked."
+msgstr ""
+
+#: build/index.js:4909
+msgid "Only line endings or trailing spaces differ. Turn off “Ignore whitespace” to see them."
+msgstr ""
+
+#: build/index.js:4912
+msgid "The file is empty."
+msgstr ""
+
+#. translators: %s: number of lines
+#: build/index.js:4940
+#, js-format
+msgid "Show %s unchanged line"
+msgid_plural "Show %s unchanged lines"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of lines
+#: build/index.js:4958
+#, js-format
+msgid "Show all %s lines"
+msgstr ""
+
+#: build/index.js:5146
+msgid "None"
+msgstr ""
+
+#: build/index.js:5282
+msgid "The upload is identical to the installed copy."
+msgstr ""
+
+#. translators: %s: number of files
+#: build/index.js:5284
+#, js-format
+msgid "All %s files have the same contents."
+msgstr ""
+
+#: build/index.js:5298
+#: build/index.js:5303
+msgid "Filter files"
+msgstr ""
+
+#: build/index.js:5314
+msgid "Search contents"
+msgstr ""
+
+#: build/index.js:5318
+msgid "Show"
+msgstr ""
+
+#: build/index.js:5341
+msgid "Ignore whitespace"
+msgstr ""
+
+#: build/index.js:5345
+msgid "Layout"
+msgstr ""
+
+#: build/index.js:5346
+msgid "Split"
+msgstr ""
+
+#: build/index.js:5346
+msgid "Unified"
+msgstr ""
+
+#: build/index.js:5361
+msgid "Changed files"
+msgstr ""
+
+#: build/index.js:5365
+msgid "No files match."
+msgstr ""
+
+#. translators: %s: number of files
+#: build/index.js:5385
+#, js-format
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:5401
+msgid "Pick a file to see its changes."
+msgstr ""
+
+#: build/index.js:5543
+#: build/index.js:5779
+msgid "Serious"
+msgstr ""
+
+#: build/index.js:5544
+#: build/index.js:5781
+#: build/index.js:6636
+msgid "Check"
+msgstr ""
+
+#: build/index.js:5545
+#: build/index.js:5781
+msgid "Note"
+msgstr ""
+
+#: build/index.js:5563
+#: build/index.js:5805
+#: build/index.js:5866
+msgid "Nothing unusual found."
+msgstr ""
+
+#: build/index.js:5564
+msgid "The header (name, author, version, update source, requirements, main file), file names and locations, and the changed code (eval, shell commands, decoding, request input, new web addresses, user and login changes) were checked. A clean review is not a guarantee: only install code from sources you trust."
+msgstr ""
+
+#: build/index.js:5575
+msgid "Theme header"
+msgstr ""
+
+#: build/index.js:5575
+msgid "Plugin header"
+msgstr ""
+
+#: build/index.js:5584
+msgid "Field"
+msgstr ""
+
+#: build/index.js:5625
+msgid "One of the packages has more than 20,000 files; the rest were not compared."
+msgstr ""
+
+#. translators: %s: number of files
+#: build/index.js:5626
+#, js-format
+msgid "The contents of %s file were left out of the viewer to keep the page light. It is still listed and was still checked."
+msgid_plural "The contents of %s files were left out of the viewer to keep the page light. They are still listed and were still checked."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of places
+#: build/index.js:5667
+#, js-format
+msgid "%d places"
+msgstr ""
+
+#. translators: 1: new side, 2: old side, 3: added files, 4: modified files, 5: removed files, 6: renamed files, 7: unchanged files
+#: build/index.js:5790
+#, js-format
+msgid "%1$s compared with %2$s: %3$d added, %4$d modified, %5$d removed, %6$d renamed, %7$d unchanged."
+msgstr ""
+
+#: build/index.js:5803
+#: build/index.js:5893
+msgid "Findings"
+msgstr ""
+
+#: build/index.js:5819
+#: build/index.js:5867
+msgid "Headers"
+msgstr ""
+
+#: build/index.js:5826
+#: build/index.js:5896
+#: build/index.js:6132
+msgid "Files"
+msgstr ""
+
+#. translators: %d: number of files
+#: build/index.js:5832
+#, js-format
+msgid "…and %d more"
+msgstr ""
+
+#: build/index.js:5837
+#: build/index.js:5898
+msgid "Diff"
+msgstr ""
+
+#. translators: 1: Patchmark version, 2: date
+#: build/index.js:5900
+#, js-format
+msgid "Made with Patchmark %1$s on %2$s."
+msgstr ""
+
+#: build/index.js:6003
+msgid "Switch to the light theme"
+msgstr ""
+
+#: build/index.js:6003
+msgid "Switch to the dark theme"
+msgstr ""
+
+#: build/index.js:6008
+msgid "Dark theme"
+msgstr ""
+
+#: build/index.js:6041
+msgid "Report (HTML)"
+msgstr ""
+
+#: build/index.js:6042
+msgid "Opens in any browser; print it to PDF"
+msgstr ""
+
+#: build/index.js:6046
+msgid "Report (Markdown)"
+msgstr ""
+
+#: build/index.js:6047
+msgid "For tickets, pull requests and chat"
+msgstr ""
+
+#: build/index.js:6051
+msgid "Patch"
+msgstr ""
+
+#: build/index.js:6052
+msgid "Applies with git apply"
+msgstr ""
+
+#: build/index.js:6066
+msgid "Export"
+msgstr ""
+
+#: build/index.js:6127
+#: build/index.js:6305
+msgid "Review"
+msgstr ""
+
+#: build/index.js:6137
+msgid "Changelog"
+msgstr ""
+
+#: build/index.js:6142
+msgid "API changes"
+msgstr ""
+
+#: build/index.js:6172
+msgid "What the update from WordPress.org changes, before you install it"
+msgstr ""
+
+#: build/index.js:6174
+msgid "Your installed copy, compared with WordPress.org’s original of the same version"
+msgstr ""
+
+#: build/index.js:6177
+msgid "Reviewing"
+msgstr ""
+
+#: build/index.js:6182
+msgid "What the upload changes, before it replaces the installed copy"
+msgstr ""
+
+#. translators: %d: number of serious findings
+#: build/index.js:6191
+#, js-format
+msgid "%d serious finding"
+msgid_plural "%d serious findings"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of findings to check
+#: build/index.js:6199
+#, js-format
+msgid "%d thing to check"
+msgid_plural "%d things to check"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:6206
+msgid "Matches WordPress.org’s copy"
+msgstr ""
+
+#: build/index.js:6206
+msgid "Nothing unusual found"
+msgstr ""
+
+#: build/index.js:6229
+msgid "WordPress won’t replace the theme:"
+msgstr ""
+
+#: build/index.js:6229
+msgid "WordPress won’t replace the plugin:"
+msgstr ""
+
+#: build/index.js:6256
+msgid "upgrade"
+msgstr ""
+
+#: build/index.js:6256
+msgid "downgrade"
+msgstr ""
+
+#: build/index.js:6256
+msgid "same version"
+msgstr ""
+
+#: build/index.js:6264
+msgid "Files changed"
+msgstr ""
+
+#. translators: %s: number of unchanged files
+#: build/index.js:6269
+#, js-format
+msgid "of %s"
+msgstr ""
+
+#: build/index.js:6274
+msgid "Breakdown"
+msgstr ""
+
+#: build/index.js:6293
+msgid "Size"
+msgstr ""
+
+#. translators: 1: milliseconds, 2: plugin or theme folder
+#: build/index.js:6350
+#, js-format
+msgid "Compared in %1$s ms. Folder: %2$s. Nothing is stored; leaving this page discards the review."
+msgstr ""
+
+#: build/index.js:6365
+msgid "The check failed."
+msgstr ""
+
+#: build/index.js:6437
+msgid "Installed plugins, checked against WordPress.org"
+msgstr ""
+
+#: build/index.js:6444
+msgid "Stop"
+msgstr ""
+
+#: build/index.js:6450
+msgid "Check all plugins"
+msgstr ""
+
+#: build/index.js:6460
+msgid "Plugin integrity"
+msgstr ""
+
+#: build/index.js:6463
+msgid "WordPress.org publishes a checksum for every file of every plugin version it hosts. A file that doesn’t match was changed after it was installed: by you, by another plugin, or by an attacker. Plugins from elsewhere can’t be checked this way; review their updates by uploading the zip."
+msgstr ""
+
+#. translators: %d: number of plugins
+#: build/index.js:6472
+#, js-format
+msgid "%d plugin was changed"
+msgid_plural "%d plugins were changed"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: checked, 2: total
+#: build/index.js:6473
+#, js-format
+msgid "%1$d of %2$d checked, nothing changed"
+msgstr ""
+
+#: build/index.js:6478
+msgid "Matches"
+msgstr ""
+
+#: build/index.js:6485
+msgid "Changed"
+msgstr ""
+
+#: build/index.js:6492
+msgid "Can’t check"
+msgstr ""
+
+#: build/index.js:6506
+msgid "Plugin"
+msgstr ""
+
+#: build/index.js:6509
+msgid "Result"
+msgstr ""
+
+#: build/index.js:6514
+msgid "Actions"
+msgstr ""
+
+#: build/index.js:6540
+msgid "Checksums are downloaded from downloads.wordpress.org when you run a check. Nothing is stored."
+msgstr ""
+
+#: build/index.js:6561
+msgid "Checking…"
+msgstr ""
+
+#. translators: %s: number of files
+#: build/index.js:6576
+#, js-format
+msgid "All %s files match"
+msgstr ""
+
+#. translators: %d: number of files
+#: build/index.js:6580
+#, js-format
+msgid "%d modified"
+msgid_plural "%d modified"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of files
+#: build/index.js:6581
+#, js-format
+msgid "%d added"
+msgid_plural "%d added"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of files
+#: build/index.js:6582
+#, js-format
+msgid "%d missing"
+msgid_plural "%d missing"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:6590
+msgid "Changed:"
+msgstr ""
+
+#: build/index.js:6602
+msgid "Not checked yet"
+msgstr ""
+
+#: build/index.js:6616
+msgid "Active"
+msgstr ""
+
+#: build/index.js:6625
+msgid "See what changed"
+msgstr ""
+
+#. translators: %s: version
+#: build/index.js:6630
+#, js-format
+msgid "Review update to %s"
+msgstr ""
+
+#: build/index.js:6636
+msgid "Check again"
+msgstr ""
+
+#: build/index.js:6643
+msgid "Not in WordPress.org’s copy"
+msgstr ""
+
+#: build/index.js:6643
+msgid "Missing"
+msgstr ""
+
+#. translators: %d: number of files
+#: build/index.js:6657
+#, js-format
+msgid "…and %d more."
+msgstr ""
+
+#: build/index.js:6745
+msgid "The review could not be built."
+msgstr ""
+
+#. translators: %s: plugin name
+#: build/index.js:6754
+#, js-format
+msgid "Downloading the update to %s and comparing it…"
+msgstr ""
+
+#. translators: %s: plugin name
+#: build/index.js:6755
+#, js-format
+msgid "Downloading WordPress.org’s copy of %s and comparing it…"
+msgstr ""
+
+#: build/index.js:6777
+msgid "No review this time"
+msgstr ""

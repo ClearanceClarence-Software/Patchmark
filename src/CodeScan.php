@@ -29,6 +29,30 @@ final class CodeScan {
 	);
 
 	/**
+	 * What a plugin declares or creates, compared between versions.
+	 */
+	const SYMBOLS = array( 'functions', 'classes', 'methods', 'hooks', 'routes', 'shortcodes', 'post_types', 'blocks', 'cron', 'admin_pages', 'tables', 'options', 'capabilities' );
+
+	/**
+	 * Admin page functions, by the position of their menu slug argument.
+	 */
+	const ADMIN_PAGES = array(
+		'add_menu_page'       => 4,
+		'add_submenu_page'    => 5,
+		'add_options_page'    => 4,
+		'add_management_page' => 4,
+		'add_theme_page'      => 4,
+		'add_plugins_page'    => 4,
+		'add_users_page'      => 4,
+		'add_dashboard_page'  => 4,
+		'add_posts_page'      => 4,
+		'add_media_page'      => 4,
+		'add_pages_page'      => 4,
+		'add_comments_page'   => 4,
+		'add_links_page'      => 4,
+	);
+
+	/**
 	 * Hosts that are only ever documentation or schema references. WordPress's own domains
 	 * and their subdomains are matched by QUIET_SUFFIX instead.
 	 */
@@ -56,6 +80,9 @@ final class CodeScan {
 			$out['hosts'] = self::hosts( $code );
 			foreach ( self::lines_matching( $code, '/\beval\s*\(|\bnew\s+Function\s*\(/' ) as $line ) {
 				$out['signals']['eval'][] = $line;
+			}
+			foreach ( self::lines_matching( $code, '/\bsendBeacon\s*\(/' ) as $line ) {
+				$out['signals']['beacon'][] = $line;
 			}
 		} elseif ( in_array( $ext, array( 'json', 'html', 'htm', 'xml', 'ini', 'yml', 'yaml', 'htaccess' ), true ) ) {
 			$out['hosts'] = self::hosts( $code );
@@ -100,8 +127,21 @@ final class CodeScan {
 			}
 		}
 
-		$n = count( $code_index );
-		$k = -1;
+		// Minified PHP is rare in plugins and common in injected code.
+		foreach ( preg_split( '/\R/', $code ) as $no => $text_line ) {
+			if ( strlen( $text_line ) > 4000 && substr_count( $text_line, ';' ) > 20 ) {
+				$out['signals']['longline'][] = $no + 1;
+			}
+		}
+
+		// Tables, from the SQL wherever it is built: "CREATE TABLE {$wpdb->prefix}shop_orders (".
+		if ( preg_match_all( '/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?[`\'"]?(?:\{?\$[\w>\-]+\}?|[\'"]\s*\.\s*\$[\w>\-]+\s*\.\s*[\'"])?`?([A-Za-z_][A-Za-z0-9_]*)/i', $code, $tables ) ) {
+			$out['symbols']['tables'] = $tables[1];
+		}
+
+		$chr_lines = array();
+		$n         = count( $code_index );
+		$k         = -1;
 		while ( ++$k < $n ) {
 			$t    = $tokens[ $code_index[ $k ] ];
 			$id   = is_array( $t ) ? $t[0] : null;
@@ -173,11 +213,26 @@ final class CodeScan {
 				if ( strlen( $text ) > 1000 && preg_match( '/^[\'"]?[A-Za-z0-9+\/=\s]{1000,}[\'"]?$/', $text ) ) {
 					$out['signals']['blob'][] = $line;
 				}
+				// "\x65\x76\x61\x6c": names spelled in escapes so they can't be searched for.
+				if ( preg_match_all( '/\\\\(?:x[0-9a-fA-F]{2}|[0-7]{3})/', $text ) >= 8 ) {
+					$out['signals']['obfuscated'][] = $line;
+				}
 				continue;
 			}
 
 			$is_name = T_STRING === $id || ( defined( 'T_NAME_FULLY_QUALIFIED' ) && T_NAME_FULLY_QUALIFIED === $id );
-			if ( ! $is_name || ! is_string( $next ) || '(' !== $next || self::is_member_access( $prev ) || ( is_array( $prev ) && T_FUNCTION === $prev[0] ) ) {
+			if ( ! $is_name || ! is_string( $next ) || '(' !== $next || ( is_array( $prev ) && T_FUNCTION === $prev[0] ) ) {
+				continue;
+			}
+			if ( self::is_member_access( $prev ) ) {
+				// A role's add_cap() method, which grants a capability.
+				if ( 'add_cap' === strtolower( $text ) ) {
+					$out['signals']['capability'][] = $line;
+					$cap                            = self::first_argument( $tokens, $code_index, $k + 2 );
+					if ( null !== $cap ) {
+						$out['symbols']['capabilities'][] = $cap;
+					}
+				}
 				continue;
 			}
 
@@ -188,6 +243,40 @@ final class CodeScan {
 			}
 			if ( 'unserialize' === $name && self::statement_uses_input( $tokens, $code_index, $k + 1 ) ) {
 				$out['signals']['unserialize_input'][] = $line;
+			}
+
+			if ( 'chr' === $name ) {
+				$chr_lines[ $line ] = isset( $chr_lines[ $line ] ) ? $chr_lines[ $line ] + 1 : 1;
+				if ( 6 === $chr_lines[ $line ] ) {
+					$out['signals']['obfuscated'][] = $line; // chr(101).chr(118).chr(97)… spells a name.
+				}
+			}
+			if ( 'strrev' === $name ) {
+				$out['signals']['decode'][] = $line;
+			}
+			if ( isset( self::ADMIN_PAGES[ $name ] ) ) {
+				$slug = self::nth_argument( $tokens, $code_index, $k + 2, self::ADMIN_PAGES[ $name ] );
+				if ( null !== $slug ) {
+					$out['symbols']['admin_pages'][] = $slug;
+				}
+			}
+			// The hook name comes after a timestamp, which is rarely a plain string.
+			$cron_arg = array(
+				'wp_schedule_event'        => 3,
+				'wp_schedule_single_event' => 2,
+			);
+			if ( isset( $cron_arg[ $name ] ) ) {
+				$hook = self::nth_argument( $tokens, $code_index, $k + 2, $cron_arg[ $name ] );
+				if ( null !== $hook ) {
+					$out['symbols']['cron'][] = $hook;
+				}
+			}
+			if ( 'preg_replace' === $name ) {
+				$pattern = self::first_argument( $tokens, $code_index, $k + 2 );
+				// The /e modifier ran the replacement as PHP (removed in PHP 7, still seen in malware).
+				if ( null !== $pattern && preg_match( '/^(.).*\1[a-zA-Z]*e[a-zA-Z]*$/s', $pattern ) ) {
+					$out['signals']['eval'][] = $line;
+				}
 			}
 
 			$first = self::first_argument( $tokens, $code_index, $k + 2 );
@@ -203,6 +292,8 @@ final class CodeScan {
 				if ( null !== $second ) {
 					$out['symbols']['routes'][] = '/' . trim( $first, '/' ) . '/' . ltrim( $second, '/' );
 				}
+			} elseif ( in_array( $name, array( 'add_option', 'update_option', 'add_site_option', 'update_site_option' ), true ) ) {
+				$out['symbols']['options'][] = $first;
 			} elseif ( 'register_post_type' === $name ) {
 				$out['symbols']['post_types'][] = $first;
 			} elseif ( 'register_block_type' === $name && preg_match( '#^[a-z0-9-]+/[a-z0-9-]+$#', $first ) ) {
@@ -225,7 +316,7 @@ final class CodeScan {
 		return array(
 			'signals' => array(),
 			'hosts'   => array(),
-			'symbols' => array_fill_keys( array( 'functions', 'classes', 'methods', 'hooks', 'routes', 'shortcodes', 'post_types', 'blocks' ), array() ),
+			'symbols' => array_fill_keys( self::SYMBOLS, array() ),
 		);
 	}
 

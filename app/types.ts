@@ -54,11 +54,22 @@ export type SymbolKind =
 	| 'routes'
 	| 'shortcodes'
 	| 'post_types'
-	| 'blocks';
+	| 'blocks'
+	| 'cron'
+	| 'admin_pages'
+	| 'tables'
+	| 'options'
+	| 'capabilities';
+
+export type Mode = 'upload' | 'update' | 'integrity';
 
 export interface Report {
 	// Patchmark's own version.
 	version: string;
+	type: 'plugin' | 'theme';
+	mode: Mode;
+	// What the two sides are called: Installed/Uploaded, Installed/Update, WordPress.org/Installed.
+	labels: { old: string; new: string };
 	plugin: {
 		name: string;
 		folder: string;
@@ -98,8 +109,50 @@ export interface Report {
 	} >;
 }
 
+export interface Link {
+	url: string;
+	label: string;
+}
+
+export interface IntegrityPlugin {
+	file: string;
+	name: string;
+	version: string;
+	update: string | null;
+	active: boolean;
+}
+
+export interface IntegrityResult {
+	file: string;
+	name: string;
+	version: string;
+	status: 'ok' | 'changed' | 'unknown';
+	message: string;
+	modified: string[];
+	added: string[];
+	missing: string[];
+	checked: number;
+	more: number;
+}
+
+export interface Config {
+	view: 'review' | 'integrity';
+	theme: 'light' | 'dark';
+	rest: string;
+	nonce: string;
+	version: string;
+	// A review to download first (update or WordPress.org original).
+	fetch?: { plugin: string; source: 'update' | 'original'; name: string };
+	back?: Link;
+	update?: Link | null;
+	// The Tools screen.
+	base?: string;
+}
+
 declare global {
 	interface Window {
-		patchmarkReport?: Report | null;
+		patchmarkReport?:
+			Report | { plugins: IntegrityPlugin[] } | never[] | null;
+		patchmarkConfig?: Config;
 	}
 }

@@ -3,6 +3,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import { num, versionDirection } from '../lib/format';
 import type { Finding, Report } from '../types';
 import { Dashicon, SEVERITY_ICONS } from './ui';
+import { useLabels } from '../lib/context';
 
 const SEVERITY_LABELS = {
 	danger: __( 'Serious', 'patchmark' ),
@@ -17,6 +18,7 @@ export default function Findings( {
 	report: Report;
 	onOpen: ( path: string, line?: number ) => void;
 } ) {
+	const labels = useLabels();
 	const { findings } = report;
 
 	return (
@@ -50,7 +52,11 @@ export default function Findings( {
 
 			{ report.headers && report.headers.length > 0 && (
 				<section className="pmk-headers">
-					<h3>{ __( 'Plugin header', 'patchmark' ) }</h3>
+					<h3>
+						{ report.type === 'theme'
+							? __( 'Theme header', 'patchmark' )
+							: __( 'Plugin header', 'patchmark' ) }
+					</h3>
 					<table className="pmk-header-table">
 						<thead>
 							<tr>
@@ -59,12 +65,8 @@ export default function Findings( {
 										{ __( 'Field', 'patchmark' ) }
 									</span>
 								</th>
-								<th scope="col">
-									{ __( 'Installed', 'patchmark' ) }
-								</th>
-								<th scope="col">
-									{ __( 'Uploaded', 'patchmark' ) }
-								</th>
+								<th scope="col">{ labels.old }</th>
+								<th scope="col">{ labels.new }</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -182,7 +184,7 @@ function FindingItem( {
 						{ f.more > 0 && (
 							<li className="pmk-muted">
 								{ sprintf(
-									/* translators: %d: number of more files */
+									/* translators: %d: number of more items */
 									__( 'and %d more', 'patchmark' ),
 									f.more
 								) }

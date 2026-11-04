@@ -1,6 +1,6 @@
 <?php
 /**
- * Things worth a look before replacing the installed plugin.
+ * Things worth a look before replacing an installed plugin or theme.
  *
  * @package Patchmark
  */
@@ -52,11 +52,26 @@ final class Review {
 	private $uploaded;
 
 	/**
-	 * Installed main file, relative to the plugins folder ("folder/file.php").
+	 * Installed main file, relative to the plugins folder ("folder/file.php"), or the theme's
+	 * folder name.
 	 *
 	 * @var string
 	 */
 	private $plugin_file;
+
+	/**
+	 * Plugin or theme.
+	 *
+	 * @var string
+	 */
+	private $type = 'plugin';
+
+	/**
+	 * Upload, update or integrity.
+	 *
+	 * @var string
+	 */
+	private $mode = 'upload';
 
 	/**
 	 * Findings.
@@ -85,16 +100,21 @@ final class Review {
 	/**
 	 * Constructor.
 	 *
-	 * @param Comparison $cmp         Comparison.
-	 * @param array      $current     Installed header data.
-	 * @param array      $uploaded    Uploaded header data.
-	 * @param string     $plugin_file Installed main file, relative to the plugins folder.
+	 * @param Comparison   $cmp      Comparison.
+	 * @param array        $current  Old header data.
+	 * @param array        $uploaded New header data.
+	 * @param array|string $context  type (plugin or theme), mode (upload, update or integrity)
+	 *                               and main (plugin file relative to the plugins folder, or the
+	 *                               theme folder). A string is taken as the plugin file.
 	 */
-	public function __construct( Comparison $cmp, array $current, array $uploaded, $plugin_file ) {
+	public function __construct( Comparison $cmp, array $current, array $uploaded, $context = array() ) {
+		$context           = is_array( $context ) ? $context : array( 'main' => (string) $context );
 		$this->cmp         = $cmp;
 		$this->current     = $current;
 		$this->uploaded    = $uploaded;
-		$this->plugin_file = (string) $plugin_file;
+		$this->plugin_file = isset( $context['main'] ) ? (string) $context['main'] : '';
+		$this->type        = isset( $context['type'] ) && 'theme' === $context['type'] ? 'theme' : 'plugin';
+		$this->mode        = isset( $context['mode'] ) && in_array( $context['mode'], array( 'upload', 'update', 'integrity' ), true ) ? $context['mode'] : 'upload';
 		$this->scan_changed();
 	}
 
@@ -105,9 +125,14 @@ final class Review {
 	 */
 	public function findings() {
 		$this->findings = array();
-		$this->headers();
+		if ( 'integrity' === $this->mode ) {
+			$this->integrity();
+		} else {
+			$this->headers();
+		}
 		$this->files();
 		$this->code();
+		$this->surface();
 
 		$rank = array(
 			'danger' => 0,
@@ -148,7 +173,7 @@ final class Review {
 
 		$added   = array();
 		$removed = array();
-		foreach ( array( 'functions', 'classes', 'methods', 'hooks', 'routes', 'shortcodes', 'post_types', 'blocks' ) as $kind ) {
+		foreach ( CodeScan::SYMBOLS as $kind ) {
 			$a = isset( $old[ $kind ] ) ? $old[ $kind ] : array();
 			$b = isset( $new[ $kind ] ) ? $new[ $kind ] : array();
 
@@ -252,9 +277,9 @@ final class Review {
 			$this->add(
 				'danger',
 				'name',
-				__( 'The plugin name is different', 'patchmark' ),
-				/* translators: 1: installed name, 2: uploaded name. */
-				sprintf( __( '"%1$s" would be replaced by "%2$s". The zip may be a different plugin that happens to use the same folder name.', 'patchmark' ), $old_name, $new_name )
+				'theme' === $this->type ? __( 'The theme name is different', 'patchmark' ) : __( 'The plugin name is different', 'patchmark' ),
+				/* translators: 1: installed name, 2: new name. */
+				sprintf( __( '"%1$s" would be replaced by "%2$s". The new copy may be something else that happens to use the same folder name.', 'patchmark' ), $old_name, $new_name )
 			);
 		}
 
@@ -265,8 +290,8 @@ final class Review {
 				'warn',
 				'author',
 				__( 'The author is different', 'patchmark' ),
-				/* translators: 1: installed author, 2: uploaded author. */
-				sprintf( __( 'Installed: %1$s. Uploaded: %2$s. Plugins do change hands, but make sure this zip came from someone you trust.', 'patchmark' ), $old_author, '' !== $new_author ? $new_author : '—' )
+				/* translators: 1: installed author, 2: new author. */
+				sprintf( __( 'Installed: %1$s. New: %2$s. Plugins and themes do change hands, but make sure this copy came from someone you trust.', 'patchmark' ), $old_author, '' !== $new_author ? $new_author : '—' )
 			);
 		}
 
@@ -278,7 +303,7 @@ final class Review {
 				'update-uri',
 				__( 'Future updates would come from somewhere else', 'patchmark' ),
 				/* translators: %s: Update URI. */
-				sprintf( __( 'The upload sets Update URI to %s. WordPress then stops offering updates from WordPress.org, and whoever controls that address decides what the next update contains.', 'patchmark' ), $new_update )
+				sprintf( __( 'The new version sets Update URI to %s. WordPress then stops offering updates from WordPress.org, and whoever controls that address decides what the next update contains.', 'patchmark' ), $new_update )
 			);
 		} elseif ( '' !== $old_update && '' === $new_update ) {
 			$this->add( 'info', 'update-uri-removed', __( 'The Update URI header was removed', 'patchmark' ), __( 'Updates will be looked up on WordPress.org by the plugin folder name.', 'patchmark' ) );
@@ -298,17 +323,23 @@ final class Review {
 
 		$requires_php = $get( $up, 'RequiresPHP' );
 		if ( '' !== $requires_php && ! is_php_version_compatible( $requires_php ) ) {
+			$refuse = __( 'WordPress will refuse to install it.', 'patchmark' );
 			/* translators: 1: required PHP version, 2: server PHP version. */
-			$this->add( 'danger', 'php', sprintf( __( 'Needs PHP %1$s, this server runs %2$s', 'patchmark' ), $requires_php, PHP_VERSION ), __( 'WordPress will refuse to install it.', 'patchmark' ) );
+			$this->add( 'danger', 'php', sprintf( __( 'Needs PHP %1$s, this server runs %2$s', 'patchmark' ), $requires_php, PHP_VERSION ), $refuse );
 		}
 		$requires_wp = $get( $up, 'RequiresWP' );
 		if ( '' !== $requires_wp && ! is_wp_version_compatible( $requires_wp ) ) {
+			$refuse = __( 'WordPress will refuse to install it.', 'patchmark' );
 			/* translators: 1: required WordPress version, 2: installed WordPress version. */
-			$this->add( 'danger', 'wp', sprintf( __( 'Needs WordPress %1$s, this site runs %2$s', 'patchmark' ), $requires_wp, get_bloginfo( 'version' ) ), __( 'WordPress will refuse to install it.', 'patchmark' ) );
+			$this->add( 'danger', 'wp', sprintf( __( 'Needs WordPress %1$s, this site runs %2$s', 'patchmark' ), $requires_wp, get_bloginfo( 'version' ) ), $refuse );
 		}
 		if ( '' !== $requires_php && '' !== $get( $cur, 'RequiresPHP' ) && version_compare( $requires_php, $get( $cur, 'RequiresPHP' ), '>' ) && is_php_version_compatible( $requires_php ) ) {
 			/* translators: 1: old minimum, 2: new minimum. */
 			$this->add( 'info', 'php-raised', sprintf( __( 'Minimum PHP goes from %1$s to %2$s', 'patchmark' ), $get( $cur, 'RequiresPHP' ), $requires_php ), __( 'This server meets it.', 'patchmark' ) );
+		}
+
+		if ( 'theme' === $this->type ) {
+			$this->theme_headers( $get );
 		}
 
 		$deps = array_filter( array_map( 'trim', explode( ',', $get( $up, 'RequiresPlugins' ) ) ) );
@@ -335,8 +366,8 @@ final class Review {
 		}
 
 		// The main file decides which plugin WordPress thinks is active.
-		$new_main = $this->cmp->new->main_file();
-		$old_main = basename( $this->plugin_file );
+		$new_main = 'plugin' === $this->type ? $this->cmp->new->main_file() : '';
+		$old_main = 'plugin' === $this->type ? basename( $this->plugin_file ) : '';
 		if ( '' !== $new_main && '' !== $old_main && $new_main !== $old_main ) {
 			if ( ! function_exists( 'is_plugin_active' ) ) {
 				require_once ABSPATH . 'wp-admin/includes/plugin.php';
@@ -363,7 +394,84 @@ final class Review {
 		$stable = Changelog::stable_tag( $this->cmp->new );
 		if ( '' !== $stable && 'trunk' !== strtolower( $stable ) && '' !== $new_v && $stable !== $new_v ) {
 			/* translators: 1: stable tag, 2: version. */
-			$this->add( 'info', 'stable-tag', sprintf( __( 'readme.txt says Stable tag %1$s, the plugin says Version %2$s', 'patchmark' ), $stable, $new_v ), '' );
+			$this->add( 'info', 'stable-tag', sprintf( 'theme' === $this->type ? __( 'readme.txt says Stable tag %1$s, style.css says Version %2$s', 'patchmark' ) : __( 'readme.txt says Stable tag %1$s, the plugin says Version %2$s', 'patchmark' ), $stable, $new_v ), '' );
+		}
+	}
+
+	/**
+	 * Theme-only checks: the parent theme, and whether the theme is in use.
+	 *
+	 * @param callable $get Header reader.
+	 */
+	private function theme_headers( $get ) {
+		$old_parent = $get( $this->current, 'Template' );
+		$new_parent = $get( $this->uploaded, 'Template' );
+
+		if ( '' !== $new_parent && ! wp_get_theme( $new_parent )->exists() ) {
+			$this->add(
+				'danger',
+				'parent-missing',
+				/* translators: %s: parent theme folder. */
+				sprintf( __( 'Needs the parent theme %s, which is not installed', 'patchmark' ), $new_parent ),
+				__( 'A child theme without its parent breaks the site\'s front end. Install the parent first.', 'patchmark' )
+			);
+		} elseif ( $old_parent !== $new_parent ) {
+			if ( '' === $old_parent ) {
+				/* translators: %s: parent theme folder. */
+				$title = sprintf( __( 'Becomes a child theme of %s', 'patchmark' ), $new_parent );
+			} elseif ( '' === $new_parent ) {
+				$title = __( 'Is no longer a child theme', 'patchmark' );
+			} else {
+				/* translators: 1: old parent theme, 2: new parent theme. */
+				$title = sprintf( __( 'The parent theme changes from %1$s to %2$s', 'patchmark' ), $old_parent, $new_parent );
+			}
+			$this->add( 'warn', 'parent', $title, __( 'Templates and styles will come from a different place after the replacement.', 'patchmark' ) );
+		}
+
+		$folder = $this->plugin_file;
+		if ( '' !== $folder && get_stylesheet() === $folder ) {
+			$this->add( 'info', 'active-theme', __( 'This is the active theme', 'patchmark' ), __( 'Visitors see the new version as soon as it replaces the installed one.', 'patchmark' ) );
+		} elseif ( '' !== $folder && get_template() === $folder ) {
+			$this->add( 'info', 'active-parent', __( 'This is the parent of the active theme', 'patchmark' ), __( 'Visitors see the new version as soon as it replaces the installed one.', 'patchmark' ) );
+		}
+	}
+
+	/**
+	 * Integrity check: the installed copy compared with WordPress.org's original of the same
+	 * version. Any difference is something that was changed after installation.
+	 */
+	private function integrity() {
+		$counts = $this->cmp->counts();
+		$php    = 0;
+		foreach ( $this->cmp->with_status( 'added', 'modified', 'renamed' ) as $entry ) {
+			if ( in_array( Comparison::ext( $entry['path'] ), array( 'php', 'phtml', 'phar', 'php5', 'php7', 'inc' ), true ) ) {
+				++$php;
+			}
+		}
+		$changed = $counts['added'] + $counts['modified'] + $counts['renamed'] + $counts['removed'];
+
+		if ( $php > 0 ) {
+			$this->add(
+				'danger',
+				'integrity-php',
+				sprintf(
+					/* translators: %d: number of PHP files. */
+					_n( '%d PHP file differs from WordPress.org\'s copy', '%d PHP files differ from WordPress.org\'s copy', $php, 'patchmark' ),
+					$php
+				),
+				__( 'PHP that was added or changed after installation runs on every request. If you didn\'t edit it yourself, treat the site as compromised: replace the plugin with a fresh copy and look for other changes.', 'patchmark' )
+			);
+		} elseif ( $changed > 0 ) {
+			$this->add(
+				'warn',
+				'integrity-files',
+				sprintf(
+					/* translators: %d: number of files. */
+					_n( '%d file differs from WordPress.org\'s copy', '%d files differ from WordPress.org\'s copy', $changed, 'patchmark' ),
+					$changed
+				),
+				__( 'No PHP was changed, but other files were. Check that the changes are yours.', 'patchmark' )
+			);
 		}
 	}
 
@@ -443,6 +551,10 @@ final class Review {
 			'decode'            => array( 'warn', __( 'Decodes obfuscated data', 'patchmark' ), __( 'base64_decode(), gzinflate(), str_rot13() and similar. Common and often harmless, but worth knowing what is being decoded.', 'patchmark' ) ),
 			'remote'            => array( 'info', __( 'New outgoing requests', 'patchmark' ), __( 'Code that contacts other servers. Check where it connects and what it sends.', 'patchmark' ) ),
 			'writes'            => array( 'info', __( 'Writes files', 'patchmark' ), __( 'New code that writes files to disk.', 'patchmark' ) ),
+			'obfuscated'        => array( 'danger', __( 'Hides names in escapes or character codes', 'patchmark' ), __( 'Strings spelled as \\x65\\x76… or chr(101).chr(118)… keep function names out of sight of searches. Real plugins have no reason to do this.', 'patchmark' ) ),
+			'longline'          => array( 'warn', __( 'Very long lines of PHP', 'patchmark' ), __( 'Thousands of characters of code on one line. PHP is rarely minified; injected code often is.', 'patchmark' ) ),
+			'capability'        => array( 'warn', __( 'Gives roles new capabilities', 'patchmark' ), __( 'add_cap() changes what a role may do, for every user with that role, and the change stays after the plugin is removed.', 'patchmark' ) ),
+			'beacon'            => array( 'warn', __( 'Sends data from visitors’ browsers', 'patchmark' ), __( 'navigator.sendBeacon() posts data in the background, often for analytics. Check where it goes and whether your privacy policy covers it.', 'patchmark' ) ),
 		);
 
 		$found = array();
@@ -511,6 +623,27 @@ final class Review {
 
 		if ( $this->partial ) {
 			$this->add( 'info', 'partial', __( 'Some large files were not scanned', 'patchmark' ), __( 'Files over 2 MB, and anything past 40 MB of changed code, are compared but not read for the checks above.', 'patchmark' ) );
+		}
+	}
+
+	/**
+	 * New things the code creates on the site: scheduled events, admin screens, tables and
+	 * capabilities. Not suspicious on their own, but they outlive the code that made them.
+	 */
+	private function surface() {
+		$api   = $this->api();
+		$added = (array) $api['added'];
+		$kinds = array(
+			'cron'        => array( 'info', __( 'Schedules new background tasks', 'patchmark' ), __( 'WP-Cron events run on their own schedule, also when nobody is looking at the site.', 'patchmark' ) ),
+			'tables'      => array( 'info', __( 'Creates new database tables', 'patchmark' ), __( 'Tables usually stay in the database after the plugin is removed.', 'patchmark' ) ),
+			'admin_pages' => array( 'info', __( 'Adds admin screens', 'patchmark' ), __( 'New pages in wp-admin.', 'patchmark' ) ),
+		);
+		foreach ( $kinds as $kind => $meta ) {
+			if ( empty( $added[ $kind ] ) ) {
+				continue;
+			}
+			$names = $added[ $kind ];
+			$this->add( $meta[0], 'surface-' . $kind, $meta[1], $meta[2] . ' ' . implode( ', ', array_slice( $names, 0, 12 ) ) . ( count( $names ) > 12 ? ' …' : '' ) );
 		}
 	}
 

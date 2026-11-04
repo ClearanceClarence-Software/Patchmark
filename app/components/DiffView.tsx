@@ -25,6 +25,7 @@ import {
 } from '../lib/highlight';
 import type { FileEntry } from '../types';
 import { Dashicon, StatusBadge } from './ui';
+import { useLabels } from '../lib/context';
 
 export type ViewMode = 'split' | 'unified';
 
@@ -483,11 +484,12 @@ function Code( {
 }
 
 function ImagePair( { file }: { file: FileEntry } ) {
+	const labels = useLabels();
 	return (
 		<div className="pmk-images">
 			{ [
-				[ __( 'Installed', 'patchmark' ), file.oldImage ],
-				[ __( 'Uploaded', 'patchmark' ), file.newImage ],
+				[ labels.old, file.oldImage ],
+				[ labels.new, file.newImage ],
 			].map( ( [ label, src ] ) => (
 				<figure key={ label }>
 					<figcaption>{ label }</figcaption>

@@ -6,11 +6,19 @@
   <a href="https://github.com/ClearanceClarence-Software/Patchmark/actions/workflows/ci.yml"><img src="https://github.com/ClearanceClarence-Software/Patchmark/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
-Patchmark is a WordPress plugin for the moment just before you replace a plugin with a zip. When you upload a plugin that is already installed, WordPress shows a five-row table and a **Replace current with uploaded** button. Patchmark adds what that table leaves out: every file that changed, line by line; anything in the new code that deserves a second look; the changelog between the two versions; and the functions, hooks and routes the upload adds or removes.
+Patchmark is a WordPress plugin for the moment just before you replace a plugin or theme with a new version. When you upload a plugin or theme that is already installed, WordPress shows a five-row table and a **Replace current with uploaded** button. Patchmark adds what that table leaves out: every file that changed, line by line; anything in the new code that deserves a second look; the changelog between the two versions; and the functions, hooks and routes the upload adds or removes.
 
 It is built for anyone who updates plugins by hand: premium plugins delivered as zips, client sites where a vendor emails "the fixed version", your own plugins between releases, or a zip from a forum that you would rather read before you run.
 
-Requires WordPress 6.6+ and PHP 7.4+. Free and GPL. No settings, nothing stored, nothing sent anywhere.
+The same review also covers:
+
+- **Updates from WordPress.org**: a **Review the changes first** link in every update row on the Plugins screen downloads the update and compares it with what you have, with **Update** in the top bar.
+- **Integrity**: Tools › Patchmark checks installed plugins against WordPress.org's checksums and shows what changed since installation, file by file.
+- **WP-CLI**: `wp patchmark diff | update | check`, with table, JSON or Markdown output and a failing exit status for CI.
+
+Reviews export as an HTML report, Markdown or a `.patch`, and there's a dark theme.
+
+Requires WordPress 6.6+ and PHP 7.4+. Free and GPL. No settings and nothing stored; WordPress.org is contacted only when you ask for an update review or an integrity check.
 
 <p align="center">
   <img src=".wordpress-org/screenshot-1.png" alt="The review: four serious findings, each linked to the file and line" width="900">
@@ -19,6 +27,7 @@ Requires WordPress 6.6+ and PHP 7.4+. Free and GPL. No settings, nothing stored,
 ## Contents
 
 - [What it shows](#what-it-shows)
+- [Updates, integrity and WP-CLI](#updates-integrity-and-wp-cli)
 - [How it works](#how-it-works)
 - [Limits](#limits)
 - [Install](#install)
@@ -76,8 +85,22 @@ Findings, most serious first, followed by the full plugin header side by side (e
 | `create_function()`, `assert()` | Check |
 | Creating users, adding roles, setting login cookies | Check |
 | Decoding: `base64_decode()`, `gzinflate()`, `str_rot13()`, `hex2bin()` | Check |
+| Names spelled in `\x65\x76…` escapes or `chr(101).chr(118)…` chains | Serious |
+| `preg_replace()` with the `/e` modifier | Serious |
+| Minified PHP (thousands of characters and dozens of statements on one line) | Check |
+| `add_cap()`: roles get new capabilities | Check |
+| `navigator.sendBeacon()` in JavaScript | Check |
 | New web addresses in the code | Check or note |
 | New outgoing requests, new file writes | Note |
+| New scheduled events, database tables and admin screens | Note |
+
+**Themes**
+
+| Finding | Level |
+| --- | --- |
+| The new version names a parent theme (`Template`) that isn't installed | Serious |
+| The parent theme changes | Check |
+| It's the active theme, or the parent of the active theme | Note |
 
 ### Files
 
@@ -113,9 +136,32 @@ What the upload adds and removes, read from the PHP with the tokenizer:
 - public methods (private and protected ones are left out; methods of a removed class are covered by the class)
 - hooks the plugin fires (`do_action`, `apply_filters` and their variants; dynamic names are shown as written, `save_{$post_type}`)
 - REST routes, shortcodes, post types and blocks
+- scheduled events (`wp_schedule_event`, `wp_schedule_single_event`), admin screens (`add_menu_page` and friends, by slug), database tables (`CREATE TABLE`, with the `$wpdb->prefix` part left out), options (`add_option`, `update_option`) and capabilities (`add_cap`)
 - Composer packages in `vendor/composer/installed.json` or `composer.lock`: added, removed and updated, with versions
 
 Removed names are the ones that break a theme, a snippet or another plugin that relies on them.
+
+## Updates, integrity and WP-CLI
+
+**Update reviews.** On the Plugins screen, every plugin with an update gets **Review the changes first** next to "update now". It opens Tools › Patchmark with the plugin named in the address; the page asks the server (`POST patchmark/v1/review`) to download the package WordPress already found, unpack it to a temporary folder, build the review against the installed copy and delete the folder. The top bar then has **Update to x.y** (WordPress's own update link) and **Back to Plugins**. Premium plugins whose update has no package (usually no license) get no link.
+
+**Integrity check.** Tools › Patchmark lists installed plugins. **Check all plugins** asks for one at a time (`POST patchmark/v1/integrity`): the server downloads `downloads.wordpress.org/plugin-checksums/<slug>/<version>.json` and compares every file's MD5 (or SHA-256) with it. Files that differ, files WordPress.org's copy doesn't have, and files that are missing are listed. **See what changed** downloads WordPress.org's zip of the same version and opens the regular review with WordPress.org on the left and your copy on the right. Plugins that aren't on WordPress.org, or at a version it no longer has, show as "can't check".
+
+**WP-CLI.**
+
+```sh
+# Each side is a folder, a zip, or an installed plugin or theme folder name.
+wp patchmark diff woocommerce ~/woocommerce.9.4.0.zip
+wp patchmark diff ./release/1.4 ./release/1.5.zip --format=markdown > review.md
+
+# The update WordPress found for a plugin.
+wp patchmark update akismet --fail-on=warn
+
+# Checksums, and a Markdown review with a unified diff for each changed plugin.
+wp patchmark check --all --diff
+```
+
+`--format` is `table` (default), `json` (the full report, without file contents) or `markdown`. `diff` and `update` exit with status 1 when there are serious findings (`--fail-on=warn` includes "check" findings, `--fail-on=none` never fails); `check` exits with 1 when a plugin was changed.
 
 ## How it works
 
@@ -132,7 +178,9 @@ The viewer is a small React app (`@wordpress/element`, already loaded in wp-admi
 
 If anything in the review throws, the upload screen shows a one-line notice and WordPress carries on as usual. The review never stands between you and the upload.
 
-Nothing runs on any other screen. The stylesheet loads only on `update.php?action=upload-plugin`, and the script only when there is a review to show.
+Theme uploads work the same way, through `install_theme_overwrite_comparison`.
+
+Nothing runs on the front end. The stylesheet loads only on the upload screens and Tools › Patchmark, and the script only when there is something to show. The light or dark choice is the only thing saved, as the `patchmark_theme` user meta.
 
 ## Limits
 
@@ -146,7 +194,7 @@ Nothing runs on any other screen. The stylesheet loads only on `update.php?actio
 
 Files over a limit are still compared by hash and listed. Formidable Forms (1,841 files, 29 MB) with 46 changed files is compared and scanned in about 0.4 seconds.
 
-Single-file plugins (a lone `.php` in `wp-content/plugins`) and themes aren't covered yet.
+Single-file plugins (a lone `.php` in `wp-content/plugins`) aren't covered. Update reviews and the integrity check are for plugins; themes are reviewed when you upload a zip.
 
 The code checks point at changes worth reading. They are not a malware scanner, they can't prove a plugin is safe, and some findings are normal for some plugins (a membership plugin creates users). Only install code from sources you trust.
 
@@ -156,7 +204,7 @@ From a release zip: **Plugins › Add New › Upload Plugin**, choose `patchmark
 
 From source: see [Development](#development).
 
-Then upload any plugin you already have installed. Patchmark takes over the screen that follows.
+Then upload any plugin or theme you already have installed, or click **Review the changes first** next to a plugin update. The integrity check is under **Tools › Patchmark**.
 
 ## For developers
 
@@ -171,9 +219,19 @@ add_filter( 'patchmark_ignore', function ( $names ) {
 } );
 ```
 
+**REST routes** (all under `patchmark/v1`, for users who can `update_plugins`, except preferences):
+
+| Route | Does |
+| --- | --- |
+| `POST /review` `{plugin, source: update\|original}` | Downloads, compares and returns a review |
+| `POST /integrity` `{plugin}` | Checks one plugin against WordPress.org's checksums |
+| `POST /preferences` `{theme: light\|dark}` | Saves the viewer theme for the current user |
+
+**Translations.** `languages/patchmark.pot` is generated with `wp i18n make-pot . languages/patchmark.pot --exclude=node_modules,app,tests,scripts,languages` (the unminified `build/index.js` carries the viewer's strings). Translations are delivered by translate.wordpress.org.
+
 **Engine checks**
 
-`tests/check.php` builds an installed and an uploaded copy of a small plugin in a temporary folder (the upload with planted problems), runs the review and checks 23 results: counts, moves, whitespace, every finding type, API changes, changelog ranges, downgrades and identical copies. The suspicious code is written at test time, so it never sits in the repository as PHP.
+`tests/check.php` builds an installed and an uploaded copy of a small plugin in a temporary folder (the upload with planted problems), runs the review and checks 40 results: counts, moves, whitespace, every finding type, API changes, changelog ranges, downgrades, identical copies, themes, the integrity labels and checksum comparison, and the Markdown and unified diff WP-CLI prints. The suspicious code is written at test time, so it never sits in the repository as PHP.
 
 ```bash
 wp eval-file tests/check.php
