@@ -6,7 +6,7 @@ import { download, fileName, toHtml, toMarkdown } from '../lib/export';
 import { buildPatch } from '../lib/patch';
 import { useTheme } from '../lib/theme';
 import type { Report } from '../types';
-import { Dashicon, Mark } from './ui';
+import { Mark } from './ui';
 
 export default function TopBar( {
 	version,
@@ -44,7 +44,7 @@ function ThemeToggle() {
 	return (
 		<button
 			type="button"
-			className="pmk-icon-btn"
+			className="button pmk-tool-btn pmk-theme-btn"
 			onClick={ toggle }
 			aria-pressed={ dark }
 			title={
@@ -53,7 +53,7 @@ function ThemeToggle() {
 					: __( 'Switch to the dark theme', 'patchmark' )
 			}
 		>
-			<Dashicon name={ dark ? 'lightbulb' : 'admin-appearance' } />
+			{ dark ? <SunIcon /> : <MoonIcon /> }
 			<span className="screen-reader-text">
 				{ __( 'Dark theme', 'patchmark' ) }
 			</span>
@@ -130,13 +130,14 @@ function ExportMenu( { report }: { report: Report } ) {
 		<div className="pmk-menu" ref={ ref }>
 			<button
 				type="button"
-				className="button"
+				className="button pmk-tool-btn"
 				aria-expanded={ open }
 				aria-haspopup="true"
 				onClick={ () => setOpen( ! open ) }
 			>
-				<Dashicon name="download" />
+				<DownloadIcon />
 				{ __( 'Export', 'patchmark' ) }
+				<ChevronIcon open={ open } />
 			</button>
 			{ open && (
 				<ul className="pmk-menu-list">
@@ -157,5 +158,59 @@ function ExportMenu( { report }: { report: Report } ) {
 				</ul>
 			) }
 		</div>
+	);
+}
+
+// Drawn inline so they sit on the text's center line in every admin color scheme.
+const svg = {
+	width: 16,
+	height: 16,
+	viewBox: '0 0 24 24',
+	fill: 'none',
+	stroke: 'currentColor',
+	strokeWidth: 2,
+	strokeLinecap: 'round' as const,
+	strokeLinejoin: 'round' as const,
+	'aria-hidden': true,
+	focusable: false,
+};
+
+function DownloadIcon() {
+	return (
+		<svg { ...svg } className="pmk-svg">
+			<path d="M12 4v11" />
+			<path d="m7 10 5 5 5-5" />
+			<path d="M5 20h14" />
+		</svg>
+	);
+}
+
+function ChevronIcon( { open }: { open: boolean } ) {
+	return (
+		<svg
+			{ ...svg }
+			width={ 12 }
+			height={ 12 }
+			className={ `pmk-svg pmk-chevron${ open ? ' is-open' : '' }` }
+		>
+			<path d="m6 9 6 6 6-6" />
+		</svg>
+	);
+}
+
+function MoonIcon() {
+	return (
+		<svg { ...svg } className="pmk-svg">
+			<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />
+		</svg>
+	);
+}
+
+function SunIcon() {
+	return (
+		<svg { ...svg } className="pmk-svg">
+			<circle cx="12" cy="12" r="4" />
+			<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+		</svg>
 	);
 }
