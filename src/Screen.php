@@ -89,6 +89,24 @@ final class Screen {
 		// phpcs:enable
 
 		$plugins = Plugin::plugins();
+		if ( 'demo' === $source ) {
+			Assets::script(
+				'review',
+				array(),
+				array(
+					'fetch' => array(
+						'plugin' => '',
+						'source' => 'demo',
+						'name'   => __( 'Sample Shop', 'patchmark' ),
+					),
+					'back'  => array(
+						'url'   => self::url(),
+						'label' => __( 'Back to the check', 'patchmark' ),
+					),
+				)
+			);
+			return;
+		}
 		if ( in_array( $source, array( 'update', 'original' ), true ) && isset( $plugins[ $file ] ) ) {
 			$update = Plugin::update_for( $file );
 			Assets::script(
@@ -130,7 +148,14 @@ final class Screen {
 				'active'  => is_plugin_active( $plugin['file'] ),
 			);
 		}
-		Assets::script( 'integrity', array( 'plugins' => $list ), array( 'base' => self::url() ) );
+		Assets::script(
+			'integrity',
+			array( 'plugins' => $list ),
+			array(
+				'base' => self::url(),
+				'demo' => self::url( array( 'review' => 'demo' ) ),
+			)
+		);
 	}
 
 	/**

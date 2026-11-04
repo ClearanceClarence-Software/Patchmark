@@ -98,6 +98,11 @@ export default function Integrity( {
 				) }
 			>
 				<div className="pmk-actions">
+					{ config.demo && (
+						<a className="button" href={ config.demo }>
+							{ __( 'See a sample review', 'patchmark' ) }
+						</a>
+					) }
 					{ running ? (
 						<button
 							type="button"

@@ -2,9 +2,9 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Patchmark 1.0.0\n"
+"Project-Id-Version: Patchmark 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ClearanceClarence-Software/Patchmark/issues\n"
-"POT-Creation-Date: 2026-11-04T13:30:01+00:00\n"
+"POT-Creation-Date: 2026-11-04T13:40:20+00:00\n"
 "PO-Revision-Date: 2026-11-04 15:00+0000\n"
 "Last-Translator: ClearanceClarence\n"
 "Language-Team: Norwegian (Bokmål)\n"
@@ -17,7 +17,7 @@ msgstr ""
 "X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: patchmark.php src/Screen.php:40 src/Screen.php:41 src/Screen.php:142
+#: patchmark.php src/Screen.php:40 src/Screen.php:41 src/Screen.php:167
 msgid "Patchmark"
 msgstr "Patchmark"
 
@@ -46,6 +46,10 @@ msgstr "CC Software"
 #: patchmark.php
 msgid "https://github.com/ClearanceClarence-Software"
 msgstr "https://github.com/ClearanceClarence-Software"
+
+#: src/Demo.php:49
+msgid "Could not write the sample to a temporary folder."
+msgstr "Kunne ikke skrive eksempelet til en midlertidig mappe."
 
 #: src/Integrity.php:36 src/Remote.php:150
 msgid "That plugin is not installed."
@@ -102,7 +106,7 @@ msgid "WordPress.org"
 msgstr "WordPress.org"
 
 #: src/Report.php:159 src/Report.php:164 src/Report.php:169
-#: build/index.js:4029
+#: build/index.js:4030
 msgid "Installed"
 msgstr "Installert"
 
@@ -110,7 +114,7 @@ msgstr "Installert"
 msgid "Update"
 msgstr "Oppdatering"
 
-#: src/Report.php:170 build/index.js:4030
+#: src/Report.php:170 build/index.js:4031
 msgid "Uploaded"
 msgstr "Opplastet"
 
@@ -731,25 +735,29 @@ msgstr "Legger til adminsider"
 msgid "New pages in wp-admin."
 msgstr "Nye sider i wp-admin."
 
-#: src/Screen.php:105
-msgid "Back to Plugins"
-msgstr "Tilbake til Utvidelser"
+#: src/Screen.php:100
+msgid "Sample Shop"
+msgstr "Sample Shop"
 
-#: src/Screen.php:105
+#: src/Screen.php:104 src/Screen.php:123
 msgid "Back to the check"
 msgstr "Tilbake til kontrollen"
 
+#: src/Screen.php:123
+msgid "Back to Plugins"
+msgstr "Tilbake til Utvidelser"
+
 #. translators: %s: version.
-#: src/Screen.php:112
+#: src/Screen.php:130
 #, php-format
 msgid "Update to %s"
 msgstr "Oppdater til %s"
 
-#: src/Screen.php:143
+#: src/Screen.php:168
 msgid "Loading…"
 msgstr "Laster inn …"
 
-#: src/Screen.php:144
+#: src/Screen.php:169
 msgid "Patchmark needs JavaScript to show its checks."
 msgstr "Patchmark trenger JavaScript for å vise kontrollene sine."
 
@@ -781,11 +789,11 @@ msgstr ""
 msgid "Loading the comparison…"
 msgstr "Laster inn sammenligningen …"
 
-#: build/index.js:3884 build/index.js:4082
+#: build/index.js:3884 build/index.js:4083
 msgid "Added"
 msgstr "Lagt til"
 
-#: build/index.js:3885 build/index.js:4078
+#: build/index.js:3885 build/index.js:4079
 msgid "Removed"
 msgstr "Fjernet"
 
@@ -793,7 +801,7 @@ msgstr "Fjernet"
 msgid "Moved"
 msgstr "Flyttet"
 
-#: build/index.js:3887 build/index.js:6643
+#: build/index.js:3887 build/index.js:6651
 msgid "Modified"
 msgstr "Endret"
 
@@ -801,92 +809,92 @@ msgstr "Endret"
 msgid "Whitespace only"
 msgstr "Kun mellomrom"
 
-#: build/index.js:3999
+#: build/index.js:4000
 msgid "Cancel and go back"
 msgstr "Avbryt og gå tilbake"
 
-#: build/index.js:4007
+#: build/index.js:4008
 msgid "Click again to update anyway"
 msgstr "Klikk igjen for å oppdatere likevel"
 
-#: build/index.js:4007
+#: build/index.js:4008
 msgid "Click again to replace anyway"
 msgstr "Klikk igjen for å erstatte likevel"
 
-#: build/index.js:4007
+#: build/index.js:4008
 msgid "Replace current with uploaded"
 msgstr "Erstatt gjeldende med opplastet"
 
-#: build/index.js:4012
+#: build/index.js:4013
 msgid "Can’t replace"
 msgstr "Kan ikke erstatte"
 
-#: build/index.js:4016
+#: build/index.js:4017
 msgid "There are serious findings. Updating takes a second click."
 msgstr "Det finnes alvorlige funn. Oppdatering krever et klikk til."
 
-#: build/index.js:4016
+#: build/index.js:4017
 msgid "There are serious findings. Replacing takes a second click."
 msgstr "Det finnes alvorlige funn. Erstatning krever et klikk til."
 
-#: build/index.js:4038
+#: build/index.js:4039
 msgid "Functions"
 msgstr "Funksjoner"
 
-#: build/index.js:4038
+#: build/index.js:4039
 msgid "Classes"
 msgstr "Klasser"
 
-#: build/index.js:4038
+#: build/index.js:4039
 msgid "Public methods"
 msgstr "Offentlige metoder"
 
-#: build/index.js:4038
+#: build/index.js:4039
 msgid "Hooks it fires"
 msgstr "Hooks den utløser"
 
-#: build/index.js:4038
+#: build/index.js:4039
 msgid "REST routes"
 msgstr "REST-ruter"
 
-#: build/index.js:4038
+#: build/index.js:4039
 msgid "Shortcodes"
 msgstr "Kortkoder"
 
-#: build/index.js:4038
+#: build/index.js:4039
 msgid "Post types"
 msgstr "Innleggstyper"
 
-#: build/index.js:4038
+#: build/index.js:4039
 msgid "Blocks"
 msgstr "Blokker"
 
-#: build/index.js:4038
+#: build/index.js:4039
 msgid "Scheduled events"
 msgstr "Planlagte hendelser"
 
-#: build/index.js:4038
+#: build/index.js:4039
 msgid "Admin screens"
 msgstr "Adminsider"
 
-#: build/index.js:4038
+#: build/index.js:4039
 msgid "Database tables"
 msgstr "Databasetabeller"
 
-#: build/index.js:4038
+#: build/index.js:4039
 msgid "Options it saves"
 msgstr "Alternativer den lagrer"
 
-#: build/index.js:4038
+#: build/index.js:4039
 msgid "Capabilities it grants"
 msgstr "Rettigheter den gir"
 
-#: build/index.js:4059
+#: build/index.js:4060
 msgid "No functions, classes, hooks or routes were added or removed."
 msgstr ""
 "Ingen funksjoner, klasser, hooks eller ruter ble lagt til eller fjernet."
 
-#: build/index.js:4060
+#: build/index.js:4061
 msgid ""
 "Code that calls into this plugin, such as a theme or another plugin, keeps "
 "working as far as names go."
@@ -895,13 +903,13 @@ msgstr ""
 "utvidelse, fortsetter å virke når det gjelder navn."
 
 #. translators: %d: number of removed names
-#: build/index.js:4072
+#: build/index.js:4073
 msgid "%d name is removed."
 msgid_plural "%d names are removed."
 msgstr[0] "%d navn er fjernet."
 msgstr[1] "%d navn er fjernet."
 
-#: build/index.js:4073
+#: build/index.js:4074
 msgid ""
 "A theme, snippet or other plugin that uses one of them will fail or silently"
 " stop working after the replacement. Search your site’s code for them first."
@@ -910,19 +918,19 @@ msgstr ""
 "feile eller slutte å virke uten varsel etter erstatningen. Søk etter dem i "
 "nettstedets kode først."
 
-#: build/index.js:4089
+#: build/index.js:4090
 msgid "Bundled libraries (Composer)"
 msgstr "Medfølgende biblioteker (Composer)"
 
-#: build/index.js:4096
+#: build/index.js:4097
 msgid "Package"
 msgstr "Pakke"
 
-#: build/index.js:4116
+#: build/index.js:4117
 msgid "removed"
 msgstr "fjernet"
 
-#: build/index.js:4124
+#: build/index.js:4125
 msgid ""
 "Read from the PHP in files that changed. Names built at runtime (for example"
 " hooks with a variable name) are shown as written in the code."
@@ -930,37 +938,37 @@ msgstr ""
 "Hentet fra PHP-koden i filer som er endret. Navn som bygges under kjøring "
 "(for eksempel hooks med variabelt navn), vises slik de er skrevet i koden."
 
-#: build/index.js:4124
+#: build/index.js:4125
 msgid "Some very large files were not read."
 msgstr "Noen svært store filer ble ikke lest."
 
-#: build/index.js:4140
+#: build/index.js:4141
 msgid "Nothing"
 msgstr "Ingenting"
 
 #. translators: %d: number of more items
-#: build/index.js:4158 build/index.js:5672
+#: build/index.js:4159 build/index.js:5673
 msgid "and %d more"
 msgstr "og %d til"
 
-#: build/index.js:4180
+#: build/index.js:4181
 msgid "No changelog entries between these versions."
 msgstr "Ingen oppføringer i endringsloggen mellom disse versjonene."
 
 #. translators: %s: file name
-#: build/index.js:4182
+#: build/index.js:4183
 msgid ""
 "%s has a changelog, but no entry for a version after the installed one."
 msgstr ""
 "%s har en endringslogg, men ingen oppføring for en versjon etter den "
 "installerte."
 
-#: build/index.js:4182
+#: build/index.js:4183
 msgid "The upload has no readme.txt or CHANGELOG.md to read it from."
 msgstr "Opplastingen har ingen readme.txt eller CHANGELOG.md å lese den fra."
 
 #. translators: 1: installed version, 2: uploaded version, 3: file name
-#: build/index.js:4190
+#: build/index.js:4191
 msgid ""
 "Going back from %1$s to %2$s removes these changes (from the installed "
 "%3$s):"
@@ -969,39 +977,39 @@ msgstr ""
 " %3$s):"
 
 #. translators: 1: installed version, 2: uploaded version, 3: file name
-#: build/index.js:4191
+#: build/index.js:4192
 msgid "Changes after %1$s, up to %2$s, from %3$s:"
 msgstr "Endringer etter %1$s, til og med %2$s, fra %3$s:"
 
-#: build/index.js:4198
+#: build/index.js:4199
 msgid "Upgrade notice:"
 msgstr "Oppgraderingsmerknad:"
 
 #. translators: %d: number of older entries
-#: build/index.js:4224
+#: build/index.js:4225
 msgid "%d older entries are not shown."
 msgstr "%d eldre oppføringer vises ikke."
 
 #. translators: %s: number of bytes
-#: build/index.js:4546
+#: build/index.js:4547
 msgid "%s byte"
 msgid_plural "%s bytes"
 msgstr[0] "%s byte"
 msgstr[1] "%s byte"
 
-#: build/index.js:4564
+#: build/index.js:4565
 msgid "same size"
 msgstr "samme størrelse"
 
-#: build/index.js:4903
+#: build/index.js:4904
 msgid "Moved without changes. The contents are identical."
 msgstr "Flyttet uten endringer. Innholdet er identisk."
 
-#: build/index.js:4906
+#: build/index.js:4907
 msgid "Binary file. Only the size and checksum are compared."
 msgstr "Binærfil. Bare størrelse og kontrollsum sammenlignes."
 
-#: build/index.js:4906
+#: build/index.js:4907
 msgid ""
 "This file is over 512 KB, so its contents are not shown. It was still "
 "compared and checked."
@@ -1009,7 +1017,7 @@ msgstr ""
 "Denne filen er over 512 KB, så innholdet vises ikke. Den ble likevel "
 "sammenlignet og sjekket."
 
-#: build/index.js:4906
+#: build/index.js:4907
 msgid ""
 "Left out to keep the page light: the upload has more changed text than fits."
 " It was still compared and checked."
@@ -1017,7 +1025,7 @@ msgstr ""
 "Utelatt for å holde siden lett: opplastingen har mer endret tekst enn det er"
 " plass til. Den ble likevel sammenlignet og sjekket."
 
-#: build/index.js:4909
+#: build/index.js:4910
 msgid ""
 "Only line endings or trailing spaces differ. Turn off “Ignore whitespace” to"
 " see them."
@@ -1025,99 +1033,99 @@ msgstr ""
 "Bare linjeskift eller mellomrom på slutten av linjer er forskjellige. Slå av"
 " “Ignorer mellomrom” for å se dem."
 
-#: build/index.js:4912
+#: build/index.js:4913
 msgid "The file is empty."
 msgstr "Filen er tom."
 
 #. translators: %s: number of lines
-#: build/index.js:4940
+#: build/index.js:4941
 msgid "Show %s unchanged line"
 msgid_plural "Show %s unchanged lines"
 msgstr[0] "Vis %s uendret linje"
 msgstr[1] "Vis %s uendrede linjer"
 
 #. translators: %s: number of lines
-#: build/index.js:4958
+#: build/index.js:4959
 msgid "Show all %s lines"
 msgstr "Vis alle %s linjer"
 
-#: build/index.js:5146
+#: build/index.js:5147
 msgid "None"
 msgstr "Ingen"
 
-#: build/index.js:5282
+#: build/index.js:5283
 msgid "The upload is identical to the installed copy."
 msgstr "Opplastingen er identisk med den installerte kopien."
 
 #. translators: %s: number of files
-#: build/index.js:5284
+#: build/index.js:5285
 msgid "All %s files have the same contents."
 msgstr "Alle %s filer har samme innhold."
 
-#: build/index.js:5298 build/index.js:5303
+#: build/index.js:5299 build/index.js:5304
 msgid "Filter files"
 msgstr "Filtrer filer"
 
-#: build/index.js:5314
+#: build/index.js:5315
 msgid "Search contents"
 msgstr "Søk i innhold"
 
-#: build/index.js:5318
+#: build/index.js:5319
 msgid "Show"
 msgstr "Vis"
 
-#: build/index.js:5341
+#: build/index.js:5342
 msgid "Ignore whitespace"
 msgstr "Ignorer mellomrom"
 
-#: build/index.js:5345
+#: build/index.js:5346
 msgid "Layout"
 msgstr "Oppsett"
 
-#: build/index.js:5346
+#: build/index.js:5347
 msgid "Split"
 msgstr "Delt"
 
-#: build/index.js:5346
+#: build/index.js:5347
 msgid "Unified"
 msgstr "Samlet"
 
-#: build/index.js:5361
+#: build/index.js:5362
 msgid "Changed files"
 msgstr "Endrede filer"
 
-#: build/index.js:5365
+#: build/index.js:5366
 msgid "No files match."
 msgstr "Ingen filer samsvarer."
 
 #. translators: %s: number of files
-#: build/index.js:5385
+#: build/index.js:5386
 msgid "%s file"
 msgid_plural "%s files"
 msgstr[0] "%s fil"
 msgstr[1] "%s filer"
 
-#: build/index.js:5401
+#: build/index.js:5402
 msgid "Pick a file to see its changes."
 msgstr "Velg en fil for å se endringene i den."
 
-#: build/index.js:5543 build/index.js:5779
+#: build/index.js:5544 build/index.js:5780
 msgid "Serious"
 msgstr "Alvorlig"
 
-#: build/index.js:5544 build/index.js:5781 build/index.js:6636
+#: build/index.js:5545 build/index.js:5782 build/index.js:6644
 msgid "Check"
 msgstr "Sjekk"
 
-#: build/index.js:5545 build/index.js:5781
+#: build/index.js:5546 build/index.js:5782
 msgid "Note"
 msgstr "Merknad"
 
-#: build/index.js:5563 build/index.js:5805 build/index.js:5866
+#: build/index.js:5564 build/index.js:5806 build/index.js:5867
 msgid "Nothing unusual found."
 msgstr "Ingenting uvanlig funnet."
 
-#: build/index.js:5564
+#: build/index.js:5565
 msgid ""
 "The header (name, author, version, update source, requirements, main file), "
 "file names and locations, and the changed code (eval, shell commands, "
@@ -1131,25 +1139,25 @@ msgstr ""
 "endringer i brukere og innlogging) ble sjekket. En ren gjennomgang er ingen "
 "garanti: installer bare kode fra kilder du stoler på."
 
-#: build/index.js:5575
+#: build/index.js:5576
 msgid "Theme header"
 msgstr "Temahode"
 
-#: build/index.js:5575
+#: build/index.js:5576
 msgid "Plugin header"
 msgstr "Utvidelseshode"
 
-#: build/index.js:5584
+#: build/index.js:5585
 msgid "Field"
 msgstr "Felt"
 
-#: build/index.js:5625
+#: build/index.js:5626
 msgid ""
 "One of the packages has more than 20,000 files; the rest were not compared."
 msgstr "En av pakkene har mer enn 20 000 filer; resten ble ikke sammenlignet."
 
 #. translators: %s: number of files
-#: build/index.js:5626
+#: build/index.js:5627
 msgid ""
 "The contents of %s file were left out of the viewer to keep the page light. "
 "It is still listed and was still checked."
@@ -1164,13 +1172,13 @@ msgstr[1] ""
 " likevel oppført og ble likevel sjekket."
 
 #. translators: %d: number of places
-#: build/index.js:5667
+#: build/index.js:5668
 msgid "%d places"
 msgstr "%d steder"
 
 #. translators: 1: new side, 2: old side, 3: added files, 4: modified files,
 #. 5: removed files, 6: renamed files, 7: unchanged files
-#: build/index.js:5790
+#: build/index.js:5791
 msgid ""
 "%1$s compared with %2$s: %3$d added, %4$d modified, %5$d removed, %6$d "
 "renamed, %7$d unchanged."
@@ -1178,89 +1186,95 @@ msgstr ""
 "%1$s sammenlignet med %2$s: %3$d lagt til, %4$d endret, %5$d fjernet, %6$d "
 "omdøpt, %7$d uendret."
 
-#: build/index.js:5803 build/index.js:5893
+#: build/index.js:5804 build/index.js:5894
 msgid "Findings"
 msgstr "Funn"
 
-#: build/index.js:5819 build/index.js:5867
+#: build/index.js:5820 build/index.js:5868
 msgid "Headers"
 msgstr "Hodefelt"
 
-#: build/index.js:5826 build/index.js:5896 build/index.js:6132
+#: build/index.js:5827 build/index.js:5897 build/index.js:6133
 msgid "Files"
 msgstr "Filer"
 
 #. translators: %d: number of files
-#: build/index.js:5832
+#: build/index.js:5833
 msgid "…and %d more"
 msgstr "… og %d til"
 
-#: build/index.js:5837 build/index.js:5898
+#: build/index.js:5838 build/index.js:5899
 msgid "Diff"
 msgstr "Diff"
 
 #. translators: 1: Patchmark version, 2: date
-#: build/index.js:5900
+#: build/index.js:5901
 msgid "Made with Patchmark %1$s on %2$s."
 msgstr "Laget med Patchmark %1$s den %2$s."
 
-#: build/index.js:6003
+#: build/index.js:6004
 msgid "Switch to the light theme"
 msgstr "Bytt til lyst tema"
 
-#: build/index.js:6003
+#: build/index.js:6004
 msgid "Switch to the dark theme"
 msgstr "Bytt til mørkt tema"
 
-#: build/index.js:6008
+#: build/index.js:6009
 msgid "Dark theme"
 msgstr "Mørkt tema"
 
-#: build/index.js:6041
+#: build/index.js:6042
 msgid "Report (HTML)"
 msgstr "Rapport (HTML)"
 
-#: build/index.js:6042
+#: build/index.js:6043
 msgid "Opens in any browser; print it to PDF"
 msgstr "Åpnes i alle nettlesere; skriv den ut til PDF"
 
-#: build/index.js:6046
+#: build/index.js:6047
 msgid "Report (Markdown)"
 msgstr "Rapport (Markdown)"
 
-#: build/index.js:6047
+#: build/index.js:6048
 msgid "For tickets, pull requests and chat"
 msgstr "For saker, pull requests og chat"
 
-#: build/index.js:6051
+#: build/index.js:6052
 msgid "Patch"
 msgstr "Patch"
 
-#: build/index.js:6052
+#: build/index.js:6053
 msgid "Applies with git apply"
 msgstr "Tas i bruk med git apply"
 
-#: build/index.js:6066
+#: build/index.js:6067
 msgid "Export"
 msgstr "Eksporter"
 
-#: build/index.js:6127 build/index.js:6305
+#: build/index.js:6128 build/index.js:6309
 msgid "Review"
 msgstr "Gjennomgang"
 
-#: build/index.js:6137
+#: build/index.js:6138
 msgid "Changelog"
 msgstr "Endringslogg"
 
-#: build/index.js:6142
+#: build/index.js:6143
 msgid "API changes"
 msgstr "API-endringer"
 
-#: build/index.js:6172
+#: build/index.js:6173
+msgid "A sample review of a made-up plugin. Nothing is installed or changed."
+msgstr ""
+"En eksempelgjennomgang av en oppdiktet utvidelse. Ingenting blir installert "
+"eller endret."
+
+#: build/index.js:6175
 msgid "What the update from WordPress.org changes, before you install it"
 msgstr "Hva oppdateringen fra WordPress.org endrer, før du installerer den"
 
-#: build/index.js:6174
+#: build/index.js:6177
 msgid ""
 "Your installed copy, compared with WordPress.org’s original of the same "
 "version"
@@ -1268,75 +1282,75 @@ msgstr ""
 "Din installerte kopi, sammenlignet med originalen på WordPress.org av samme "
 "versjon"
 
-#: build/index.js:6177
+#: build/index.js:6180
 msgid "Reviewing"
 msgstr "Gjennomgår"
 
-#: build/index.js:6182
+#: build/index.js:6185
 msgid "What the upload changes, before it replaces the installed copy"
 msgstr "Hva opplastingen endrer, før den erstatter den installerte kopien"
 
 #. translators: %d: number of serious findings
-#: build/index.js:6191
+#: build/index.js:6194
 msgid "%d serious finding"
 msgid_plural "%d serious findings"
 msgstr[0] "%d alvorlig funn"
 msgstr[1] "%d alvorlige funn"
 
 #. translators: %d: number of findings to check
-#: build/index.js:6199
+#: build/index.js:6202
 msgid "%d thing to check"
 msgid_plural "%d things to check"
 msgstr[0] "%d ting å sjekke"
 msgstr[1] "%d ting å sjekke"
 
-#: build/index.js:6206
+#: build/index.js:6209
 msgid "Matches WordPress.org’s copy"
 msgstr "Samsvarer med kopien på WordPress.org"
 
-#: build/index.js:6206
+#: build/index.js:6209
 msgid "Nothing unusual found"
 msgstr "Ingenting uvanlig funnet"
 
-#: build/index.js:6229
+#: build/index.js:6233
 msgid "WordPress won’t replace the theme:"
 msgstr "WordPress vil ikke erstatte temaet:"
 
-#: build/index.js:6229
+#: build/index.js:6233
 msgid "WordPress won’t replace the plugin:"
 msgstr "WordPress vil ikke erstatte utvidelsen:"
 
-#: build/index.js:6256
+#: build/index.js:6260
 msgid "upgrade"
 msgstr "oppgradering"
 
-#: build/index.js:6256
+#: build/index.js:6260
 msgid "downgrade"
 msgstr "nedgradering"
 
-#: build/index.js:6256
+#: build/index.js:6260
 msgid "same version"
 msgstr "samme versjon"
 
-#: build/index.js:6264
+#: build/index.js:6268
 msgid "Files changed"
 msgstr "Endrede filer"
 
 #. translators: %s: number of unchanged files
-#: build/index.js:6269
+#: build/index.js:6273
 msgid "of %s"
 msgstr "av %s"
 
-#: build/index.js:6274
+#: build/index.js:6278
 msgid "Breakdown"
 msgstr "Fordeling"
 
-#: build/index.js:6293
+#: build/index.js:6297
 msgid "Size"
 msgstr "Størrelse"
 
 #. translators: 1: milliseconds, 2: plugin or theme folder
-#: build/index.js:6350
+#: build/index.js:6354
 msgid ""
 "Compared in %1$s ms. Folder: %2$s. Nothing is stored; leaving this page "
 "discards the review."
@@ -1344,27 +1358,31 @@ msgstr ""
 "Sammenlignet på %1$s ms. Mappe: %2$s. Ingenting lagres; forlater du denne "
 "siden, forkastes gjennomgangen."
 
-#: build/index.js:6365
+#: build/index.js:6369
 msgid "The check failed."
 msgstr "Kontrollen mislyktes."
 
-#: build/index.js:6437
+#: build/index.js:6441
 msgid "Installed plugins, checked against WordPress.org"
 msgstr "Installerte utvidelser, sjekket mot WordPress.org"
 
-#: build/index.js:6444
+#: build/index.js:6447
+msgid "See a sample review"
+msgstr "Se en eksempelgjennomgang"
+
+#: build/index.js:6452
 msgid "Stop"
 msgstr "Stopp"
 
-#: build/index.js:6450
+#: build/index.js:6458
 msgid "Check all plugins"
 msgstr "Sjekk alle utvidelser"
 
-#: build/index.js:6460
+#: build/index.js:6468
 msgid "Plugin integrity"
 msgstr "Integritet for utvidelser"
 
-#: build/index.js:6463
+#: build/index.js:6471
 msgid ""
 "WordPress.org publishes a checksum for every file of every plugin version it"
 " hosts. A file that doesn’t match was changed after it was installed: by "
@@ -1378,42 +1396,42 @@ msgstr ""
 "oppdateringene deres ved å laste opp zip-filen."
 
 #. translators: %d: number of plugins
-#: build/index.js:6472
+#: build/index.js:6480
 msgid "%d plugin was changed"
 msgid_plural "%d plugins were changed"
 msgstr[0] "%d utvidelse ble endret"
 msgstr[1] "%d utvidelser ble endret"
 
 #. translators: 1: checked, 2: total
-#: build/index.js:6473
+#: build/index.js:6481
 msgid "%1$d of %2$d checked, nothing changed"
 msgstr "%1$d av %2$d sjekket, ingenting endret"
 
-#: build/index.js:6478
+#: build/index.js:6486
 msgid "Matches"
 msgstr "Samsvarer"
 
-#: build/index.js:6485
+#: build/index.js:6493
 msgid "Changed"
 msgstr "Endret"
 
-#: build/index.js:6492
+#: build/index.js:6500
 msgid "Can’t check"
 msgstr "Kan ikke sjekkes"
 
-#: build/index.js:6506
+#: build/index.js:6514
 msgid "Plugin"
 msgstr "Utvidelse"
 
-#: build/index.js:6509
+#: build/index.js:6517
 msgid "Result"
 msgstr "Resultat"
 
-#: build/index.js:6514
+#: build/index.js:6522
 msgid "Actions"
 msgstr "Handlinger"
 
-#: build/index.js:6540
+#: build/index.js:6548
 msgid ""
 "Checksums are downloaded from downloads.wordpress.org when you run a check. "
 "Nothing is stored."
@@ -1421,88 +1439,93 @@ msgstr ""
 "Kontrollsummer lastes ned fra downloads.wordpress.org når du kjører en "
 "kontroll. Ingenting lagres."
 
-#: build/index.js:6561
+#: build/index.js:6569
 msgid "Checking…"
 msgstr "Sjekker …"
 
 #. translators: %s: number of files
-#: build/index.js:6576
+#: build/index.js:6584
 msgid "All %s files match"
 msgstr "Alle %s filer samsvarer"
 
 #. translators: %d: number of files
-#: build/index.js:6580
+#: build/index.js:6588
 msgid "%d modified"
 msgid_plural "%d modified"
 msgstr[0] "%d endret"
 msgstr[1] "%d endret"
 
 #. translators: %d: number of files
-#: build/index.js:6581
+#: build/index.js:6589
 msgid "%d added"
 msgid_plural "%d added"
 msgstr[0] "%d lagt til"
 msgstr[1] "%d lagt til"
 
 #. translators: %d: number of files
-#: build/index.js:6582
+#: build/index.js:6590
 msgid "%d missing"
 msgid_plural "%d missing"
 msgstr[0] "%d mangler"
 msgstr[1] "%d mangler"
 
-#: build/index.js:6590
+#: build/index.js:6598
 msgid "Changed:"
 msgstr "Endret:"
 
-#: build/index.js:6602
+#: build/index.js:6610
 msgid "Not checked yet"
 msgstr "Ikke sjekket ennå"
 
-#: build/index.js:6616
+#: build/index.js:6624
 msgid "Active"
 msgstr "Aktiv"
 
-#: build/index.js:6625
+#: build/index.js:6633
 msgid "See what changed"
 msgstr "Se hva som er endret"
 
 #. translators: %s: version
-#: build/index.js:6630
+#: build/index.js:6638
 msgid "Review update to %s"
 msgstr "Gå gjennom oppdatering til %s"
 
-#: build/index.js:6636
+#: build/index.js:6644
 msgid "Check again"
 msgstr "Sjekk igjen"
 
-#: build/index.js:6643
+#: build/index.js:6651
 msgid "Not in WordPress.org’s copy"
 msgstr "Finnes ikke i kopien på WordPress.org"
 
-#: build/index.js:6643
+#: build/index.js:6651
 msgid "Missing"
 msgstr "Mangler"
 
 #. translators: %d: number of files
-#: build/index.js:6657
+#: build/index.js:6665
 msgid "…and %d more."
 msgstr "… og %d til."
 
-#: build/index.js:6745
+#: build/index.js:6755
 msgid "The review could not be built."
 msgstr "Gjennomgangen kunne ikke bygges."
 
 #. translators: %s: plugin name
-#: build/index.js:6754
+#: build/index.js:6764
+msgid "Building a sample review of %s…"
+msgstr "Lager en eksempelgjennomgang av %s …"
+
+#. translators: %s: plugin name
+#: build/index.js:6765
 msgid "Downloading the update to %s and comparing it…"
 msgstr "Laster ned oppdateringen til %s og sammenligner den …"
 
 #. translators: %s: plugin name
-#: build/index.js:6755
+#: build/index.js:6766
 msgid "Downloading WordPress.org’s copy of %s and comparing it…"
 msgstr "Laster ned kopien av %s fra WordPress.org og sammenligner den …"
 
-#: build/index.js:6777
+#: build/index.js:6788
 msgid "No review this time"
 msgstr "Ingen gjennomgang denne gangen"

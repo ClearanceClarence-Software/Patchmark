@@ -16,7 +16,7 @@ The same review also covers:
 - **Integrity**: Tools › Patchmark checks installed plugins against WordPress.org's checksums and shows what changed since installation, file by file.
 - **WP-CLI**: `wp patchmark diff | update | check`, with table, JSON or Markdown output and a failing exit status for CI.
 
-Reviews export as an HTML report, Markdown or a `.patch`, and there's a dark theme.
+Reviews export as an HTML report, Markdown or a `.patch`, and there's a dark theme. To see it without a zip, **Tools › Patchmark › See a sample review** builds a review of a made-up plugin's update (it's also the landing page of the [Playground blueprint](.wordpress-org/blueprints/blueprint.json) behind the Live Preview button on WordPress.org).
 
 Requires WordPress 6.6+ and PHP 7.4+. Free and GPL. No settings and nothing stored; WordPress.org is contacted only when you ask for an update review or an integrity check.
 
@@ -231,7 +231,7 @@ add_filter( 'patchmark_ignore', function ( $names ) {
 
 **Engine checks**
 
-`tests/check.php` builds an installed and an uploaded copy of a small plugin in a temporary folder (the upload with planted problems), runs the review and checks 40 results: counts, moves, whitespace, every finding type, API changes, changelog ranges, downgrades, identical copies, themes, the integrity labels and checksum comparison, and the Markdown and unified diff WP-CLI prints. The suspicious code is written at test time, so it never sits in the repository as PHP.
+`tests/check.php` builds an installed and an uploaded copy of a small plugin in a temporary folder (the upload with planted problems), runs the review and checks 42 results: counts, moves, whitespace, every finding type, API changes, changelog ranges, downgrades, identical copies, themes, the integrity labels and checksum comparison, and the Markdown and unified diff WP-CLI prints. The suspicious code is written at test time, so it never sits in the repository as PHP.
 
 ```bash
 wp eval-file tests/check.php

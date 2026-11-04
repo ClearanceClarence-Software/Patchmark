@@ -13,7 +13,7 @@ use WP_REST_Server;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Routes under patchmark/v1: preferences, reviews of downloads, and the integrity check.
+ * Routes under patchmark/v1: preferences, reviews of downloads and the sample, and the integrity check.
  */
 final class Rest {
 
@@ -58,10 +58,10 @@ final class Rest {
 				'callback'            => array( self::class, 'review' ),
 				'permission_callback' => array( self::class, 'can_review' ),
 				'args'                => array(
-					'plugin' => $plugin,
+					'plugin' => array( 'required' => false ) + $plugin,
 					'source' => array(
 						'type'     => 'string',
-						'enum'     => array( 'update', 'original' ),
+						'enum'     => array( 'update', 'original', 'demo' ),
 						'required' => true,
 					),
 				),
@@ -108,6 +108,9 @@ final class Rest {
 	 * @return array|\WP_Error
 	 */
 	public static function review( WP_REST_Request $request ) {
+		if ( 'demo' === $request['source'] ) {
+			return Demo::report();
+		}
 		return Remote::review( (string) $request['plugin'], (string) $request['source'] );
 	}
 

@@ -71,6 +71,10 @@ A clean review is not a guarantee. Only install code from sources you trust.
 
 == Frequently Asked Questions ==
 
+= Can I try it without a zip? =
+
+Yes. Tools › Patchmark › **See a sample review** builds a review of a made-up plugin's update in a temporary folder and removes it again. Nothing is installed. The **Live Preview** button on this page opens the same sample in WordPress Playground.
+
 = Where are the settings? =
 
 There are none. The review appears on the upload screen when it has something to compare, and the integrity check is under Tools › Patchmark.
@@ -149,6 +153,7 @@ Syntax highlighting uses Prism (https://prismjs.com), MIT license, bundled with 
 * New: dark theme, saved per user.
 * New checks: names hidden in escapes or chr() chains, minified PHP, preg_replace /e, strrev, add_cap(), navigator.sendBeacon(), and new scheduled events, database tables and admin screens.
 * API changes now also list scheduled events, admin screens, database tables, options and capabilities.
+* New: a sample review under Tools › Patchmark, and a Live Preview in WordPress Playground.
 * A translation template is included, ready for translate.wordpress.org.
 
 = 1.0.0 =

@@ -21,7 +21,9 @@ export default function Loader( { config }: { config: Config } ) {
 		apiFetch< Report >( {
 			path: '/patchmark/v1/review',
 			method: 'POST',
-			data: { plugin: fetchArgs.plugin, source: fetchArgs.source },
+			data: fetchArgs.plugin
+				? { plugin: fetchArgs.plugin, source: fetchArgs.source }
+				: { source: fetchArgs.source },
 		} )
 			.then( setReport )
 			.catch( ( err ) =>
@@ -43,17 +45,20 @@ export default function Loader( { config }: { config: Config } ) {
 	}
 
 	const what =
-		fetchArgs.source === 'update'
+		fetchArgs.source === 'demo'
 			? /* translators: %s: plugin name */
-				__(
-					'Downloading the update to %s and comparing it…',
-					'patchmark'
-				)
-			: /* translators: %s: plugin name */
-				__(
-					'Downloading WordPress.org’s copy of %s and comparing it…',
-					'patchmark'
-				);
+				__( 'Building a sample review of %s…', 'patchmark' )
+			: fetchArgs.source === 'update'
+				? /* translators: %s: plugin name */
+					__(
+						'Downloading the update to %s and comparing it…',
+						'patchmark'
+					)
+				: /* translators: %s: plugin name */
+					__(
+						'Downloading WordPress.org’s copy of %s and comparing it…',
+						'patchmark'
+					);
 
 	return (
 		<div className={ `pmk${ theme === 'dark' ? ' is-dark' : '' }` }>

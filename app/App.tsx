@@ -121,7 +121,12 @@ export default function App( {
 	const isTheme = report.type === 'theme';
 
 	let note;
-	if ( report.mode === 'update' ) {
+	if ( report.demo ) {
+		note = __(
+			'A sample review of a made-up plugin. Nothing is installed or changed.',
+			'patchmark'
+		);
+	} else if ( report.mode === 'update' ) {
 		note = __(
 			'What the update from WordPress.org changes, before you install it',
 			'patchmark'
@@ -200,6 +205,7 @@ export default function App( {
 						page={ page }
 						serious={ danger }
 						mode={ report.mode }
+						demo={ !! report.demo }
 					/>
 				</TopBar>
 

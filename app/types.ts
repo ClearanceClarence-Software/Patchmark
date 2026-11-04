@@ -70,6 +70,8 @@ export interface Report {
 	mode: Mode;
 	// What the two sides are called: Installed/Uploaded, Installed/Update, WordPress.org/Installed.
 	labels: { old: string; new: string };
+	// The sample review of a made-up plugin.
+	demo?: boolean;
 	plugin: {
 		name: string;
 		folder: string;
@@ -142,11 +144,16 @@ export interface Config {
 	nonce: string;
 	version: string;
 	// A review to download first (update or WordPress.org original).
-	fetch?: { plugin: string; source: 'update' | 'original'; name: string };
+	fetch?: {
+		plugin: string;
+		source: 'update' | 'original' | 'demo';
+		name: string;
+	};
 	back?: Link;
 	update?: Link | null;
-	// The Tools screen.
+	// The Tools screen, and its sample review.
 	base?: string;
+	demo?: string;
 }
 
 declare global {

@@ -11,10 +11,12 @@ export default function Actions( {
 	page,
 	serious,
 	mode = 'upload',
+	demo = false,
 }: {
 	page: CorePage;
 	serious: number;
 	mode?: Mode;
+	demo?: boolean;
 } ) {
 	const [ armed, setArmed ] = useState( false );
 	const timer = useRef< number >( 0 );
@@ -60,7 +62,8 @@ export default function Actions( {
 								) }
 				</a>
 			) : (
-				mode === 'upload' && (
+				mode === 'upload' &&
+				! demo && (
 					<button
 						type="button"
 						className="button button-primary"
