@@ -138,7 +138,11 @@ export interface IntegrityResult {
 }
 
 export interface Config {
-	view: 'review' | 'integrity';
+	view: 'review' | 'integrity' | 'guide';
+	// Tools › Patchmark › Guide, for users who can open it.
+	guide?: string;
+	// Start the guided tour as soon as the review is ready.
+	tour?: boolean;
 	theme: 'light' | 'dark';
 	rest: string;
 	nonce: string;

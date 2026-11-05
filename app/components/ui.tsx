@@ -32,32 +32,35 @@ export function Mark( { size = 28 }: { size?: number } ) {
 				d="M24 8.5 37.42 16.25v15.5L24 39.5 10.58 31.75v-15.5z"
 				fill="#16181b"
 			/>
-			<rect
-				x="14.5"
-				y="16.6"
-				width="13"
-				height="3.2"
-				rx="1.6"
-				fill="#f87171"
-			/>
-			<rect
-				x="14.5"
-				y="22.4"
-				width="13.5"
-				height="3.2"
-				rx="1.6"
-				fill="#4ade80"
-			/>
-			<circle cx="32.2" cy="24" r="3.6" fill="#ffffff" />
-			<circle cx="32.2" cy="24" r="1.5" fill="#1e40af" />
-			<rect
-				x="14.5"
-				y="28.2"
-				width="9"
-				height="3.2"
-				rx="1.6"
-				fill="#93c5fd"
-			/>
+			{ /* The diff lines and dot, scaled down so the hexagon has room. */ }
+			<g transform="translate(23.4 24) scale(0.78) translate(-23.4 -24)">
+				<rect
+					x="14.5"
+					y="16.6"
+					width="13"
+					height="3.2"
+					rx="1.6"
+					fill="#f87171"
+				/>
+				<rect
+					x="14.5"
+					y="22.4"
+					width="13.5"
+					height="3.2"
+					rx="1.6"
+					fill="#4ade80"
+				/>
+				<circle cx="32.2" cy="24" r="3.6" fill="#ffffff" />
+				<circle cx="32.2" cy="24" r="1.5" fill="#1e40af" />
+				<rect
+					x="14.5"
+					y="28.2"
+					width="9"
+					height="3.2"
+					rx="1.6"
+					fill="#93c5fd"
+				/>
+			</g>
 		</svg>
 	);
 }
@@ -86,12 +89,21 @@ export function StatusBadge( {
 	status: Status;
 	short?: boolean;
 } ) {
+	if ( short ) {
+		return (
+			<span
+				className={ `pmk-status is-${ status }` }
+				title={ STATUS_LABELS[ status ] }
+			>
+				{ STATUS_LETTERS[ status ] }
+			</span>
+		);
+	}
+	// "A | Added": the letter from the file tree, then the word.
 	return (
-		<span
-			className={ `pmk-status is-${ status }` }
-			title={ short ? STATUS_LABELS[ status ] : undefined }
-		>
-			{ short ? STATUS_LETTERS[ status ] : STATUS_LABELS[ status ] }
+		<span className={ `pmk-status is-long is-${ status }` }>
+			<b aria-hidden="true">{ STATUS_LETTERS[ status ] }</b>
+			<span>{ STATUS_LABELS[ status ] }</span>
 		</span>
 	);
 }

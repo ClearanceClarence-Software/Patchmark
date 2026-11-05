@@ -96,6 +96,7 @@ export default function Integrity( {
 					'Installed plugins, checked against WordPress.org',
 					'patchmark'
 				) }
+				guide={ config.guide }
 			>
 				<div className="pmk-actions">
 					{ config.demo && (

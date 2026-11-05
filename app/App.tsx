@@ -8,6 +8,7 @@ import Changelog from './components/Changelog';
 import Files from './components/Files';
 import Findings from './components/Findings';
 import TopBar from './components/TopBar';
+import Tour from './components/Tour';
 import { Dashicon } from './components/ui';
 import { Labels } from './lib/context';
 import { useTheme } from './lib/theme';
@@ -27,10 +28,14 @@ export interface Target {
 export default function App( {
 	report,
 	page,
+	startTour = false,
 }: {
 	report: Report;
 	page: CorePage;
+	startTour?: boolean;
 } ) {
+	const [ touring, setTouring ] = useState( startTour );
+	const guide = window.patchmarkConfig?.guide ?? '';
 	const c = report.counts;
 	const changed = c.added + c.removed + c.renamed + c.modified + c.whitespace;
 	const danger = report.findings.filter(
@@ -200,6 +205,7 @@ export default function App( {
 					version={ report.version }
 					note={ note }
 					report={ report }
+					onTour={ () => setTouring( true ) }
 				>
 					<Actions
 						page={ page }
@@ -394,6 +400,13 @@ export default function App( {
 						plugin.folder
 					) }
 				</p>
+				{ touring && (
+					<Tour
+						onClose={ () => setTouring( false ) }
+						isDemo={ !! report.demo }
+						guide={ guide }
+					/>
+				) }
 			</div>
 		</Labels.Provider>
 	);

@@ -11,6 +11,7 @@ import '@fontsource/atkinson-hyperlegible-mono/latin-400.css';
 import '@fontsource/atkinson-hyperlegible-mono/latin-700.css';
 
 import App from './App';
+import Guide from './components/Guide';
 import Integrity from './components/Integrity';
 import Loader from './components/Loader';
 import { readCorePage, takeOver } from './lib/page';
@@ -50,7 +51,9 @@ const config: Config = window.patchmarkConfig ?? {
 const data = window.patchmarkReport;
 
 let view: ReactNode = null;
-if ( config.view === 'integrity' && data && 'plugins' in data ) {
+if ( config.view === 'guide' ) {
+	view = <Guide config={ config } />;
+} else if ( config.view === 'integrity' && data && 'plugins' in data ) {
 	view = (
 		<Integrity
 			config={ config }

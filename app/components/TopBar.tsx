@@ -12,11 +12,17 @@ export default function TopBar( {
 	version,
 	note,
 	report,
+	onTour,
+	guide,
 	children,
 }: {
 	version: string;
 	note: ReactNode;
 	report?: Report;
+	// Starts the guided tour of the review.
+	onTour?: () => void;
+	// Link to the guide, on screens without a tour.
+	guide?: string;
 	children?: ReactNode;
 } ) {
 	return (
@@ -31,6 +37,34 @@ export default function TopBar( {
 			<span className="pmk-topbar-note">{ note }</span>
 			<div className="pmk-topbar-tools">
 				{ report && <ExportMenu report={ report } /> }
+				{ onTour && (
+					<button
+						type="button"
+						className="button pmk-tool-btn pmk-help-btn"
+						onClick={ onTour }
+						title={ __(
+							'Take a tour of this screen',
+							'patchmark'
+						) }
+					>
+						<HelpIcon />
+						<span className="screen-reader-text">
+							{ __( 'Tour', 'patchmark' ) }
+						</span>
+					</button>
+				) }
+				{ ! onTour && guide && (
+					<a
+						className="button pmk-tool-btn pmk-help-btn"
+						href={ guide }
+						title={ __( 'How Patchmark works', 'patchmark' ) }
+					>
+						<HelpIcon />
+						<span className="screen-reader-text">
+							{ __( 'Guide', 'patchmark' ) }
+						</span>
+					</a>
+				) }
 				<ThemeToggle />
 			</div>
 			{ children }
@@ -211,6 +245,16 @@ function SunIcon() {
 		<svg { ...svg } className="pmk-svg">
 			<circle cx="12" cy="12" r="4" />
 			<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+		</svg>
+	);
+}
+
+function HelpIcon() {
+	return (
+		<svg { ...svg } className="pmk-svg">
+			<circle cx="12" cy="12" r="9" />
+			<path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.3" />
+			<path d="M12 17h.01" />
 		</svg>
 	);
 }

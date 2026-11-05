@@ -63,6 +63,7 @@ final class Assets {
 				'rest'    => esc_url_raw( rest_url( Rest::NS . '/' ) ),
 				'nonce'   => wp_create_nonce( 'wp_rest' ),
 				'version' => PATCHMARK_VERSION,
+				'guide'   => current_user_can( 'update_plugins' ) ? Screen::url( array( 'view' => 'guide' ) ) : '',
 			),
 			$config
 		);

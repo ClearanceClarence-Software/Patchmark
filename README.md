@@ -1,9 +1,5 @@
 <p align="center">
-  <img src=".wordpress-org/banner-1544x500.png" alt="Patchmark: see exactly what a plugin zip changes before it replaces the installed copy, by CC Software" width="772">
-</p>
-
-<p align="center">
-  <a href="https://github.com/ClearanceClarence-Software/Patchmark/actions/workflows/ci.yml"><img src="https://github.com/ClearanceClarence-Software/Patchmark/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src=".wordpress-org/banner-1544x500.png" alt="Patchmark: see exactly what a plugin or theme update changes before it replaces the installed copy, by CC Software" width="772">
 </p>
 
 Patchmark is a WordPress plugin for the moment just before you replace a plugin or theme with a new version. When you upload a plugin or theme that is already installed, WordPress shows a five-row table and a **Replace current with uploaded** button. Patchmark adds what that table leaves out: every file that changed, line by line; anything in the new code that deserves a second look; the changelog between the two versions; and the functions, hooks and routes the upload adds or removes.
@@ -16,7 +12,7 @@ The same review also covers:
 - **Integrity**: Tools › Patchmark checks installed plugins against WordPress.org's checksums and shows what changed since installation, file by file.
 - **WP-CLI**: `wp patchmark diff | update | check`, with table, JSON or Markdown output and a failing exit status for CI.
 
-Reviews export as an HTML report, Markdown or a `.patch`, and there's a dark theme. To see it without a zip, **Tools › Patchmark › See a sample review** builds a review of a made-up plugin's update (it's also the landing page of the [Playground blueprint](.wordpress-org/blueprints/blueprint.json) behind the Live Preview button on WordPress.org).
+Reviews export as an HTML report, Markdown or a `.patch`, and there's a dark theme. **Tools › Patchmark › Guide** explains every part, and the question mark on any review starts a guided tour of it. To see it without a zip, **Tools › Patchmark › See a sample review** builds a review of a made-up plugin's update (it's also the landing page of the [Playground blueprint](.wordpress-org/blueprints/blueprint.json) behind the Live Preview button on WordPress.org).
 
 Requires WordPress 6.6+ and PHP 7.4+. Free and GPL. No settings and nothing stored; WordPress.org is contacted only when you ask for an update review or an integrity check.
 

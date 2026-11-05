@@ -86,6 +86,13 @@ final class CodeScan {
 			}
 		} elseif ( in_array( $ext, array( 'json', 'html', 'htm', 'xml', 'ini', 'yml', 'yaml', 'htaccess' ), true ) ) {
 			$out['hosts'] = self::hosts( $code );
+			// Blocks registered from a folder name themselves in block.json.
+			if ( 'block.json' === basename( $rel ) ) {
+				$block = json_decode( (string) $code, true );
+				if ( is_array( $block ) && isset( $block['name'] ) && is_string( $block['name'] ) && preg_match( '#^[a-z0-9-]+/[a-z0-9-]+$#', $block['name'] ) ) {
+					$out['symbols']['blocks'][] = $block['name'];
+				}
+			}
 		}
 		return $out;
 	}

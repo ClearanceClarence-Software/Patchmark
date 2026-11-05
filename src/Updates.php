@@ -64,7 +64,11 @@ final class Updates {
 	 */
 	public static function own_links( $links ) {
 		if ( current_user_can( 'update_plugins' ) ) {
-			array_unshift( $links, sprintf( '<a href="%s">%s</a>', esc_url( Screen::url() ), esc_html__( 'Check plugins', 'patchmark' ) ) );
+			array_unshift(
+				$links,
+				sprintf( '<a href="%s">%s</a>', esc_url( Screen::url() ), esc_html__( 'Check plugins', 'patchmark' ) ),
+				sprintf( '<a href="%s">%s</a>', esc_url( Screen::url( array( 'view' => 'guide' ) ) ), esc_html__( 'Guide', 'patchmark' ) )
+			);
 		}
 		return $links;
 	}

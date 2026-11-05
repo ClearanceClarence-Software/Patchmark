@@ -256,8 +256,14 @@ export default function Files( {
 							className={ `pmk-chip is-${ s }` }
 							onClick={ () => toggleStatus( s ) }
 						>
-							{ STATUS_LABELS[ s ] }
-							<span>{ num( counts[ s ] ?? 0 ) }</span>
+							<StatusBadge status={ s } short />
+							{ s === 'whitespace'
+								? // Short, so the filters fit on one line.
+									__( 'Whitespace', 'patchmark' )
+								: STATUS_LABELS[ s ] }
+							<span className="pmk-chip-count">
+								{ num( counts[ s ] ?? 0 ) }
+							</span>
 						</button>
 					) ) }
 				</div>

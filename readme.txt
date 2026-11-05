@@ -4,7 +4,7 @@ Tags: plugin update, diff, security, integrity, code review
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,10 @@ A clean review is not a guarantee. Only install code from sources you trust.
 
 Yes. Tools › Patchmark › **See a sample review** builds a review of a made-up plugin's update in a temporary folder and removes it again. Nothing is installed. The **Live Preview** button on this page opens the same sample in WordPress Playground.
 
+= Where do I learn what everything does? =
+
+Tools › Patchmark › **Guide** (the question mark on that screen, or the Guide link under Patchmark on the Plugins screen) explains each part. On any review, the question mark in the top bar starts a short tour of the screen you're looking at.
+
 = Where are the settings? =
 
 There are none. The review appears on the upload screen when it has something to compare, and the integrity check is under Tools › Patchmark.
@@ -112,6 +116,8 @@ No. It points at changes worth reading. It can't prove a plugin is safe, and it 
 4. API changes: removed and added functions, hooks and routes, and bundled libraries.
 5. Tools › Patchmark: installed plugins checked against WordPress.org's checksums.
 6. Reviewing an update from WordPress.org before installing it, in the dark theme.
+7. The guided tour, here on the sample review.
+8. The guide under Tools › Patchmark › Guide.
 
 == External services ==
 
@@ -143,6 +149,15 @@ Patchmark bundles the Bricolage Grotesque font (Copyright 2022 The Bricolage Gro
 Syntax highlighting uses Prism (https://prismjs.com), MIT license, bundled with the plugin.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: a guide under Tools › Patchmark › Guide that explains every part of Patchmark.
+* New: a guided tour of the review. Start it with the question mark in the top bar, or from the guide on the sample review.
+* New: the sample review is a much fuller example: a major update with renamed and removed functions, hooks and shortcodes, a new block, REST route and libraries, and the kind of changes Patchmark exists to catch.
+* New: blocks registered from block.json are listed in API changes.
+* Changed: the header comparison lists changed fields first, as old → new with a tag (Upgrade, Downgrade, Raised, Lowered, Added, Removed, Changed), and folds the unchanged ones away.
+* Changed: new solid file status badges, easier to tell apart in both themes. The file tree shows the letter (A, M, D, R, W), the diff header shows letter and word (A | Added), and the file filters are color-coded tags.
+* Fixed: the Export and theme buttons in the top bar line up with the other buttons.
 
 = 1.1.0 =
 * New: themes. Uploading a zip for an installed theme gets the same review, with checks for a missing or changed parent theme and the active theme.

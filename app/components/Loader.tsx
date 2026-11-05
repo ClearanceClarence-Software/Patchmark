@@ -40,6 +40,7 @@ export default function Loader( { config }: { config: Config } ) {
 			<App
 				report={ report }
 				page={ ownPage( config.update ?? null, config.back ?? null ) }
+				startTour={ !! config.tour }
 			/>
 		);
 	}

@@ -88,6 +88,21 @@ final class Screen {
 		$file   = isset( $_GET['plugin'] ) ? sanitize_text_field( wp_unslash( $_GET['plugin'] ) ) : '';
 		// phpcs:enable
 
+		$view = isset( $_GET['view'] ) ? sanitize_key( wp_unslash( $_GET['view'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Which view to show.
+		$tour = ! empty( $_GET['tour'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Starts the tour on load.
+
+		if ( 'guide' === $view ) {
+			Assets::script(
+				'guide',
+				array(),
+				array(
+					'base' => self::url(),
+					'demo' => self::url( array( 'review' => 'demo' ) ),
+				)
+			);
+			return;
+		}
+
 		$plugins = Plugin::plugins();
 		if ( 'demo' === $source ) {
 			Assets::script(
@@ -103,6 +118,7 @@ final class Screen {
 						'url'   => self::url(),
 						'label' => __( 'Back to the check', 'patchmark' ),
 					),
+					'tour'  => $tour,
 				)
 			);
 			return;

@@ -2,10 +2,10 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Patchmark sample review",
-		"description": "Opens Patchmark's sample review in Tools › Patchmark: a made-up plugin's update, with findings, diffs, changelog and API changes.",
+		"description": "Opens Patchmark's sample review with the guided tour: a made-up plugin's major update, with findings, diffs, changelog and API changes.",
 		"author": "cccode"
 	},
-	"landingPage": "/wp-admin/tools.php?page=patchmark&review=demo",
+	"landingPage": "/wp-admin/tools.php?page=patchmark&review=demo&tour=1",
 	"preferredVersions": {
 		"php": "8.3",
 		"wp": "latest"

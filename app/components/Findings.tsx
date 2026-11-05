@@ -1,3 +1,4 @@
+import { useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 
 import { num, versionDirection } from '../lib/format';
@@ -51,55 +52,15 @@ export default function Findings( {
 			) }
 
 			{ report.headers && report.headers.length > 0 && (
-				<section className="pmk-headers">
-					<h3>
-						{ report.type === 'theme'
+				<HeaderCompare
+					headers={ report.headers }
+					title={
+						report.type === 'theme'
 							? __( 'Theme header', 'patchmark' )
-							: __( 'Plugin header', 'patchmark' ) }
-					</h3>
-					<table className="pmk-header-table">
-						<thead>
-							<tr>
-								<th scope="col">
-									<span className="screen-reader-text">
-										{ __( 'Field', 'patchmark' ) }
-									</span>
-								</th>
-								<th scope="col">{ labels.old }</th>
-								<th scope="col">{ labels.new }</th>
-							</tr>
-						</thead>
-						<tbody>
-							{ report.headers.map( ( h ) => {
-								// Version: green when it goes up, red when it goes down.
-								// Any other field that changed is bold.
-								let tone = '';
-								if ( h.key === 'Version' ) {
-									const dir = versionDirection(
-										h.current,
-										h.uploaded
-									);
-									if ( dir > 0 ) {
-										tone = 'is-up';
-									} else if ( dir < 0 ) {
-										tone = 'is-down';
-									}
-								} else if ( h.current !== h.uploaded ) {
-									tone = 'is-changed';
-								}
-								return (
-									<tr key={ h.key }>
-										<th scope="row">{ h.label }</th>
-										<td>{ h.current || '—' }</td>
-										<td className={ tone }>
-											{ h.uploaded || '—' }
-										</td>
-									</tr>
-								);
-							} ) }
-						</tbody>
-					</table>
-				</section>
+							: __( 'Plugin header', 'patchmark' )
+					}
+					labels={ labels }
+				/>
 			) }
 
 			{ ( report.truncated || report.omitted > 0 ) && (
@@ -194,5 +155,183 @@ function FindingItem( {
 				) }
 			</div>
 		</li>
+	);
+}
+
+type HeaderRow = NonNullable< Report[ 'headers' ] >[ number ];
+
+// Fields where a higher value is a requirement, not an upgrade.
+const REQUIREMENTS = [ 'RequiresWP', 'RequiresPHP' ];
+
+function change( h: HeaderRow ): { tag: string; tone: string } | null {
+	if ( h.current === h.uploaded ) {
+		return null;
+	}
+	if ( ! h.current ) {
+		return { tag: __( 'Added', 'patchmark' ), tone: 'is-info' };
+	}
+	if ( ! h.uploaded ) {
+		return { tag: __( 'Removed', 'patchmark' ), tone: 'is-danger' };
+	}
+	const dir = versionDirection( h.current, h.uploaded );
+	if ( h.key === 'Version' && dir !== 0 ) {
+		return dir > 0
+			? { tag: __( 'Upgrade', 'patchmark' ), tone: 'is-ok' }
+			: { tag: __( 'Downgrade', 'patchmark' ), tone: 'is-danger' };
+	}
+	if ( REQUIREMENTS.includes( h.key ) && dir !== 0 ) {
+		return dir > 0
+			? { tag: __( 'Raised', 'patchmark' ), tone: 'is-warn' }
+			: { tag: __( 'Lowered', 'patchmark' ), tone: 'is-muted' };
+	}
+	return { tag: __( 'Changed', 'patchmark' ), tone: 'is-warn' };
+}
+
+// The plugin or theme header, side by side: what changed first, old and new next to each
+// other, and the fields that stayed the same folded away.
+function HeaderCompare( {
+	headers,
+	title,
+	labels,
+}: {
+	headers: HeaderRow[];
+	title: string;
+	labels: { old: string; new: string };
+} ) {
+	const changed = headers.filter( ( h ) => h.current !== h.uploaded );
+	const same = headers.filter( ( h ) => h.current === h.uploaded );
+	const [ showSame, setShowSame ] = useState( changed.length === 0 );
+
+	return (
+		<section className="pmk-headers">
+			<div className="pmk-headers-head">
+				<h3>{ title }</h3>
+				<span className="pmk-muted">
+					{ changed.length
+						? sprintf(
+								/* translators: 1: changed fields, 2: all fields */
+								_n(
+									'%1$d of %2$d field changed',
+									'%1$d of %2$d fields changed',
+									headers.length,
+									'patchmark'
+								),
+								changed.length,
+								headers.length
+							)
+						: __( 'Nothing in the header changed', 'patchmark' ) }
+				</span>
+			</div>
+			<table className="pmk-header-table">
+				<thead>
+					<tr>
+						<th scope="col">
+							<span className="screen-reader-text">
+								{ __( 'Field', 'patchmark' ) }
+							</span>
+						</th>
+						<th scope="col">{ labels.old }</th>
+						<th scope="col" className="pmk-hc-arrow">
+							<span className="screen-reader-text">
+								{ __( 'becomes', 'patchmark' ) }
+							</span>
+						</th>
+						<th scope="col">{ labels.new }</th>
+						<th scope="col" className="pmk-hc-tag">
+							<span className="screen-reader-text">
+								{ __( 'Change', 'patchmark' ) }
+							</span>
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					{ changed.map( ( h ) => {
+						const c = change( h );
+						return (
+							<tr key={ h.key } className="is-changed">
+								<th scope="row">{ h.label }</th>
+								<td>
+									{ h.current ? (
+										<span className="pmk-hc-old">
+											{ h.current }
+										</span>
+									) : (
+										<span className="pmk-hc-none">—</span>
+									) }
+								</td>
+								<td className="pmk-hc-arrow" aria-hidden="true">
+									→
+								</td>
+								<td>
+									{ h.uploaded ? (
+										<span className="pmk-hc-new">
+											{ h.uploaded }
+										</span>
+									) : (
+										<span className="pmk-hc-none">—</span>
+									) }
+								</td>
+								<td className="pmk-hc-tag">
+									{ c && (
+										<span
+											className={ `pmk-hc-badge ${ c.tone }` }
+										>
+											{ c.tag }
+										</span>
+									) }
+								</td>
+							</tr>
+						);
+					} ) }
+					{ same.length > 0 && changed.length > 0 && (
+						<tr className="pmk-hc-toggle">
+							<td colSpan={ 5 }>
+								<button
+									type="button"
+									className="pmk-link-btn"
+									aria-expanded={ showSame }
+									onClick={ () => setShowSame( ! showSame ) }
+								>
+									<Dashicon
+										name={
+											showSame
+												? 'arrow-up-alt2'
+												: 'arrow-down-alt2'
+										}
+									/>
+									{ showSame
+										? __(
+												'Hide unchanged fields',
+												'patchmark'
+											)
+										: sprintf(
+												/* translators: %d: number of fields */
+												_n(
+													'Show %d unchanged field',
+													'Show %d unchanged fields',
+													same.length,
+													'patchmark'
+												),
+												same.length
+											) }
+								</button>
+							</td>
+						</tr>
+					) }
+					{ showSame &&
+						same.map( ( h ) => (
+							<tr key={ h.key } className="is-same">
+								<th scope="row">{ h.label }</th>
+								<td colSpan={ 3 }>{ h.current || '—' }</td>
+								<td className="pmk-hc-tag">
+									<span className="pmk-hc-badge is-muted">
+										{ __( 'Same', 'patchmark' ) }
+									</span>
+								</td>
+							</tr>
+						) ) }
+				</tbody>
+			</table>
+		</section>
 	);
 }
