@@ -6,6 +6,7 @@ import { diffLines, stats, type DiffStats } from '../lib/diff';
 import { num } from '../lib/format';
 import type { FileEntry, Report, Status } from '../types';
 import DiffView, { type ViewMode } from './DiffView';
+import ErrorBoundary from './ErrorBoundary';
 import { Dashicon, Empty, STATUS_LABELS, StatusBadge } from './ui';
 
 const ORDER: Status[] = [
@@ -354,17 +355,25 @@ export default function Files( {
 				</div>
 				<div className="pmk-view">
 					{ current ? (
-						<DiffView
-							file={ current }
-							mode={ mode }
-							ignoreWhitespace={ ignoreWs }
-							line={
-								target?.path === current.path
-									? target.line
-									: undefined
-							}
-							jump={ target?.seq ?? 0 }
-						/>
+						<ErrorBoundary
+							what={ __(
+								'This file could not be shown.',
+								'patchmark'
+							) }
+							resetKey={ `${ current.path }|${ mode }|${ ignoreWs }` }
+						>
+							<DiffView
+								file={ current }
+								mode={ mode }
+								ignoreWhitespace={ ignoreWs }
+								line={
+									target?.path === current.path
+										? target.line
+										: undefined
+								}
+								jump={ target?.seq ?? 0 }
+							/>
+						</ErrorBoundary>
 					) : (
 						<Empty
 							icon="media-code"

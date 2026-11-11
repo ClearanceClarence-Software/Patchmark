@@ -1,0 +1,75 @@
+// Syntax colors, in the GitHub light style, readable on the added and removed backgrounds.
+
+.pmk-code {
+
+	.tok-comment,
+	.tok-prolog,
+	.tok-doctype,
+	.tok-cdata {
+		color: var(--tok-comment);
+		font-style: italic;
+	}
+
+	.tok-keyword,
+	.tok-important,
+	.tok-delimiter,
+	.tok-atrule,
+	.tok-boolean.tok-keyword {
+		color: var(--tok-keyword);
+	}
+
+	.tok-string,
+	.tok-char,
+	.tok-attr-value,
+	.tok-template-string,
+	.tok-regex,
+	.tok-url {
+		color: var(--tok-string);
+	}
+
+	.tok-number,
+	.tok-boolean,
+	.tok-constant,
+	.tok-property,
+	.tok-attr-name,
+	.tok-symbol {
+		color: var(--tok-number);
+	}
+
+	.tok-function,
+	.tok-function-definition {
+		color: var(--tok-function);
+	}
+
+	.tok-class-name,
+	.tok-builtin,
+	.tok-variable,
+	.tok-namespace,
+	.tok-parameter {
+		color: var(--tok-class);
+	}
+
+	.tok-tag,
+	.tok-selector,
+	.tok-inserted {
+		color: var(--tok-tag);
+	}
+
+	.tok-title,
+	.tok-bold {
+		font-weight: 700;
+	}
+
+	.tok-italic {
+		font-style: italic;
+	}
+
+	.tok-title {
+		color: var(--tok-number);
+	}
+
+	// A keyword inside a string interpolation keeps the string color.
+	.tok-string .tok-punctuation {
+		color: inherit;
+	}
+}

@@ -8,7 +8,7 @@ import archiver from 'archiver';
 
 const SLUG = 'patchmark';
 // The template only: translations come from translate.wordpress.org as language packs.
-const FILES = [ `${ SLUG }.php`, 'readme.txt', `languages/${ SLUG }.pot` ];
+const FILES = [ `${ SLUG }.php`, 'uninstall.php', 'readme.txt', `languages/${ SLUG }.pot` ];
 const DIRS = [ 'src', 'build', 'licenses' ];
 
 const { version } = JSON.parse( readFileSync( 'package.json', 'utf8' ) );

@@ -36,6 +36,7 @@ final class Integrity {
 			return new WP_Error( 'patchmark_plugin', __( 'That plugin is not installed.', 'patchmark' ), array( 'status' => 404 ) );
 		}
 		$plugin = $plugins[ $file ];
+		Remote::prepare();
 		$result = array(
 			'file'     => $plugin['file'],
 			'name'     => $plugin['name'],
@@ -48,6 +49,11 @@ final class Integrity {
 			'checked'  => 0,
 			'more'     => 0,
 		);
+
+		if ( ! $plugin['org'] ) {
+			$result['message'] = __( 'Not from WordPress.org, so there are no checksums to compare with.', 'patchmark' );
+			return $result;
+		}
 
 		$sums = Remote::checksums( $plugin['slug'], $plugin['version'] );
 		if ( is_wp_error( $sums ) ) {
@@ -77,12 +83,13 @@ final class Integrity {
 				continue;
 			}
 			++$result['checked'];
+			// SHA-256 when WordPress.org has it; MD5 only as the fallback.
 			$ok = false;
-			if ( $sum['md5'] ) {
-				$ok = in_array( strtolower( $files[ $path ]['hash'] ), $sum['md5'], true );
-			} elseif ( $sum['sha256'] ) {
+			if ( $sum['sha256'] ) {
 				$hash = hash_file( 'sha256', $package->root() . $path );
 				$ok   = false !== $hash && in_array( strtolower( $hash ), $sum['sha256'], true );
+			} elseif ( $sum['md5'] ) {
+				$ok = in_array( strtolower( $files[ $path ]['hash'] ), $sum['md5'], true );
 			}
 			if ( ! $ok ) {
 				$result['modified'][] = $path;

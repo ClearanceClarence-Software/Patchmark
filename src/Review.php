@@ -91,6 +91,13 @@ final class Review {
 	);
 
 	/**
+	 * The API changes, worked out once.
+	 *
+	 * @var array|null
+	 */
+	private $api = null;
+
+	/**
 	 * Whether the scan budget ran out.
 	 *
 	 * @var bool
@@ -155,6 +162,9 @@ final class Review {
 	 * @return array{added: array, removed: array, libraries: array[], partial: bool}
 	 */
 	public function api() {
+		if ( null !== $this->api ) {
+			return $this->api;
+		}
 		$sets = array(
 			'old' => array(),
 			'new' => array(),
@@ -194,12 +204,13 @@ final class Review {
 			}
 		}
 
-		return array(
+		$this->api = array(
 			'added'     => (object) $added,
 			'removed'   => (object) $removed,
 			'libraries' => $this->libraries(),
 			'partial'   => $this->partial,
 		);
+		return $this->api;
 	}
 
 	/**
@@ -211,7 +222,8 @@ final class Review {
 			'new' => self::SCAN_BUDGET,
 		);
 		foreach ( $this->cmp->entries as $entry ) {
-			if ( 'text' !== $entry['kind'] || 'whitespace' === $entry['status'] || 'renamed' === $entry['status'] ) {
+			// Images and other binaries are read too: PHP hidden in one is found by its "<?php".
+			if ( 'whitespace' === $entry['status'] || 'renamed' === $entry['status'] ) {
 				continue;
 			}
 			$sides = array();
@@ -541,17 +553,21 @@ final class Review {
 	 */
 	private function code() {
 		$signals = array(
+			'embedded'          => array( 'danger', __( 'PHP code in a file that isn’t PHP', 'patchmark' ), __( 'An image, font or data file that contains "<?php". The web server won’t run it by itself, but one include line anywhere in the plugin will. This is how backdoors are hidden from a look at the file list.', 'patchmark' ) ),
+			'input_call'        => array( 'danger', __( 'Calls a function named by the request', 'patchmark' ), __( 'The function to run comes from $_GET, $_POST, $_REQUEST or $_COOKIE, so a visitor decides what the server executes.', 'patchmark' ) ),
+			'include_odd'       => array( 'danger', __( 'Includes a file that isn’t PHP, or an address', 'patchmark' ), __( 'include and require run whatever PHP the file contains, also when it is named like an image or a text file, or fetched from another server.', 'patchmark' ) ),
 			'eval'              => array( 'danger', __( 'Runs code built from strings', 'patchmark' ), __( 'eval() and similar calls run text as code. Combined with decoding (base64 and friends) it is the most common shape of injected malware.', 'patchmark' ) ),
 			'include_input'     => array( 'danger', __( 'Includes files named by the request', 'patchmark' ), __( 'include or require with a value taken from $_GET, $_POST, $_REQUEST or $_COOKIE lets a visitor choose which file runs.', 'patchmark' ) ),
 			'unserialize_input' => array( 'danger', __( 'Unserializes data from the request', 'patchmark' ), __( 'unserialize() on visitor input can create objects the attacker chooses. Plugins should use JSON instead.', 'patchmark' ) ),
 			'shell'             => array( 'danger', __( 'Runs shell commands', 'patchmark' ), __( 'exec(), shell_exec(), system(), backticks and similar run programs on the server.', 'patchmark' ) ),
 			'blob'              => array( 'danger', __( 'Long encoded strings', 'patchmark' ), __( 'Strings of thousands of base64 characters usually hide code or data. Fonts and images inlined as data URIs are the harmless exception.', 'patchmark' ) ),
+			'variable_call'     => array( 'warn', __( 'Calls a function held in a variable, with request data', 'patchmark' ), __( 'Code such as $f( $_POST[\'x\'] ) hides which function runs. Check where the variable gets its value.', 'patchmark' ) ),
 			'dynamic'           => array( 'warn', __( 'Creates functions at runtime', 'patchmark' ), __( 'create_function() and assert() can run strings as code.', 'patchmark' ) ),
 			'users'             => array( 'warn', __( 'Creates users, roles or logins', 'patchmark' ), __( 'New code that creates accounts, adds roles or sets login cookies. Expected in membership plugins, a red flag anywhere else.', 'patchmark' ) ),
 			'decode'            => array( 'warn', __( 'Decodes obfuscated data', 'patchmark' ), __( 'base64_decode(), gzinflate(), str_rot13() and similar. Common and often harmless, but worth knowing what is being decoded.', 'patchmark' ) ),
 			'remote'            => array( 'info', __( 'New outgoing requests', 'patchmark' ), __( 'Code that contacts other servers. Check where it connects and what it sends.', 'patchmark' ) ),
-			'writes'            => array( 'info', __( 'Writes files', 'patchmark' ), __( 'New code that writes files to disk.', 'patchmark' ) ),
-			'obfuscated'        => array( 'danger', __( 'Hides names in escapes or character codes', 'patchmark' ), __( 'Strings spelled as \\x65\\x76… or chr(101).chr(118)… keep function names out of sight of searches. Real plugins have no reason to do this.', 'patchmark' ) ),
+			'writes'            => array( 'info', __( 'Writes files', 'patchmark' ), __( 'New code that writes, moves or deletes files on disk.', 'patchmark' ) ),
+			'obfuscated'        => array( 'danger', __( 'Hides names in escapes or character codes', 'patchmark' ), __( 'Strings spelled as \\x65\\x76… or chr(101).chr(118)…, or a function name glued together from pieces, keep names out of sight of searches. Real plugins have no reason to do this.', 'patchmark' ) ),
 			'longline'          => array( 'warn', __( 'Very long lines of PHP', 'patchmark' ), __( 'Thousands of characters of code on one line. PHP is rarely minified; injected code often is.', 'patchmark' ) ),
 			'capability'        => array( 'warn', __( 'Gives roles new capabilities', 'patchmark' ), __( 'add_cap() changes what a role may do, for every user with that role, and the change stays after the plugin is removed.', 'patchmark' ) ),
 			'beacon'            => array( 'warn', __( 'Sends data from visitors’ browsers', 'patchmark' ), __( 'navigator.sendBeacon() posts data in the background, often for analytics. Check where it goes and whether your privacy policy covers it.', 'patchmark' ) ),
@@ -619,6 +635,19 @@ final class Review {
 				implode( ', ', array_slice( array_keys( $hosts ), 0, 12 ) ) . ( count( $hosts ) > 12 ? ' …' : '' ),
 				$refs
 			);
+		}
+
+		$ips = array();
+		foreach ( $hosts as $host => $where ) {
+			if ( CodeScan::is_public_ip( (string) $host ) ) {
+				foreach ( $where as $ref ) {
+					$ref['label'] = (string) $host;
+					$ips[]        = $ref;
+				}
+			}
+		}
+		if ( $ips ) {
+			$this->add( 'warn', 'hosts-ip', __( 'Connects to a bare IP address', 'patchmark' ), __( 'Real services have a name. An address written as numbers is typical of code that reports to, or fetches from, a server someone set up for the purpose.', 'patchmark' ), $ips );
 		}
 
 		if ( $this->partial ) {

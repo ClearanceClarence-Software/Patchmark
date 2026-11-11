@@ -52,6 +52,17 @@ export function hunks( oldText: string, newText: string ): string[] {
 	const rows = diffLines( oldText, newText, false, true );
 	const oldEnd = oldText !== '' && ! oldText.endsWith( '\n' );
 	const newEnd = newText !== '' && ! newText.endsWith( '\n' );
+	// When only the final newline differs, the last line reads the same on both sides, but to
+	// git it is a removed line and an added one.
+	const last = rows[ rows.length - 1 ];
+	if ( last && last.type === 'equal' && oldEnd !== newEnd ) {
+		rows.splice(
+			rows.length - 1,
+			1,
+			{ ...last, type: 'del', newNo: 0 },
+			{ ...last, type: 'add', oldNo: 0 }
+		);
+	}
 	const lastOld = rows.reduce( ( n, r ) => Math.max( n, r.oldNo ), 0 );
 	const lastNew = rows.reduce( ( n, r ) => Math.max( n, r.newNo ), 0 );
 	const out: string[] = [];

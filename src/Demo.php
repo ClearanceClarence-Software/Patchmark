@@ -27,7 +27,7 @@ final class Demo {
 	 * @return array|\WP_Error
 	 */
 	public static function report() {
-		$dir = trailingslashit( get_temp_dir() ) . 'patchmark-' . wp_generate_password( 12, false, false );
+		$dir = Remote::temp_dir();
 		$old = $dir . '/old/sample-shop';
 		$new = $dir . '/new/sample-shop';
 
@@ -45,7 +45,7 @@ final class Demo {
 			return true;
 		};
 
-		if ( ! wp_mkdir_p( $dir ) || ! $write( $old, self::files( '2.3.4' ) ) || ! $write( $new, self::files( '3.0.0' ) ) ) {
+		if ( '' === $dir || ! $write( $old, self::files( '2.3.4' ) ) || ! $write( $new, self::files( '3.0.0' ) ) ) {
 			Remote::cleanup( $dir );
 			return new \WP_Error( 'patchmark_temp', __( 'Could not write the sample to a temporary folder.', 'patchmark' ) );
 		}

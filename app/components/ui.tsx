@@ -68,7 +68,7 @@ export function Mark( { size = 28 }: { size?: number } ) {
 export const STATUS_LABELS: Record< Status, string > = {
 	added: __( 'Added', 'patchmark' ),
 	removed: __( 'Removed', 'patchmark' ),
-	renamed: __( 'Moved', 'patchmark' ),
+	renamed: __( 'Renamed', 'patchmark' ),
 	modified: __( 'Modified', 'patchmark' ),
 	whitespace: __( 'Whitespace only', 'patchmark' ),
 };

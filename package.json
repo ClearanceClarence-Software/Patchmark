@@ -1,7 +1,7 @@
 {
   "name": "patchmark",
-  "version": "1.2.0",
-  "description": "Review a plugin zip before it replaces the installed copy.",
+  "version": "1.2.1",
+  "description": "See what a plugin or theme zip, or an update, changes before it replaces the installed copy.",
   "private": true,
   "license": "GPL-2.0-or-later",
   "author": "CC Software",
@@ -16,6 +16,8 @@
     "start": "wp-scripts start app/index.tsx",
     "typecheck": "tsc --noEmit",
     "lint:js": "wp-scripts lint-js app",
+    "lint:css": "wp-scripts lint-style \"app/**/*.scss\"",
+    "test": "wp-scripts test-unit-js",
     "zip": "npm run build && node scripts/zip.mjs"
   },
   "devDependencies": {

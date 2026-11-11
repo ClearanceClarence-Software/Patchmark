@@ -71,7 +71,7 @@ export default function Guide( { config }: { config: Config } ) {
 		[
 			'renamed',
 			__(
-				'Moved or renamed, matched by content even when it also changed a little.',
+				'Moved or renamed: the same contents under a new path.',
 				'patchmark'
 			),
 		],

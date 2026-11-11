@@ -1,0 +1,128 @@
+// Dark theme. The viewer takes over the screen, so the page behind it goes dark as well.
+
+body.pmk-dark.pmk-takeover {
+	background: #0d1117;
+
+	#wpwrap,
+	#wpcontent,
+	#wpbody,
+	#wpbody-content {
+		background: #0d1117;
+	}
+}
+
+.pmk.is-dark {
+	color-scheme: dark;
+
+	h1,
+	h2,
+	h3,
+	h4,
+	th,
+	.pmk-title {
+		color: var(--pmk-text);
+	}
+
+	--pmk-accent: #4c9aff;
+	--pmk-accent-dark: #79b4ff;
+	--pmk-panel: #161b22;
+	--pmk-sunken: #0d1117;
+	--pmk-page: #0d1117;
+	--pmk-line: #30363d;
+	--pmk-line-strong: #484f58;
+	--pmk-text: #e6edf3;
+	--pmk-text-2: #c9d1d9;
+	--pmk-text-3: #8b949e;
+	--pmk-brand-word: #79a8ff;
+	--pmk-add: #3fb950;
+	--pmk-add-bg: rgba(46, 160, 67, 0.15);
+	--pmk-add-word: rgba(46, 160, 67, 0.45);
+	--pmk-del: #f85149;
+	--pmk-del-bg: rgba(248, 81, 73, 0.12);
+	--pmk-del-word: rgba(248, 81, 73, 0.42);
+	--pmk-mod: #d29922;
+	--pmk-move: #a371f7;
+	--pmk-danger: #ff7b72;
+	--pmk-warn: #e3b341;
+	--pmk-info: #58a6ff;
+	--pmk-ok: #3fb950;
+	--pmk-danger-bg: rgba(248, 81, 73, 0.1);
+	--pmk-badge-add: #238636;
+	--pmk-badge-mod: #9e6a03;
+	--pmk-badge-del: #da3633;
+	--pmk-badge-move: #8957e5;
+	--pmk-badge-ws: #6e7681;
+	--pmk-danger-btn: #c93c37;
+	--pmk-danger-line: rgba(248, 81, 73, 0.4);
+	--pmk-danger-tint: rgba(248, 81, 73, 0.05);
+	--pmk-warn-bg: rgba(210, 153, 34, 0.1);
+	--pmk-warn-line: rgba(210, 153, 34, 0.4);
+	--pmk-ok-bg: rgba(46, 160, 67, 0.1);
+	--pmk-ok-line: rgba(46, 160, 67, 0.4);
+	--pmk-chip: #21262d;
+	--pmk-hover: rgba(255, 255, 255, 0.06);
+	--pmk-add-num: rgba(46, 160, 67, 0.25);
+	--pmk-del-num: rgba(248, 81, 73, 0.25);
+	--pmk-gap: rgba(56, 139, 253, 0.1);
+	--pmk-gap-hover: rgba(56, 139, 253, 0.2);
+	--tok-comment: #8b949e;
+	--tok-keyword: #ff7b72;
+	--tok-string: #a5d6ff;
+	--tok-number: #79c0ff;
+	--tok-function: #d2a8ff;
+	--tok-class: #ffa657;
+	--tok-tag: #7ee787;
+
+	a {
+		color: var(--pmk-accent);
+	}
+
+	code {
+		color: var(--pmk-text);
+		background: var(--pmk-chip);
+	}
+
+	.button:not(.button-primary) {
+		color: var(--pmk-text);
+		background: #21262d;
+		border-color: var(--pmk-line-strong);
+
+		&:hover,
+		&:focus {
+			color: #fff;
+			background: #30363d;
+			border-color: #6e7681;
+		}
+
+		&:disabled,
+		&[disabled] {
+			color: #6e7681 !important;
+			background: #161b22 !important;
+			border-color: var(--pmk-line) !important;
+		}
+	}
+
+	.button-primary {
+		color: #fff;
+		background: #1f6feb;
+		border-color: #1f6feb;
+
+		&:hover,
+		&:focus {
+			background: #388bfd;
+			border-color: #388bfd;
+		}
+	}
+
+	input[type="search"],
+	input[type="text"],
+	select {
+		color: var(--pmk-text);
+		background: var(--pmk-sunken);
+		border-color: var(--pmk-line-strong);
+	}
+
+	.pmk-menu-list {
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+	}
+}

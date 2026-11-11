@@ -1,0 +1,170 @@
+// Tools › Patchmark
+
+.pmk .pmk-lede {
+	display: block;
+	max-width: 78ch;
+	margin-top: 6px;
+	color: var(--pmk-text-2);
+	line-height: 1.5;
+}
+
+.pmk-stats dd.is-ok {
+	color: var(--pmk-ok);
+}
+
+.pmk-stats dd.is-danger {
+	color: var(--pmk-danger);
+}
+
+.pmk .pmk-table {
+	width: 100%;
+	border-collapse: collapse;
+
+	th,
+	td {
+		padding: 10px 12px;
+		text-align: left;
+		vertical-align: middle;
+		border-bottom: 1px solid var(--pmk-line);
+	}
+
+	thead th {
+		font-size: 12px;
+		font-weight: 600;
+		color: var(--pmk-text-3);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+
+	tr.is-changed td {
+		background: var(--pmk-danger-tint);
+	}
+}
+
+.pmk-integrity-table .pmk-row-actions {
+	text-align: right;
+	white-space: nowrap;
+
+	.button {
+		margin-left: 6px;
+	}
+}
+
+.pmk-mono {
+	font-family: var(--pmk-mono);
+	font-size: 12px;
+}
+
+.pmk-tag {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 1px 7px;
+	font-size: 11px;
+	color: var(--pmk-ok);
+	background: var(--pmk-ok-bg);
+	border: 1px solid var(--pmk-ok-line);
+	border-radius: 999px;
+	vertical-align: 1px;
+}
+
+.pmk-state {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--pmk-text-2);
+
+	&.is-ok {
+		color: var(--pmk-ok);
+	}
+
+	&.is-warn {
+		color: var(--pmk-warn);
+	}
+
+	&.is-danger {
+		color: var(--pmk-danger);
+		font-weight: 600;
+	}
+
+	&.is-muted {
+		color: var(--pmk-text-3);
+	}
+}
+
+.pmk-link-btn {
+	padding: 0;
+	font: inherit;
+	background: none;
+	border: 0;
+	cursor: pointer;
+
+	&:hover {
+		text-decoration: underline;
+	}
+}
+
+.pmk .pmk-integrity-detail td {
+	padding: 4px 12px 16px 24px;
+	background: var(--pmk-danger-tint);
+}
+
+.pmk-integrity-group {
+
+	h4 {
+		margin: 10px 0 4px;
+		font-size: 13px;
+	}
+
+	ul {
+		margin: 0;
+		columns: 2;
+	}
+
+	li {
+		margin: 0 0 2px;
+	}
+}
+
+@media (max-width: 782px) {
+
+	.pmk .pmk-menu-list {
+		right: auto;
+		left: 0;
+		width: min(260px, calc(100vw - 40px));
+	}
+
+	.pmk .pmk-integrity-table {
+		display: block;
+
+		thead {
+			display: none;
+		}
+
+		tbody,
+		tr,
+		td {
+			display: block;
+		}
+
+		td {
+			border-bottom: 0;
+		}
+
+		tr {
+			border-bottom: 1px solid var(--pmk-line);
+		}
+
+		td.pmk-row-actions {
+			text-align: left;
+			white-space: normal;
+
+			.button {
+				margin: 6px 6px 0 0;
+			}
+		}
+	}
+
+	.pmk-integrity-group ul {
+		columns: 1;
+	}
+}

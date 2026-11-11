@@ -77,17 +77,23 @@ Findings, most serious first, followed by the full plugin header side by side (e
 | Shell commands: `exec()`, `shell_exec()`, `system()`, `passthru()`, `proc_open()`, `popen()`, backticks | Serious |
 | `include` / `require` of a path taken from `$_GET`, `$_POST`, `$_REQUEST` or `$_COOKIE` | Serious |
 | `unserialize()` of request data | Serious |
+| PHP code (`<?php`) inside an image, font or other file that isn't PHP | Serious |
+| `include` / `require` of a file that isn't PHP or a template, or of an address | Serious |
+| A function named by the request: `$_GET['f']( … )`, `call_user_func( $_POST['f'] )` | Serious |
+| A function held in a variable and fed request data: `$f( $_POST['x'] )` | Check |
+| Risky functions passed by name: `call_user_func( 'system', … )`, `array_map( 'assert', … )` | As the function |
 | Long base64 strings | Serious |
 | `create_function()`, `assert()` | Check |
 | Creating users, adding roles, setting login cookies | Check |
 | Decoding: `base64_decode()`, `gzinflate()`, `str_rot13()`, `hex2bin()` | Check |
-| Names spelled in `\x65\x76…` escapes or `chr(101).chr(118)…` chains | Serious |
+| Names spelled in `\x65\x76…` escapes or `chr(101).chr(118)…` chains, or glued together: `'sys' . 'tem'` | Serious |
 | `preg_replace()` with the `/e` modifier | Serious |
 | Minified PHP (thousands of characters and dozens of statements on one line) | Check |
 | `add_cap()`: roles get new capabilities | Check |
 | `navigator.sendBeacon()` in JavaScript | Check |
 | New web addresses in the code | Check or note |
-| New outgoing requests, new file writes | Note |
+| A bare IP address in the code | Check |
+| New outgoing requests (also `file_get_contents()`, `fopen()` and `curl_init()` with an address), new file writes, moves and deletions | Note |
 | New scheduled events, database tables and admin screens | Note |
 
 **Themes**
@@ -141,7 +147,7 @@ Removed names are the ones that break a theme, a snippet or another plugin that 
 
 **Update reviews.** On the Plugins screen, every plugin with an update gets **Review the changes first** next to "update now". It opens Tools › Patchmark with the plugin named in the address; the page asks the server (`POST patchmark/v1/review`) to download the package WordPress already found, unpack it to a temporary folder, build the review against the installed copy and delete the folder. The top bar then has **Update to x.y** (WordPress's own update link) and **Back to Plugins**. Premium plugins whose update has no package (usually no license) get no link.
 
-**Integrity check.** Tools › Patchmark lists installed plugins. **Check all plugins** asks for one at a time (`POST patchmark/v1/integrity`): the server downloads `downloads.wordpress.org/plugin-checksums/<slug>/<version>.json` and compares every file's MD5 (or SHA-256) with it. Files that differ, files WordPress.org's copy doesn't have, and files that are missing are listed. **See what changed** downloads WordPress.org's zip of the same version and opens the regular review with WordPress.org on the left and your copy on the right. Plugins that aren't on WordPress.org, or at a version it no longer has, show as "can't check".
+**Integrity check.** Tools › Patchmark lists installed plugins. **Check all plugins** asks for one at a time (`POST patchmark/v1/integrity`): the server downloads `downloads.wordpress.org/plugin-checksums/<slug>/<version>.json` and compares every file's SHA-256 (or MD5, when that is all WordPress.org has) with it. Nothing in the plugin folder is skipped. Files that differ, files WordPress.org's copy doesn't have, and files that are missing are listed. **See what changed** downloads WordPress.org's zip of the same version and opens the regular review with WordPress.org on the left and your copy on the right. Plugins that aren't on WordPress.org, or at a version it no longer has, show as "can't check". A plugin with its own Update URI, or one WordPress.org didn't recognize at the last update check, is never looked up there, so a premium plugin isn't compared with a WordPress.org plugin that shares its folder name.
 
 **WP-CLI.**
 
@@ -165,7 +171,7 @@ WordPress unpacks an uploaded zip into `wp-content/upgrade/`, runs `upgrader_sou
 
 Patchmark hooks `upgrader_source_selection` at priority 999 (after core's own package check and after plugins that rename GitHub-style folders) and does all its work there:
 
-1. **List** both folders and hash every file with `md5_file()`, without loading it. Version-control and editor clutter (`.git`, `node_modules`, `.DS_Store`, `__MACOSX`) is skipped.
+1. **List** both folders and hash every file with `md5_file()`, without loading it. Everything in the new copy is listed, so code can't hide in a folder the review skips. Working-copy clutter (`.git`, `.svn`, `.hg`, `.idea`, `.vscode`, `node_modules`, `__MACOSX`) is left out of the installed copy only, and only where the new copy has no such folder. `.DS_Store` and `Thumbs.db` are skipped on both sides.
 2. **Compare** by hash. Only files whose hash differs are read: to tell whitespace-only changes from real ones, to scan the code, and to send the contents to the viewer.
 3. **Scan** both versions of each changed file. Findings are reported only when a signal appears more often in the upload than in the installed copy of the same file, so a plugin that has always used `base64_decode()` isn't flagged for it.
 4. **Hand over** the review through `install_plugin_overwrite_comparison`. The data travels as JSON with the script, which prints in the footer; nothing is written to the database.
@@ -206,7 +212,7 @@ Then upload any plugin or theme you already have installed, or click **Review th
 
 **Filters**
 
-`patchmark_ignore` changes which file and folder names are left out of the comparison.
+`patchmark_ignore` changes which file and folder names are left out of both copies (by default `.DS_Store` and `Thumbs.db`). Anything named here is invisible to the review, so add names with care.
 
 ```php
 add_filter( 'patchmark_ignore', function ( $names ) {
@@ -227,7 +233,7 @@ add_filter( 'patchmark_ignore', function ( $names ) {
 
 **Engine checks**
 
-`tests/check.php` builds an installed and an uploaded copy of a small plugin in a temporary folder (the upload with planted problems), runs the review and checks 42 results: counts, moves, whitespace, every finding type, API changes, changelog ranges, downgrades, identical copies, themes, the integrity labels and checksum comparison, and the Markdown and unified diff WP-CLI prints. The suspicious code is written at test time, so it never sits in the repository as PHP.
+`tests/check.php` builds an installed and an uploaded copy of a small plugin in a temporary folder (the upload with planted problems), runs the review and checks 65 results: counts, moves, whitespace, every finding type, API changes, changelog ranges, downgrades, identical copies, themes, the integrity labels and checksum comparison, the Markdown and unified diff WP-CLI prints, a hostile update that uses every hiding trick the scanner knows, who may call the REST routes, and the cleanup of temporary folders. The suspicious code is written at test time, so it never sits in the repository as PHP.
 
 ```bash
 wp eval-file tests/check.php
@@ -242,6 +248,8 @@ npm install
 npm start          # watch build while developing
 npm run typecheck
 npm run lint:js
+npm run lint:css
+npm test           # unit tests for the diff and patch code (tests/js)
 npm run zip        # build + dist/patchmark-<version>.zip
 ```
 
@@ -250,13 +258,13 @@ PHP follows the WordPress Coding Standards; `phpcs.xml.dist` is included.
 | Folder | What's in it |
 | --- | --- |
 | `src/` | PHP: capture and screen (`Plugin`), file listing (`Package`), comparison (`Comparison`), findings and API changes (`Review`), tokenizer scan (`CodeScan`), changelog (`Changelog`) |
-| `app/` | The viewer: React + TypeScript, with the diff and patch code in `app/lib` |
+| `app/` | The viewer: React + TypeScript, with the diff and patch code in `app/lib` and the styles, one file per part, in `app/styles` |
 | `build/` | Compiled viewer (generated, not committed) |
-| `tests/` | Engine checks |
+| `tests/` | Engine checks (`check.php`) and unit tests for the viewer's diff and patch code (`js/`) |
 | `licenses/` | Font licenses (Bricolage Grotesque, Atkinson Hyperlegible Next and Mono, OFL) |
 | `.wordpress-org/` | Icon, banners and screenshots for the plugin directory |
 
-The GitHub workflow typechecks, lints, runs PHPCS, builds, and attaches the plugin zip to every push.
+The repository doesn't hold `build/`, so GitHub's "Download ZIP" is not an installable plugin. Use the zip from `npm run zip`, or the one attached to a release.
 
 ## Brand
 

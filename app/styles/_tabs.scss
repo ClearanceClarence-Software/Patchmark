@@ -1,0 +1,137 @@
+// Tabs
+
+.pmk-tabs {
+	display: flex;
+	gap: 4px;
+	padding: 0 12px;
+	background: var(--pmk-panel);
+	border: 1px solid var(--pmk-line);
+	border-top: 1px solid var(--pmk-line);
+	overflow-x: auto;
+}
+
+.pmk .pmk-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 10px 10px;
+	font-weight: 600;
+	color: var(--pmk-text-2);
+	background: none;
+	border: 0;
+	border-bottom: 3px solid transparent;
+	cursor: pointer;
+	white-space: nowrap;
+
+	&:hover {
+		color: var(--pmk-accent);
+	}
+
+	&.is-active {
+		color: var(--pmk-text);
+		border-bottom-color: var(--pmk-accent);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--pmk-accent);
+		outline-offset: -2px;
+	}
+}
+
+.pmk-count {
+	min-width: 20px;
+	padding: 1px 6px;
+	font-size: 11px;
+	text-align: center;
+	color: var(--pmk-text-2);
+	background: var(--pmk-chip);
+	border-radius: 999px;
+
+	&.is-danger {
+		color: #fff;
+		background: var(--pmk-danger);
+	}
+
+	&.is-warn {
+		color: #1d2327;
+		background: #f0c33c;
+	}
+}
+
+.pmk-panel {
+	padding: 20px;
+	background: var(--pmk-panel);
+	border: 1px solid var(--pmk-line);
+	border-top: 0;
+	border-radius: 0 0 8px 8px;
+}
+
+.pmk-foot {
+	margin-top: 8px !important;
+	font-size: 12px;
+	color: var(--pmk-text-3);
+}
+
+// Callouts and empty states
+
+.pmk-callout {
+	display: flex;
+	gap: 10px;
+	padding: 12px 14px;
+	line-height: 1.55;
+	border: 1px solid;
+	border-left-width: 4px;
+	border-radius: 4px;
+
+	> .dashicons {
+		flex: none;
+		margin-top: 2px;
+	}
+
+	&.is-ok {
+		background: var(--pmk-ok-bg);
+		border-color: var(--pmk-ok-line) var(--pmk-ok-line) var(--pmk-ok-line) #00a32a;
+
+		> .dashicons {
+			color: var(--pmk-ok);
+		}
+	}
+
+	&.is-warn {
+		background: var(--pmk-warn-bg);
+		border-color: var(--pmk-warn-line) var(--pmk-warn-line) var(--pmk-warn-line) #dba617;
+
+		> .dashicons {
+			color: var(--pmk-warn);
+		}
+	}
+
+	+ * {
+		margin-top: 16px !important;
+	}
+}
+
+.pmk-empty {
+	padding: 40px 20px;
+	text-align: center;
+	color: var(--pmk-text-2);
+
+	> .dashicons {
+		font-size: 32px;
+		width: 32px;
+		height: 32px;
+		color: var(--pmk-text-3);
+	}
+}
+
+.pmk-empty-title {
+	margin-top: 8px !important;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.pmk-empty-body {
+	max-width: 60ch;
+	margin: 4px auto 0;
+	color: var(--pmk-text-3);
+}

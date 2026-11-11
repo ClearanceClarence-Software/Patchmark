@@ -5,6 +5,7 @@ import type { KeyboardEvent } from 'react';
 import Actions from './components/Actions';
 import ApiChanges, { apiCount } from './components/ApiChanges';
 import Changelog from './components/Changelog';
+import ErrorBoundary from './components/ErrorBoundary';
 import Files from './components/Files';
 import Findings from './components/Findings';
 import TopBar from './components/TopBar';
@@ -382,11 +383,21 @@ export default function App( {
 							) }
 						</p>
 					) }
-					{ tab === 'files' && (
-						<Files report={ report } target={ target } />
-					) }
-					{ tab === 'changelog' && <Changelog report={ report } /> }
-					{ tab === 'api' && <ApiChanges api={ report.api } /> }
+					<ErrorBoundary
+						what={ __(
+							'This tab could not be shown.',
+							'patchmark'
+						) }
+						resetKey={ tab }
+					>
+						{ tab === 'files' && (
+							<Files report={ report } target={ target } />
+						) }
+						{ tab === 'changelog' && (
+							<Changelog report={ report } />
+						) }
+						{ tab === 'api' && <ApiChanges api={ report.api } /> }
+					</ErrorBoundary>
 				</div>
 
 				<p className="pmk-foot">

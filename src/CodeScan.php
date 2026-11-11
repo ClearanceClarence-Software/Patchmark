@@ -24,9 +24,34 @@ final class CodeScan {
 		'dynamic' => array( 'create_function', 'assert' ),
 		'decode'  => array( 'base64_decode', 'str_rot13', 'gzinflate', 'gzuncompress', 'gzdecode', 'hex2bin', 'convert_uudecode' ),
 		'users'   => array( 'wp_create_user', 'wp_insert_user', 'add_role', 'wp_set_auth_cookie', 'wp_set_current_user', 'grant_super_admin' ),
-		'remote'  => array( 'wp_remote_get', 'wp_remote_post', 'wp_remote_request', 'wp_remote_head', 'wp_safe_remote_get', 'wp_safe_remote_post', 'wp_safe_remote_request', 'curl_exec', 'curl_multi_exec', 'fsockopen', 'stream_socket_client', 'download_url' ),
-		'writes'  => array( 'file_put_contents', 'move_uploaded_file', 'wp_upload_bits' ),
+		'remote'  => array( 'wp_remote_get', 'wp_remote_post', 'wp_remote_request', 'wp_remote_head', 'wp_safe_remote_get', 'wp_safe_remote_post', 'wp_safe_remote_request', 'curl_init', 'curl_exec', 'curl_multi_exec', 'fsockopen', 'pfsockopen', 'stream_socket_client', 'download_url' ),
+		'writes'  => array( 'file_put_contents', 'fwrite', 'fputs', 'move_uploaded_file', 'wp_upload_bits', 'unlink', 'rename', 'copy', 'rmdir' ),
 	);
+
+	/**
+	 * Functions that call the function named by their first argument.
+	 */
+	const CALLERS = array( 'call_user_func', 'call_user_func_array', 'array_map', 'register_shutdown_function', 'register_tick_function', 'forward_static_call', 'forward_static_call_array' );
+
+	/**
+	 * Functions that call the function named by their second argument.
+	 */
+	const CALLERS_SECOND = array( 'array_filter', 'array_walk', 'usort', 'uasort', 'uksort', 'preg_replace_callback' );
+
+	/**
+	 * Functions that open a file or an address, by name.
+	 */
+	const OPENERS = array( 'file_get_contents', 'fopen', 'file', 'readfile', 'copy' );
+
+	/**
+	 * Files where "<?php" is part of the text: documentation, templates and translations.
+	 */
+	const PROSE_EXT = array( 'md', 'markdown', 'txt', 'rst', 'html', 'htm', 'pot', 'po', 'twig', 'tpl', 'mustache', 'hbs', 'vue', 'svelte', 'xml', 'json', 'map', 'lock', 'js', 'mjs', 'cjs', 'jsx', 'ts', 'tsx', 'css', 'scss', 'sass', 'less', 'yml', 'yaml', 'neon', 'dist', 'log', 'csv', 'tsv', 'sql', 'sh' );
+
+	/**
+	 * Extensions a PHP include normally names.
+	 */
+	const INCLUDE_EXT = array( 'php', 'phtml', 'inc', 'html', 'htm', 'tpl', 'twig', 'mustache', 'hbs' );
 
 	/**
 	 * What a plugin declares or creates, compared between versions.
@@ -71,9 +96,18 @@ final class CodeScan {
 	 * @return array{signals: array<string, int[]>, hosts: array<string, int>, symbols: array<string, string[]>}
 	 */
 	public static function scan( $code, $rel ) {
-		$ext = Comparison::ext( $rel );
+		$ext  = Comparison::ext( $rel );
+		$code = (string) $code;
 		if ( in_array( $ext, array( 'php', 'phtml', 'inc', 'php5', 'php7', 'phps' ), true ) ) {
-			return self::php( (string) $code );
+			return self::php( $code );
+		}
+		// PHP in a file that isn't PHP: an image, a font, a data file. The web server won't
+		// run it, but an include will.
+		$at = in_array( $ext, self::PROSE_EXT, true ) ? false : stripos( $code, '<?php' );
+		if ( false !== $at ) {
+			$out                        = self::php( $code );
+			$out['signals']['embedded'] = array( substr_count( $code, "\n", 0, $at ) + 1 );
+			return $out;
 		}
 		$out = self::empty_result();
 		if ( in_array( $ext, array( 'js', 'mjs', 'cjs', 'jsx', 'ts', 'tsx' ), true ) ) {
@@ -206,9 +240,33 @@ final class CodeScan {
 				continue;
 			}
 
-			if ( in_array( $id, array( T_INCLUDE, T_INCLUDE_ONCE, T_REQUIRE, T_REQUIRE_ONCE ), true ) && self::statement_uses_input( $tokens, $code_index, $k + 1 ) ) {
-				$out['signals']['include_input'][] = $line;
+			if ( in_array( $id, array( T_INCLUDE, T_INCLUDE_ONCE, T_REQUIRE, T_REQUIRE_ONCE ), true ) ) {
+				if ( self::statement_uses_input( $tokens, $code_index, $k + 1 ) ) {
+					$out['signals']['include_input'][] = $line;
+				} elseif ( self::includes_odd_file( $tokens, $code_index, $k + 1 ) ) {
+					$out['signals']['include_odd'][] = $line;
+				}
 				continue;
+			}
+
+			// $_GET['f']( … ): the visitor names the function.
+			if ( T_VARIABLE === $id && self::is_input( $text ) && self::is_called( $tokens, $code_index, $k + 1 ) ) {
+				$out['signals']['input_call'][] = $line;
+				continue;
+			}
+
+			// $f( $_POST['x'] ): a function chosen at runtime, fed by the visitor.
+			if ( T_VARIABLE === $id && '(' === $next && ! self::is_member_access( $prev ) && '$this' !== $text && self::statement_uses_input( $tokens, $code_index, $k + 2 ) ) {
+				$out['signals']['variable_call'][] = $line;
+				continue;
+			}
+
+			// 'sys' . 'tem': a function name split up so a search for it finds nothing.
+			if ( T_CONSTANT_ENCAPSED_STRING === $id && '.' === $next && '.' !== $prev ) {
+				$joined = self::joined_literals( $tokens, $code_index, $k );
+				if ( null !== $joined && ( isset( $call_map[ $joined ] ) || in_array( $joined, array( 'eval', 'assert', 'create_function', 'base64_decode', 'gzinflate', 'str_rot13', 'call_user_func', 'call_user_func_array' ), true ) ) ) {
+					$out['signals']['obfuscated'][] = $line;
+				}
 			}
 
 			if ( T_CONSTANT_ENCAPSED_STRING === $id || T_ENCAPSED_AND_WHITESPACE === $id ) {
@@ -232,6 +290,10 @@ final class CodeScan {
 				continue;
 			}
 			if ( self::is_member_access( $prev ) ) {
+				// $wp_filesystem->put_contents() writes a file like file_put_contents() does.
+				if ( 'put_contents' === strtolower( $text ) ) {
+					$out['signals']['writes'][] = $line;
+				}
 				// A role's add_cap() method, which grants a capability.
 				if ( 'add_cap' === strtolower( $text ) ) {
 					$out['signals']['capability'][] = $line;
@@ -250,6 +312,26 @@ final class CodeScan {
 			}
 			if ( 'unserialize' === $name && self::statement_uses_input( $tokens, $code_index, $k + 1 ) ) {
 				$out['signals']['unserialize_input'][] = $line;
+			}
+
+			// call_user_func( 'system', … ) is system( … ) under another name.
+			$position = in_array( $name, self::CALLERS, true ) ? 1 : ( in_array( $name, self::CALLERS_SECOND, true ) ? 2 : 0 );
+			if ( $position ) {
+				$callback = self::nth_argument( $tokens, $code_index, $k + 2, $position );
+				$callback = null === $callback ? '' : strtolower( ltrim( $callback, '\\' ) );
+				if ( isset( $call_map[ $callback ] ) ) {
+					$out['signals'][ $call_map[ $callback ] ][] = $line;
+				} elseif ( 1 === $position && self::argument_uses_input( $tokens, $code_index, $k + 2 ) ) {
+					$out['signals']['input_call'][] = $line;
+				}
+			}
+
+			// file_get_contents( 'https://…' ) and friends are requests too.
+			if ( in_array( $name, self::OPENERS, true ) ) {
+				$target = self::nth_argument( $tokens, $code_index, $k + 2, 1 );
+				if ( null !== $target && preg_match( '#^(https?|ftps?|ssh2\.\w+)://#i', $target ) ) {
+					$out['signals']['remote'][] = $line;
+				}
 			}
 
 			if ( 'chr' === $name ) {
@@ -477,6 +559,135 @@ final class CodeScan {
 	}
 
 	/**
+	 * Whether a variable is one the visitor fills in.
+	 *
+	 * @param string $name Variable name, with the dollar sign.
+	 * @return bool
+	 */
+	private static function is_input( $name ) {
+		return in_array( $name, array( '$_GET', '$_POST', '$_REQUEST', '$_COOKIE', '$_FILES' ), true );
+	}
+
+	/**
+	 * Whether the tokens from $k on are array subscripts followed by a call: ['f']( … ).
+	 *
+	 * @param array $tokens Tokens.
+	 * @param int[] $index  Code token indexes.
+	 * @param int   $k      Position after the variable.
+	 * @return bool
+	 */
+	private static function is_called( array $tokens, array $index, $k ) {
+		$n     = count( $index );
+		$depth = 0;
+		$limit = $k + 30;
+		for ( ; $k < $n && $k < $limit; $k++ ) {
+			$t = $tokens[ $index[ $k ] ];
+			if ( '[' === $t ) {
+				++$depth;
+			} elseif ( ']' === $t ) {
+				--$depth;
+			} elseif ( 0 === $depth ) {
+				return '(' === $t;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Whether the first argument of a call reads visitor input.
+	 *
+	 * @param array $tokens Tokens.
+	 * @param int[] $index  Code token indexes.
+	 * @param int   $k      Position after the opening parenthesis.
+	 * @return bool
+	 */
+	private static function argument_uses_input( array $tokens, array $index, $k ) {
+		$n     = count( $index );
+		$depth = 0;
+		$limit = $k + 30;
+		for ( ; $k < $n && $k < $limit; $k++ ) {
+			$t = $tokens[ $index[ $k ] ];
+			if ( '(' === $t || '[' === $t ) {
+				++$depth;
+			} elseif ( ')' === $t || ']' === $t ) {
+				if ( 0 === $depth-- ) {
+					return false;
+				}
+			} elseif ( ',' === $t && 0 === $depth ) {
+				return false;
+			} elseif ( is_array( $t ) && T_VARIABLE === $t[0] && self::is_input( $t[1] ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * String literals joined with dots, starting at $k, as one lowercase string. Null when
+	 * there is only one, or something other than a literal is joined in.
+	 *
+	 * @param array $tokens Tokens.
+	 * @param int[] $index  Code token indexes.
+	 * @param int   $k      Position of the first literal.
+	 * @return string|null
+	 */
+	private static function joined_literals( array $tokens, array $index, $k ) {
+		$n     = count( $index );
+		$text  = '';
+		$parts = 0;
+		for ( ; $k < $n; $k += 2 ) {
+			$t = $tokens[ $index[ $k ] ];
+			if ( ! is_array( $t ) || T_CONSTANT_ENCAPSED_STRING !== $t[0] ) {
+				return null;
+			}
+			$text .= substr( $t[1], 1, -1 );
+			++$parts;
+			if ( strlen( $text ) > 40 ) {
+				return null;
+			}
+			if ( $k + 1 >= $n || '.' !== $tokens[ $index[ $k + 1 ] ] ) {
+				break;
+			}
+		}
+		return $parts > 1 ? strtolower( $text ) : null;
+	}
+
+	/**
+	 * Whether an include names a file that is not PHP or a template (an image, a text file),
+	 * or an address.
+	 *
+	 * @param array $tokens Tokens.
+	 * @param int[] $index  Code token indexes.
+	 * @param int   $k      Position after the include keyword.
+	 * @return bool
+	 */
+	private static function includes_odd_file( array $tokens, array $index, $k ) {
+		$n     = count( $index );
+		$limit = $k + 40;
+		$last  = null;
+		$first = true;
+		for ( ; $k < $n && $k < $limit; $k++ ) {
+			$t = $tokens[ $index[ $k ] ];
+			if ( ';' === $t ) {
+				break;
+			}
+			if ( is_array( $t ) && T_CONSTANT_ENCAPSED_STRING === $t[0] ) {
+				$last = substr( $t[1], 1, -1 );
+				if ( $first && preg_match( '#^(https?|ftps?|data|php|expect|zip|phar)://|^data:#i', $last ) ) {
+					return true;
+				}
+			}
+			if ( '(' !== $t ) {
+				$first = false;
+			}
+		}
+		if ( null === $last || ! preg_match( '/\.([A-Za-z0-9]{1,5})$/', $last, $m ) ) {
+			return false;
+		}
+		return ! in_array( strtolower( $m[1] ), self::INCLUDE_EXT, true );
+	}
+
+	/**
 	 * Whether the statement from $k on reads $_GET, $_POST, $_REQUEST, $_COOKIE or $_FILES.
 	 *
 	 * @param array $tokens Tokens.
@@ -510,20 +721,39 @@ final class CodeScan {
 	 * @return array<string, int> Host => line.
 	 */
 	public static function hosts( $text ) {
-		$out = array();
-		if ( ! preg_match_all( '#https?://([a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+)#i', (string) $text, $m, PREG_OFFSET_CAPTURE ) ) {
+		$out  = array();
+		$text = (string) $text;
+		if ( ! preg_match_all( '#https?://([a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+)#i', $text, $m, PREG_OFFSET_CAPTURE ) ) {
 			return $out;
 		}
+		$line = 1;
+		$seen = 0;
 		foreach ( $m[1] as $match ) {
 			$host = strtolower( $match[0] );
-			if ( in_array( $host, self::QUIET_HOSTS, true ) || preg_match( self::QUIET_SUFFIX, $host ) || preg_match( '/\.(test|local|localhost|invalid|example)$/', $host ) || ! preg_match( '/[a-z]/', $host ) ) {
+			if ( in_array( $host, self::QUIET_HOSTS, true ) || preg_match( self::QUIET_SUFFIX, $host ) || preg_match( '/\.(test|local|localhost|invalid|example)$/', $host ) ) {
 				continue;
 			}
+			if ( ! preg_match( '/[a-z]/', $host ) && ! self::is_public_ip( $host ) ) {
+				continue; // A version number or a loopback address, not somewhere to connect to.
+			}
 			if ( ! isset( $out[ $host ] ) ) {
-				$out[ $host ] = substr_count( substr( $text, 0, $match[1] ), "\n" ) + 1;
+				// Lines are counted from the previous match on, so a file full of URLs stays fast.
+				$line        += substr_count( $text, "\n", $seen, $match[1] - $seen );
+				$seen         = $match[1];
+				$out[ $host ] = $line;
 			}
 		}
 		return $out;
+	}
+
+	/**
+	 * Whether a host is an IPv4 address on the public internet.
+	 *
+	 * @param string $host Host.
+	 * @return bool
+	 */
+	public static function is_public_ip( $host ) {
+		return false !== filter_var( $host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE );
 	}
 
 	/**
@@ -536,8 +766,12 @@ final class CodeScan {
 	private static function lines_matching( $text, $pattern ) {
 		$out = array();
 		if ( preg_match_all( $pattern, (string) $text, $m, PREG_OFFSET_CAPTURE ) ) {
+			$line = 1;
+			$seen = 0;
 			foreach ( $m[0] as $match ) {
-				$out[] = substr_count( substr( $text, 0, $match[1] ), "\n" ) + 1;
+				$line += substr_count( $text, "\n", $seen, $match[1] - $seen );
+				$seen  = $match[1];
+				$out[] = $line;
 			}
 		}
 		return $out;

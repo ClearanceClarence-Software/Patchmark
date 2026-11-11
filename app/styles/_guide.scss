@@ -1,0 +1,253 @@
+// Tools › Patchmark › Guide
+
+.pmk-guide-layout {
+	display: grid;
+	grid-template-columns: 200px minmax(0, 820px);
+	justify-content: center;
+	gap: 32px;
+	padding: 24px 24px 48px;
+}
+
+.pmk .pmk-guide-toc {
+	position: sticky;
+	top: 110px;
+	align-self: start;
+
+	p {
+		margin: 0 0 8px;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--pmk-text-3);
+	}
+
+	ul {
+		margin: 0;
+		border-left: 2px solid var(--pmk-line);
+	}
+
+	li {
+		margin: 0;
+	}
+
+	a {
+		display: block;
+		padding: 5px 12px;
+		margin-left: -2px;
+		color: var(--pmk-text-2);
+		text-decoration: none;
+		border-left: 2px solid transparent;
+
+		&:hover,
+		&:focus {
+			color: var(--pmk-accent);
+			border-left-color: var(--pmk-accent);
+			box-shadow: none;
+		}
+	}
+}
+
+.pmk-guide-body {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+	min-width: 0;
+}
+
+.pmk .pmk-guide-hero,
+.pmk .pmk-guide-section {
+	padding: 22px 26px;
+	background: var(--pmk-panel);
+	border: 1px solid var(--pmk-line);
+	border-radius: 10px;
+	scroll-margin-top: 110px;
+
+	h1 {
+		margin: 0 0 8px;
+		padding: 0;
+		font-size: 26px;
+		line-height: 1.25;
+		color: var(--pmk-text);
+	}
+
+	h2 {
+		margin: 0 0 12px;
+		font-size: 19px;
+		color: var(--pmk-text);
+	}
+
+	h3 {
+		margin: 0 0 2px;
+		font-size: 15px;
+		color: var(--pmk-text);
+	}
+
+	p {
+		margin: 0 0 10px;
+		font-size: 14px;
+		line-height: 1.6;
+		color: var(--pmk-text-2);
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+}
+
+.pmk .pmk-guide-cta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-top: 16px;
+
+	span {
+		color: var(--pmk-text-3);
+	}
+}
+
+.pmk-guide-places {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.pmk .pmk-guide-place {
+	display: flex;
+	gap: 12px;
+	padding: 14px;
+	background: var(--pmk-sunken);
+	border: 1px solid var(--pmk-line);
+	border-radius: 8px;
+
+	.pmk-guide-where {
+		margin-bottom: 6px;
+		font-size: 12px;
+		color: var(--pmk-accent);
+	}
+}
+
+.pmk-guide-icon {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	color: var(--pmk-accent);
+	background: color-mix(in srgb, var(--pmk-accent) 12%, transparent);
+	border-radius: 8px;
+}
+
+.pmk .pmk-guide-terms {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 8px 18px;
+	margin: 0;
+
+	dt {
+		font-weight: 700;
+		color: var(--pmk-text);
+	}
+
+	dd {
+		margin: 0;
+		color: var(--pmk-text-2);
+		line-height: 1.55;
+	}
+}
+
+.pmk .pmk-guide-levels {
+	display: grid;
+	gap: 8px;
+	margin: 12px 0 0;
+
+	li {
+		margin: 0;
+		line-height: 1.55;
+	}
+}
+
+.pmk .pmk-guide-badges {
+	display: grid;
+	gap: 8px;
+	margin: 0 0 14px;
+
+	li {
+		display: grid;
+		grid-template-columns: 170px 1fr;
+		align-items: center;
+		margin: 0;
+		color: var(--pmk-text-2);
+	}
+
+	.pmk-status {
+		justify-self: start;
+	}
+}
+
+.pmk .pmk-guide-list {
+	margin: 0;
+	padding-left: 18px;
+	list-style: disc;
+	color: var(--pmk-text-2);
+
+	li {
+		margin: 0 0 6px;
+		line-height: 1.55;
+	}
+}
+
+.pmk .pmk-guide-code {
+	margin: 0;
+	padding: 14px 16px;
+	overflow-x: auto;
+	font-family: var(--pmk-mono);
+	font-size: 13px;
+	line-height: 1.6;
+	color: var(--pmk-text);
+	background: var(--pmk-sunken);
+	border: 1px solid var(--pmk-line);
+	border-radius: 8px;
+
+	code {
+		padding: 0;
+		background: none;
+	}
+}
+
+@media (max-width: 960px) {
+
+	.pmk-guide-layout {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 16px 0 32px;
+	}
+
+	.pmk .pmk-guide-toc {
+		display: none;
+	}
+
+	.pmk .pmk-guide-hero,
+	.pmk .pmk-guide-section {
+		padding: 18px 16px;
+	}
+
+	.pmk-guide-places {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.pmk .pmk-guide-badges li {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 4px;
+	}
+
+	.pmk .pmk-guide-terms {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2px;
+
+		dd {
+			margin-bottom: 8px;
+		}
+	}
+}

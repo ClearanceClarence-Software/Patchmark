@@ -1,4 +1,5 @@
 import { createRoot, useEffect, useState } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
 import type { ReactNode } from 'react';
 
 // Bundled, so wp-admin never calls out to Google Fonts. Same faces as Routemark: Bricolage
@@ -11,6 +12,7 @@ import '@fontsource/atkinson-hyperlegible-mono/latin-400.css';
 import '@fontsource/atkinson-hyperlegible-mono/latin-700.css';
 
 import App from './App';
+import ErrorBoundary from './components/ErrorBoundary';
 import Guide from './components/Guide';
 import Integrity from './components/Integrity';
 import Loader from './components/Loader';
@@ -71,6 +73,12 @@ if ( mount && view ) {
 	takeOver();
 	applyTheme( config.theme );
 	createRoot( mount ).render(
-		<Root initial={ config.theme }>{ view }</Root>
+		<Root initial={ config.theme }>
+			<ErrorBoundary
+				what={ __( 'Patchmark could not be shown.', 'patchmark' ) }
+			>
+				{ view }
+			</ErrorBoundary>
+		</Root>
 	);
 }

@@ -1,0 +1,97 @@
+// Findings
+
+.pmk-finding-list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.pmk-finding {
+	--c: var(--pmk-info);
+	display: flex;
+	gap: 12px;
+	padding: 12px 14px;
+	border: 1px solid var(--pmk-line);
+	border-left: 4px solid var(--c);
+	border-radius: 4px;
+
+	&.is-danger {
+		--c: var(--pmk-danger);
+		background: var(--pmk-danger-tint);
+	}
+
+	&.is-warn {
+		--c: #dba617;
+	}
+}
+
+.pmk-finding-icon {
+	flex: none;
+	color: var(--c);
+
+	.dashicons {
+		font-size: 20px;
+		width: 20px;
+		height: 20px;
+	}
+}
+
+.pmk-finding-body {
+	min-width: 0;
+}
+
+.pmk-finding-title {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.pmk-finding-detail {
+	margin-top: 3px !important;
+	max-width: 90ch;
+	line-height: 1.55;
+	color: var(--pmk-text-2);
+}
+
+.pmk-refs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 8px !important;
+
+	li {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+	}
+}
+
+.pmk-ref-label {
+	font-family: var(--pmk-mono);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.pmk .pmk-ref {
+	padding: 2px 8px;
+	font-family: var(--pmk-mono);
+	font-size: 12px;
+	color: var(--pmk-accent);
+	background: var(--pmk-sunken);
+	border: 1px solid var(--pmk-line);
+	border-radius: 4px;
+	cursor: pointer;
+
+	&:hover {
+		color: var(--pmk-accent-dark);
+		border-color: var(--pmk-accent);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--pmk-accent);
+		outline-offset: 1px;
+	}
+}
+
+.pmk-ref-line {
+	color: var(--pmk-text-3);
+}

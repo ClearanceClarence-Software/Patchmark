@@ -71,13 +71,42 @@ final class Package {
 	private $cached = 0;
 
 	/**
+	 * Working-copy folders left out of an installed copy when the other copy has no such
+	 * folder: a git checkout or editor settings on a development site.
+	 */
+	const CLUTTER = array( '.git', '.svn', '.hg', '.idea', '.vscode', 'node_modules', '__MACOSX' );
+
+	/**
+	 * Folders (relative, no trailing slash) the other copy has, which are therefore never
+	 * left out. Null leaves nothing out.
+	 *
+	 * @var array<string, true>|null
+	 */
+	private $keep = null;
+
+	/**
 	 * Constructor.
 	 *
-	 * @param string $root Local folder.
+	 * Nothing is left out of a package by default, so code cannot hide in a folder the review
+	 * skips. Pass the other copy as $counterpart to leave working-copy clutter out of this
+	 * one, and only the folders the other copy does not have.
+	 *
+	 * @param string       $root        Local folder.
+	 * @param Package|null $counterpart The copy this one is compared with.
 	 */
-	public function __construct( $root ) {
+	public function __construct( $root, $counterpart = null ) {
 		$this->root = trailingslashit( $root );
 		$this->fs   = self::filesystem();
+		if ( $counterpart instanceof self ) {
+			$this->keep = array();
+			foreach ( array_keys( $counterpart->files() ) as $rel ) {
+				$dir = dirname( $rel );
+				while ( '.' !== $dir && '' !== $dir && ! isset( $this->keep[ $dir ] ) ) {
+					$this->keep[ $dir ] = true;
+					$dir                = dirname( $dir );
+				}
+			}
+		}
 	}
 
 	/**
@@ -199,21 +228,26 @@ final class Package {
 	 */
 	private function walk( array $entries, $prefix ) {
 		/**
-		 * Filters file and folder names left out of the comparison. The defaults cover clutter
-		 * from a working copy, such as a git checkout on a local site.
+		 * Filters file and folder names left out of both copies. The defaults are two files
+		 * the operating system writes by itself. Anything named here is invisible to the
+		 * review, so add names with care.
 		 *
 		 * @param string[] $names Names.
 		 */
-		$ignore = (array) apply_filters( 'patchmark_ignore', array( '.git', '.svn', '.hg', '.idea', '.vscode', 'node_modules', '.DS_Store', 'Thumbs.db', '__MACOSX' ) );
+		$ignore = (array) apply_filters( 'patchmark_ignore', array( '.DS_Store', 'Thumbs.db' ) );
 
 		foreach ( $entries as $name => $info ) {
-			$name = (string) $name;
+			$name   = (string) $name;
+			$is_dir = isset( $info['type'] ) && 'd' === $info['type'];
 			if ( in_array( $name, $ignore, true ) ) {
+				continue;
+			}
+			if ( $is_dir && null !== $this->keep && in_array( $name, self::CLUTTER, true ) && ! isset( $this->keep[ $prefix . $name ] ) ) {
 				continue;
 			}
 			$rel = $prefix . $name;
 
-			if ( isset( $info['type'] ) && 'd' === $info['type'] ) {
+			if ( $is_dir ) {
 				$this->walk( isset( $info['files'] ) ? (array) $info['files'] : array(), $rel . '/' );
 				continue;
 			}

@@ -1,0 +1,326 @@
+// Files: toolbar
+
+.pmk-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
+.pmk-spacer {
+	flex: 1;
+}
+
+.pmk-search {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+
+	.dashicons {
+		position: absolute;
+		left: 8px;
+		color: var(--pmk-text-3);
+	}
+
+	input[type="search"] {
+		width: 180px;
+		min-height: 32px;
+		padding-left: 30px;
+	}
+}
+
+.pmk-check {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	white-space: nowrap;
+
+	input {
+		margin: 0;
+	}
+}
+
+.pmk-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+}
+
+.pmk .pmk-chip {
+	--c: var(--pmk-badge-mod);
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	min-height: 26px;
+	padding: 0 9px 0 0;
+	overflow: hidden;
+	font-weight: 600;
+	color: var(--c);
+	background: var(--pmk-panel);
+	border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+	border-radius: 5px;
+	cursor: pointer;
+
+	&.is-added {
+		--c: var(--pmk-badge-add);
+	}
+
+	&.is-removed {
+		--c: var(--pmk-badge-del);
+	}
+
+	&.is-renamed {
+		--c: var(--pmk-badge-move);
+	}
+
+	&.is-whitespace {
+		--c: var(--pmk-badge-ws);
+	}
+
+	// The letter block, flush with the tag's left edge.
+	.pmk-status {
+		align-self: stretch;
+		width: 24px;
+		height: auto;
+		padding: 0;
+		font-family: var(--pmk-mono);
+		font-size: 11px;
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	.pmk-chip-count {
+		font-family: var(--pmk-mono);
+		font-size: 11px;
+		font-weight: 400;
+		color: var(--pmk-text-3);
+	}
+
+	&:hover {
+		background: color-mix(in srgb, var(--c) 8%, var(--pmk-panel));
+	}
+
+	// On: the whole tag fills with the status color.
+	&[aria-pressed="true"] {
+		color: #fff;
+		background: var(--c);
+		border-color: var(--c);
+
+		.pmk-status {
+			background: rgba(0, 0, 0, 0.16);
+			border-right: 1px solid rgba(255, 255, 255, 0.28);
+		}
+
+		.pmk-chip-count {
+			color: rgba(255, 255, 255, 0.85);
+		}
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--pmk-accent);
+		outline-offset: 1px;
+	}
+}
+
+// Brighter words on the dark background.
+.pmk.is-dark .pmk-chip:not([aria-pressed="true"]) {
+	color: color-mix(in srgb, var(--c) 55%, #fff);
+}
+
+.pmk-seg {
+	display: inline-flex;
+	border: 1px solid var(--pmk-line-strong);
+	border-radius: 4px;
+	overflow: hidden;
+
+	button {
+		min-height: 30px;
+		padding: 0 12px;
+		background: var(--pmk-panel);
+		border: 0;
+		cursor: pointer;
+
+		+ button {
+			border-left: 1px solid var(--pmk-line-strong);
+		}
+
+		&[aria-pressed="true"] {
+			color: #fff;
+			background: var(--pmk-accent);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--pmk-accent);
+			outline-offset: -2px;
+		}
+	}
+}
+
+.pmk .button .dashicons {
+	margin: 0 4px 0 -2px;
+	vertical-align: -4px;
+}
+
+// Files: browser
+
+.pmk-browser {
+	display: grid;
+	grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+	border: 1px solid var(--pmk-line);
+	border-radius: 4px;
+	min-height: 420px;
+}
+
+.pmk-tree {
+	display: flex;
+	flex-direction: column;
+	max-height: 75vh;
+	overflow: auto;
+	padding: 6px 0;
+	background: var(--pmk-sunken);
+	border-right: 1px solid var(--pmk-line);
+}
+
+.pmk-tree-empty,
+.pmk-tree-foot {
+	padding: 8px 12px;
+}
+
+.pmk-tree-foot {
+	margin-top: auto !important;
+	font-size: 12px;
+}
+
+.pmk .pmk-tree-folder,
+.pmk .pmk-tree-file {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: 100%;
+	min-height: 28px;
+	padding-right: 10px;
+	text-align: left;
+	background: none;
+	border: 0;
+	cursor: pointer;
+
+	&:hover {
+		background: var(--pmk-hover);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--pmk-accent);
+		outline-offset: -2px;
+	}
+}
+
+.pmk .pmk-tree-folder {
+	font-weight: 600;
+	color: var(--pmk-text-2);
+
+	.dashicons {
+		font-size: 14px;
+		width: 14px;
+		height: 14px;
+		color: var(--pmk-text-3);
+	}
+}
+
+.pmk .pmk-tree-file.is-selected {
+	background: color-mix(in srgb, var(--pmk-accent) 12%, transparent);
+	box-shadow: inset 3px 0 0 var(--pmk-accent);
+}
+
+.pmk-tree-name {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.pmk-tree-stats {
+	display: flex;
+	gap: 4px;
+	font-family: var(--pmk-mono);
+	font-size: 11px;
+}
+
+.pmk-status {
+	--c: var(--pmk-badge-mod);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 20px;
+	padding: 0 8px;
+	font-size: 11.5px;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: 0.01em;
+	color: #fff;
+	white-space: nowrap;
+	border-radius: 5px;
+	background: var(--c) linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0));
+	box-shadow:
+		inset 0 0 0 1px rgba(0, 0, 0, 0.12),
+		inset 0 1px 0 rgba(255, 255, 255, 0.18),
+		0 1px 1px rgba(0, 0, 0, 0.08);
+	text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+
+	&.is-added {
+		--c: var(--pmk-badge-add);
+	}
+
+	&.is-removed {
+		--c: var(--pmk-badge-del);
+	}
+
+	&.is-modified {
+		--c: var(--pmk-badge-mod);
+	}
+
+	&.is-renamed {
+		--c: var(--pmk-badge-move);
+	}
+
+	&.is-whitespace {
+		--c: var(--pmk-badge-ws);
+	}
+}
+
+// Letter, divider, word: "A | Added".
+.pmk-status.is-long {
+	padding: 0;
+	overflow: hidden;
+
+	b {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		align-self: stretch;
+		width: 20px;
+		font-family: var(--pmk-mono);
+		font-size: 11px;
+		font-weight: 700;
+		background: rgba(0, 0, 0, 0.16);
+		border-right: 1px solid rgba(255, 255, 255, 0.28);
+	}
+
+	span {
+		padding: 0 8px 0 7px;
+	}
+}
+
+// One letter, square, in the file tree.
+.pmk-tree .pmk-status {
+	flex: none;
+	width: 20px;
+	padding: 0;
+	font-family: var(--pmk-mono);
+	font-size: 11px;
+}
+
+.pmk-view {
+	min-width: 0;
+}

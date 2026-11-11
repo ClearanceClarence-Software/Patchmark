@@ -4,7 +4,7 @@ Tags: plugin update, diff, security, integrity, code review
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,8 +25,8 @@ The same review is available in three more places:
 Everything worth a second look, most serious first, each linked to the exact file and line:
 
 * **Header changes**: older version than installed, same version with different files, a different plugin name or author, a new **Update URI** (future updates would come from somewhere else), new requirements, missing required plugins, a renamed main file (the plugin would be deactivated), a changed text domain.
-* **Unusual files**: .htaccess and .user.ini, PHP files with odd extensions (.phtml, .phar, image.jpg.php), PHP in image or font folders, executables and shell scripts, bundled archives.
-* **Risky code** that is new in the upload: eval and decode-and-run, shell commands, includes and unserialize of request data, long encoded strings, names hidden in \x escapes or chr() chains, minified PHP, code that creates users or roles or grants capabilities, browser beacons, new outgoing requests and new web addresses.
+* **Unusual files**: .htaccess and .user.ini, PHP files with odd extensions (.phtml, .phar, image.jpg.php), PHP in image or font folders, PHP code hidden inside an image or other file that isn't PHP, executables and shell scripts, bundled archives.
+* **Risky code** that is new in the upload: eval and decode-and-run, shell commands, includes and unserialize of request data, includes of files that aren't PHP, functions named by the request or held in a variable, long encoded strings, names hidden in \x escapes, chr() chains or glued-together strings, minified PHP, code that creates users or roles or grants capabilities, browser beacons, new outgoing requests, new web addresses and bare IP addresses.
 * **What it adds to the site**: new scheduled events, database tables and admin screens.
 * **Themes**: a parent theme that isn't installed, a changed parent theme, and whether the theme (or its parent) is the one visitors see.
 
@@ -121,13 +121,15 @@ No. It points at changes worth reading. It can't prove a plugin is safe, and it 
 
 == External services ==
 
-Patchmark contacts WordPress.org only when you ask it to, and only downloads.wordpress.org:
+Patchmark makes requests only when you ask it to, with a click or a WP-CLI command:
 
-* **Review the changes first** downloads the update package WordPress has already found for that plugin (the same URL WordPress would install from).
+* **Review the changes first** downloads the update package WordPress has already found for that plugin, from the same address WordPress would install it from. For plugins hosted on WordPress.org that is `https://downloads.wordpress.org/`. For a plugin with its own updater (most premium plugins) it is that vendor's server, and the address may carry your license key, exactly as it does when WordPress installs the update. Patchmark adds nothing to the request.
 * **Check** and **Check all plugins** on Tools › Patchmark download the checksum list for each plugin's installed version from `https://downloads.wordpress.org/plugin-checksums/<slug>/<version>.json`.
 * **See what changed** downloads WordPress.org's zip of the installed version from `https://downloads.wordpress.org/plugin/<slug>.<version>.zip`.
 
-The requests carry the plugin slug and version in the address, and the headers WordPress sends with every request it makes (including your site's address in the user agent). Nothing about your site's content or users is sent. WordPress.org's terms: https://wordpress.org/about/privacy/
+Plugins that are not from WordPress.org are never looked up there: the check says so and sends nothing.
+
+The requests to WordPress.org carry the plugin slug and version in the address, and the headers WordPress sends with every request it makes (including your site's address in the user agent). Nothing about your site's content or users is sent. WordPress.org's terms of service: https://wordpress.org/about/tos/ and privacy policy: https://wordpress.org/about/privacy/
 
 == Development ==
 
@@ -149,6 +151,19 @@ Patchmark bundles the Bricolage Grotesque font (Copyright 2022 The Bricolage Gro
 Syntax highlighting uses Prism (https://prismjs.com), MIT license, bundled with the plugin.
 
 == Changelog ==
+
+= 1.2.1 =
+* Security: every folder in the new copy is now compared. Folders named like working-copy clutter (node_modules, .git, .idea and others) used to be skipped, so code placed there was not shown or scanned. They are now only left out of the installed copy, and only when the new copy has no such folder. The integrity check skips nothing.
+* New checks: PHP code inside an image or another file that isn't PHP, includes of such files or of an address, functions named by the request, functions held in a variable and fed request data, function names glued together from strings, callbacks passed to call_user_func() and similar, and bare IP addresses.
+* New checks: file_get_contents(), fopen() and curl_init() with an address count as outgoing requests; fwrite(), unlink(), rename() and copy() count as file changes.
+* Fixed: the integrity check no longer compares a plugin that isn't from WordPress.org with a WordPress.org plugin that happens to use the same folder name.
+* Fixed: the .patch download left out a file whose only change was the newline at its end.
+* Changed: the integrity check uses SHA-256 when WordPress.org provides it.
+* Changed: temporary folders are removed when a request times out or fails, and leftovers are swept up after an hour.
+* Changed: large plugins get more time and memory to compare.
+* Changed: an error in one file or tab no longer blanks the whole review.
+* Changed: deleting Patchmark removes each user's saved light or dark theme.
+* Changed: the status for a moved file is called Renamed everywhere, matching its R badge.
 
 = 1.2.0 =
 * New: a guide under Tools › Patchmark › Guide that explains every part of Patchmark.

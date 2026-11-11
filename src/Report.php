@@ -66,8 +66,10 @@ final class Report {
 
 		$type   = 'theme' === $args['type'] ? 'theme' : 'plugin';
 		$folder = (string) $args['folder'];
-		$old    = new Package( $args['old'] );
-		$new    = new Package( $args['new'] );
+		// Everything in the new copy is compared. Working-copy clutter (.git, node_modules)
+		// is left out of the old copy only, and only where the new copy has no such folder.
+		$new = new Package( $args['new'] );
+		$old = new Package( $args['old'], 'integrity' === $args['mode'] ? null : $new );
 
 		$current  = (array) $args['current'];
 		$uploaded = (array) $args['uploaded'];

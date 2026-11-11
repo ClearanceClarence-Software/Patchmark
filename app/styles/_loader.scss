@@ -1,0 +1,65 @@
+// Loading and errors for reviews that are downloaded first
+
+.pmk-loading-card {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 40px 24px;
+	color: var(--pmk-text-2);
+	background: var(--pmk-panel);
+	border: 1px solid var(--pmk-line);
+	border-top: 0;
+	border-radius: 0 0 8px 8px;
+
+	p {
+		margin: 4px 0 0;
+	}
+
+	> .dashicons {
+		color: var(--pmk-warn);
+	}
+}
+
+.pmk-spinner {
+	display: inline-block;
+	flex: none;
+	width: 16px;
+	height: 16px;
+	border: 2px solid var(--pmk-line-strong);
+	border-top-color: var(--pmk-accent);
+	border-radius: 50%;
+	animation: pmk-spin 0.8s linear infinite;
+	vertical-align: middle;
+}
+
+@keyframes pmk-spin {
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.pmk-spinner {
+		animation-duration: 2.4s;
+	}
+}
+
+// A part of the viewer that failed to draw; the rest keeps working.
+.pmk-crash {
+	display: block;
+	margin: 16px;
+
+	p {
+		margin: 4px 0 0;
+	}
+
+	code {
+		display: block;
+		margin-top: 8px;
+		font-family: var(--pmk-mono);
+		font-size: 12px;
+		overflow-wrap: anywhere;
+	}
+}

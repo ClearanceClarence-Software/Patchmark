@@ -3,6 +3,7 @@
 	<description>WordPress Coding Standards, including the escaping, sanitizing and nonce checks.</description>
 
 	<file>patchmark.php</file>
+	<file>uninstall.php</file>
 	<file>src</file>
 
 	<arg name="extensions" value="php"/>

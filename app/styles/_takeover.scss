@@ -1,0 +1,456 @@
+// Taking over the upload screen. The class is added by the script, so without JavaScript
+// WordPress's own screen stays as it is.
+
+body.pmk-takeover {
+
+	#wpcontent {
+		padding-left: 0;
+	}
+
+	#wpbody-content {
+		padding-bottom: 0;
+		float: none;
+	}
+
+	#wpfooter {
+		display: none;
+	}
+
+	#wpbody-content > .wrap {
+		max-width: none;
+		margin: 0;
+	}
+
+	// WordPress's heading, progress lines, table and buttons; the review shows all of it.
+	#wpbody-content > .wrap > :not(#patchmark) {
+		display: none !important;
+	}
+
+	// Notices from other plugins stay visible, with room around them.
+	#wpbody-content > .notice,
+	#wpbody-content > .error,
+	#wpbody-content > .updated {
+		margin: 12px 20px;
+	}
+
+	.pmk-mount {
+		max-width: none;
+		margin: 0;
+	}
+
+	.pmk {
+		--pmk-topbar-h: 56px;
+		min-height: calc(100vh - 32px);
+	}
+
+	.pmk-topbar {
+		position: sticky;
+		top: 32px;
+		z-index: 10;
+		min-height: var(--pmk-topbar-h);
+		padding: 8px 24px;
+		border: 0;
+		border-bottom: 1px solid var(--pmk-line);
+		border-radius: 0;
+	}
+
+	.pmk-blocked,
+	.pmk-head {
+		margin: 20px 24px 0;
+	}
+
+	.pmk-head {
+		border-top: 1px solid var(--pmk-line);
+		border-radius: 8px 8px 0 0;
+	}
+
+	.pmk-tabs {
+		margin: 0 24px;
+	}
+
+	.pmk-panel {
+		margin: 0 24px;
+	}
+
+	.pmk-foot {
+		margin: 8px 24px 24px !important;
+	}
+
+	.pmk-diff-head {
+		top: calc(32px + var(--pmk-topbar-h));
+	}
+
+	.pmk-tree {
+		position: sticky;
+		top: calc(32px + var(--pmk-topbar-h));
+		max-height: calc(100vh - 32px - var(--pmk-topbar-h));
+	}
+
+	.pmk-browser {
+		align-items: start;
+	}
+}
+
+.pmk-topbar-note {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+
+	code {
+		padding: 1px 6px;
+		color: var(--pmk-text);
+		background: var(--pmk-sunken);
+		border-radius: 3px;
+	}
+}
+
+.pmk-actions {
+	display: flex;
+	flex: none;
+	gap: 8px;
+
+	.button {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		min-height: 32px;
+	}
+
+	.pmk-replace-risky {
+		background: var(--pmk-danger-btn) !important;
+		border-color: var(--pmk-danger-btn) !important;
+	}
+
+	.is-armed {
+		box-shadow: 0 0 0 2px var(--pmk-panel), 0 0 0 4px var(--pmk-danger) !important;
+	}
+
+	.dashicons {
+		vertical-align: 0;
+	}
+}
+
+.pmk-blocked {
+	display: flex;
+	gap: 10px;
+	padding: 12px 14px;
+	color: var(--pmk-text);
+	background: var(--pmk-danger-bg);
+	border: 1px solid var(--pmk-danger-line);
+	border-left: 4px solid var(--pmk-danger);
+	border-radius: 4px;
+
+	> .dashicons {
+		color: var(--pmk-danger);
+	}
+
+	ul {
+		margin-top: 4px !important;
+		padding-left: 18px !important;
+		list-style: disc !important;
+	}
+}
+
+.pmk-backup {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 16px !important;
+	color: var(--pmk-text-2);
+}
+
+.pmk-headers {
+	margin-top: 24px;
+}
+
+.pmk-headers-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 12px;
+	margin-bottom: 8px;
+
+	h3 {
+		margin: 0;
+		font-size: 14px;
+	}
+}
+
+.pmk .pmk-header-table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	overflow: hidden;
+	background: var(--pmk-panel);
+	border: 1px solid var(--pmk-line);
+	border-radius: 8px;
+
+	th,
+	td {
+		padding: 9px 12px;
+		text-align: left;
+		vertical-align: middle;
+		border-top: 1px solid var(--pmk-line);
+		overflow-wrap: anywhere;
+	}
+
+	thead th {
+		padding-top: 8px;
+		padding-bottom: 8px;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--pmk-text-3);
+		background: var(--pmk-sunken);
+		border-top: 0;
+	}
+
+	tbody th {
+		width: 170px;
+		font-weight: 600;
+		color: var(--pmk-text);
+	}
+
+	thead th:nth-child(2),
+	thead th:nth-child(4),
+	tbody tr.is-changed td:nth-child(2),
+	tbody tr.is-changed td:nth-child(4) {
+		width: 36%;
+	}
+
+	.pmk-hc-arrow {
+		width: 28px;
+		padding-left: 0;
+		padding-right: 0;
+		text-align: center;
+		color: var(--pmk-text-3);
+	}
+
+	.pmk-hc-tag {
+		width: 1%;
+		white-space: nowrap;
+		text-align: right;
+	}
+
+	tr.is-changed th {
+		box-shadow: inset 3px 0 0 var(--pmk-accent);
+	}
+
+	tr.is-same th,
+	tr.is-same td {
+		color: var(--pmk-text-3);
+		font-weight: 400;
+	}
+
+	tr.pmk-hc-toggle td {
+		padding: 7px 12px;
+		background: var(--pmk-sunken);
+
+		.pmk-link-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
+			color: var(--pmk-accent);
+			font-size: 13px;
+		}
+	}
+}
+
+// Old and new values as tinted chips, like removed and added lines in a diff.
+.pmk-hc-old,
+.pmk-hc-new {
+	display: inline-block;
+	max-width: 100%;
+	padding: 2px 8px;
+	border-radius: 5px;
+	line-height: 1.5;
+}
+
+.pmk-hc-old {
+	color: var(--pmk-text-2);
+	background: var(--pmk-del-bg);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pmk-del) 25%, transparent);
+}
+
+.pmk-hc-new {
+	font-weight: 600;
+	color: var(--pmk-text);
+	background: var(--pmk-add-bg);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pmk-add) 30%, transparent);
+}
+
+.pmk-hc-none {
+	color: var(--pmk-text-3);
+}
+
+.pmk-hc-badge {
+	--c: var(--pmk-text-3);
+	display: inline-block;
+	padding: 2px 8px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	color: var(--c);
+	background: color-mix(in srgb, var(--c) 12%, transparent);
+	border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+	border-radius: 999px;
+
+	&.is-ok {
+		--c: var(--pmk-ok);
+	}
+
+	&.is-danger {
+		--c: var(--pmk-danger);
+	}
+
+	&.is-warn {
+		--c: var(--pmk-badge-mod);
+	}
+
+	&.is-info {
+		--c: var(--pmk-info);
+	}
+}
+
+.pmk.is-dark .pmk-hc-badge.is-warn {
+	--c: var(--pmk-warn);
+}
+
+@media (max-width: 782px) {
+
+	body.pmk-takeover {
+
+		.pmk {
+			min-height: calc(100vh - 46px);
+		}
+
+		.pmk-topbar {
+			position: static;
+			padding: 10px 14px;
+		}
+
+		.pmk-blocked,
+		.pmk-head,
+		.pmk-tabs,
+		.pmk-panel {
+			margin-left: 10px;
+			margin-right: 10px;
+		}
+
+		.pmk-diff-head,
+		.pmk-tree {
+			position: static;
+		}
+
+		.pmk-tree {
+			max-height: 260px;
+		}
+	}
+
+	.pmk-actions {
+		width: 100%;
+
+		.button {
+			flex: 1 1 0;
+			min-width: 0;
+			justify-content: center;
+			text-align: center;
+			white-space: normal;
+			line-height: 1.3;
+			padding-top: 6px;
+			padding-bottom: 6px;
+		}
+	}
+
+	.pmk-topbar-note {
+		white-space: normal;
+	}
+
+	// Stacked: the field name, then old → new on one line each.
+	.pmk .pmk-header-table {
+		display: block;
+
+		thead {
+			display: none;
+		}
+
+		tbody {
+			display: block;
+		}
+
+		tbody tr {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 6px 8px;
+			padding: 10px 12px;
+			border-top: 1px solid var(--pmk-line);
+		}
+
+		tbody tr:first-child {
+			border-top: 0;
+		}
+
+		tbody th,
+		tbody td {
+			width: auto !important;
+			padding: 0;
+			border: 0;
+		}
+
+		tbody th {
+			flex: 1 1 auto;
+		}
+
+		tr.is-changed {
+			box-shadow: inset 3px 0 0 var(--pmk-accent);
+
+			th {
+				box-shadow: none;
+			}
+
+			td:nth-child(2),
+			td:nth-child(4) {
+				flex: 1 1 100%;
+			}
+		}
+
+		.pmk-hc-tag {
+			order: -1;
+			margin-left: auto;
+		}
+
+		tbody th {
+			order: -2;
+		}
+
+		.pmk-hc-arrow {
+			display: none;
+		}
+
+		tr.is-changed td:nth-child(4)::before {
+			content: "→ ";
+			color: var(--pmk-text-3);
+		}
+
+		tr.is-same td:not(.pmk-hc-tag) {
+			flex: 1 1 100%;
+		}
+
+		// Added fields: no empty "—" line above the new value.
+		tr.is-changed td:nth-child(2):has(.pmk-hc-none) {
+			display: none;
+		}
+
+		tr.pmk-hc-toggle {
+			padding: 0;
+
+			td {
+				flex: 1 1 100%;
+				padding: 7px 12px;
+			}
+		}
+	}
+}

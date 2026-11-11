@@ -52,8 +52,8 @@ final class Remote {
 			return new WP_Error( 'patchmark_filesystem', __( 'Patchmark needs direct access to the file system to unpack the download. Upload the zip on Plugins › Add New instead; the review is shown there too.', 'patchmark' ) );
 		}
 
-		$dir = trailingslashit( get_temp_dir() ) . 'patchmark-' . wp_generate_password( 12, false, false );
-		if ( ! wp_mkdir_p( $dir ) ) {
+		$dir = self::temp_dir();
+		if ( '' === $dir ) {
 			return new WP_Error( 'patchmark_temp', __( 'Could not create a temporary folder.', 'patchmark' ) );
 		}
 
@@ -71,6 +71,70 @@ final class Remote {
 			'dir'    => $dir,
 			'folder' => $folder,
 		);
+	}
+
+	/**
+	 * Temporary folders made during this request.
+	 *
+	 * @var string[]
+	 */
+	private static $temp = array();
+
+	/**
+	 * Gives a long comparison room to finish: a large plugin takes a while to download,
+	 * unpack and hash.
+	 */
+	public static function prepare() {
+		wp_raise_memory_limit( 'admin' );
+		if ( function_exists( 'set_time_limit' ) && false === strpos( (string) ini_get( 'disable_functions' ), 'set_time_limit' ) ) {
+			set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- Same as core's upgrader.
+		}
+	}
+
+	/**
+	 * Makes a temporary folder. It is removed when the request ends, also when the request
+	 * ends in a timeout or a fatal error, and folders an earlier request left behind are
+	 * swept up on the way.
+	 *
+	 * @return string The folder, or '' when it could not be made.
+	 */
+	public static function temp_dir() {
+		self::sweep();
+		$dir = trailingslashit( get_temp_dir() ) . 'patchmark-' . wp_generate_password( 12, false, false );
+		if ( ! wp_mkdir_p( $dir ) ) {
+			return '';
+		}
+		if ( ! self::$temp ) {
+			register_shutdown_function( array( self::class, 'cleanup_all' ) );
+		}
+		self::$temp[] = $dir;
+		return $dir;
+	}
+
+	/**
+	 * Removes every temporary folder of this request that is still there.
+	 */
+	public static function cleanup_all() {
+		foreach ( self::$temp as $dir ) {
+			if ( is_dir( $dir ) ) {
+				self::cleanup( $dir );
+			}
+		}
+		self::$temp = array();
+	}
+
+	/**
+	 * Removes temporary folders older than an hour: what a request that was killed outright
+	 * left behind.
+	 */
+	public static function sweep() {
+		$found = glob( trailingslashit( get_temp_dir() ) . 'patchmark-*', GLOB_ONLYDIR );
+		foreach ( is_array( $found ) ? $found : array() as $dir ) {
+			$age = time() - (int) filemtime( $dir );
+			if ( $age > HOUR_IN_SECONDS && preg_match( '/patchmark-[A-Za-z0-9]{12}$/', $dir ) ) {
+				self::cleanup( $dir );
+			}
+		}
 	}
 
 	/**
@@ -150,6 +214,7 @@ final class Remote {
 			return new WP_Error( 'patchmark_plugin', __( 'That plugin is not installed.', 'patchmark' ), array( 'status' => 404 ) );
 		}
 		$plugin = $plugins[ $file ];
+		self::prepare();
 
 		if ( 'update' === $source ) {
 			$update = Plugin::update_for( $file );
@@ -157,6 +222,8 @@ final class Remote {
 				return new WP_Error( 'patchmark_no_update', __( 'WordPress has not found an update for this plugin. Check for updates on Dashboard › Updates and try again.', 'patchmark' ), array( 'status' => 404 ) );
 			}
 			$url = (string) $update->package;
+		} elseif ( ! $plugin['org'] ) {
+			return new WP_Error( 'patchmark_not_org', __( 'This plugin is not from WordPress.org, so there is no original to compare with. Upload its zip on Plugins › Add New to review it.', 'patchmark' ), array( 'status' => 404 ) );
 		} else {
 			$url = self::plugin_zip( $plugin['slug'], $plugin['version'] );
 		}
