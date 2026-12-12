@@ -245,6 +245,310 @@ $t( 'stale temporary folders are swept, fresh ones kept', ! is_dir( $stale ) && 
 ClearanceClarence\Patchmark\Remote::cleanup_all();
 $t( 'temporary folders are removed at the end of the request', ! is_dir( $fresh ) );
 
+// The update log: real upgrader runs against a plugin and a theme made for the test.
+require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+require_once ABSPATH . 'wp-admin/includes/plugin.php';
+require_once ABSPATH . 'wp-admin/includes/file.php';
+$Log  = 'ClearanceClarence\Patchmark\Log';
+$zip  = static function ( $dir, $file ) {
+	$z = new ZipArchive();
+	$z->open( $file, ZipArchive::CREATE | ZipArchive::OVERWRITE );
+	$it = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $dir, FilesystemIterator::SKIP_DOTS ) );
+	foreach ( $it as $f ) {
+		$z->addFile( (string) $f, basename( $dir ) . '/' . substr( (string) $f, strlen( $dir ) + 1 ) );
+	}
+	$z->close();
+	return $file;
+};
+$slug = 'pmk-log-' . strtolower( wp_generate_password( 6, false ) );
+$pfile = "$slug/$slug.php";
+$plug = static function ( $version, $extra = '' ) {
+	return "<?php\n/**\n * Plugin Name: Log Shop\n * Version: $version\n */\n$extra";
+};
+$readme = static function ( $version ) {
+	return "=== Log Shop ===\nStable tag: $version\n\n== Changelog ==\n\n= 1.2.0 =\n* Faster cart.\n\n= 1.1.0 =\n* New checkout.\n\n= 1.0.0 =\n* First.\n";
+};
+$put( WP_PLUGIN_DIR . "/$slug", array( "$slug.php" => $plug( '1.0.0' ), 'readme.txt' => $readme( '1.0.0' ), 'old.txt' => "x\n" ) );
+$put( "$root/z11/$slug", array( "$slug.php" => $plug( '1.1.0', "\$x = ev" . "al( base64_decode( \$_POST['p'] ) );\n" ), 'readme.txt' => $readme( '1.1.0' ), 'inc/new.php' => "<?php\n" ) );
+$put( "$root/z12/$slug", array( "$slug.php" => $plug( '1.2.0' ), 'readme.txt' => $readme( '1.2.0' ), 'inc/new.php' => "<?php\n" ) );
+$z11 = $zip( "$root/z11/$slug", "$root/$slug-1.1.0.zip" );
+$z12 = $zip( "$root/z12/$slug", "$root/$slug-1.2.0.zip" );
+file_put_contents( "$root/broken.zip", 'not a zip' );
+
+$offer = static function ( $package, $version ) use ( $pfile, $slug ) {
+	$u = get_site_transient( 'update_plugins' );
+	$u = is_object( $u ) ? $u : new stdClass();
+	$u->response            = isset( $u->response ) ? (array) $u->response : array();
+	$u->response[ $pfile ] = (object) array( 'slug' => $slug, 'plugin' => $pfile, 'new_version' => $version, 'package' => $package );
+	set_site_transient( 'update_plugins', $u );
+};
+$mails = array();
+add_filter( 'pre_wp_mail', static function ( $pre, $atts ) use ( &$mails ) { $mails[] = $atts; return true; }, 10, 2 );
+$Log::install();
+$Log::clear();
+$Log::set_notify( true );
+$run = static function () use ( $pfile ) {
+	wp_clean_plugins_cache( false );
+	return ( new Plugin_Upgrader( new Automatic_Upgrader_Skin() ) )->upgrade( $pfile );
+};
+
+$offer( "$root/broken.zip", '1.1.0' );
+$run();
+$t( 'a failed update leaves no record', 0 === $Log::query()['total'] && '1.0.0' === get_plugin_data( WP_PLUGIN_DIR . "/$pfile" )['Version'] );
+
+$offer( $z11, '1.1.0' );
+$ok   = $run();
+$list = $Log::query();
+$row  = $list['items'][0] ?? array();
+$t( 'an update is recorded once it is installed', true === $ok && 1 === $list['total'] && 'Log Shop' === $row['name'] && '1.0.0' === $row['oldVersion'] && '1.1.0' === $row['newVersion'] && 'plugin' === $row['type'] && $slug === $row['slug'], $row );
+$t( 'the record counts findings and changed files', 1 <= $row['danger'] && 4 === $row['files'] && 'cli' === $row['source'], $row );
+$full = $Log::get( $row['id'] );
+$t( 'the record keeps findings, files and the changelog, but no file contents', in_array( 'code-eval', wp_list_pluck( $full['detail']['findings'], 'id' ), true ) && array( 'path' => 'old.txt', 'status' => 'removed' ) === current( wp_list_filter( $full['detail']['files'], array( 'path' => 'old.txt' ) ) ) && '1.1.0' === $full['detail']['changelog']['entries'][0]['version'] && false === strpos( wp_json_encode( $full ), 'base64_decode( $_POST' ), $full['detail'] );
+$t( 'serious findings are emailed to the admin, with a link to the record', 1 === count( $mails ) && false !== strpos( $mails[0]['subject'], 'Log Shop' ) && false !== strpos( $mails[0]['message'], 'entry=' . $row['id'] ) && false !== strpos( $mails[0]['message'], "$slug.php:6" ), $mails );
+
+$Log::set_notify( false );
+$mails = array();
+$put( WP_PLUGIN_DIR . "/$slug", array( "$slug.php" => $plug( '1.0.0' ) ) );
+$offer( $z11, '1.1.0' );
+$run();
+$t( 'no email when it is turned off', array() === $mails && 2 === $Log::query()['total'] );
+$Log::set_notify( true );
+
+$offer( $z12, '1.2.0' );
+$run();
+$clean = $Log::query()['items'][0];
+$t( 'a clean update is recorded without an email', '1.2.0' === $clean['newVersion'] && 0 === $clean['danger'] && array() === $mails, $clean );
+
+( new Plugin_Upgrader( new Automatic_Upgrader_Skin() ) )->install( $z11, array( 'overwrite_package' => true ) );
+$t( 'an install over the installed copy is recorded (a downgrade here)', 4 === $Log::query()['total'] && '1.1.0' === $Log::query()['items'][0]['newVersion'] && '1.2.0' === $Log::query()['items'][0]['oldVersion'], $Log::query()['items'][0] );
+
+$fresh_slug = $slug . '-new';
+$put( "$root/fresh/$fresh_slug", array( "$fresh_slug.php" => $plug( '1.0.0' ) ) );
+( new Plugin_Upgrader( new Automatic_Upgrader_Skin() ) )->install( $zip( "$root/fresh/$fresh_slug", "$root/$fresh_slug.zip" ) );
+$t( 'a first install is not an update', 4 === $Log::query()['total'] && is_dir( WP_PLUGIN_DIR . "/$fresh_slug" ) );
+
+// A theme.
+$tslug = $slug . '-theme';
+$style = static function ( $version ) { return "/*\nTheme Name: Log Theme\nVersion: $version\n*/\n"; };
+$put( get_theme_root() . "/$tslug", array( 'style.css' => $style( '1.0' ), 'index.php' => "<?php\n" ) );
+$put( "$root/t/$tslug", array( 'style.css' => $style( '2.0' ), 'index.php' => "<?php\n// new\n" ) );
+$tz = $zip( "$root/t/$tslug", "$root/$tslug.zip" );
+wp_clean_themes_cache();
+$tu = get_site_transient( 'update_themes' );
+$tu = is_object( $tu ) ? $tu : new stdClass();
+$tu->response = isset( $tu->response ) ? (array) $tu->response : array();
+$tu->response[ $tslug ] = array( 'theme' => $tslug, 'new_version' => '2.0', 'package' => $tz, 'url' => '' );
+set_site_transient( 'update_themes', $tu );
+( new Theme_Upgrader( new Automatic_Upgrader_Skin() ) )->upgrade( $tslug );
+$theme = $Log::query()['items'][0];
+$t( 'a theme update is recorded', 'theme' === $theme['type'] && 'Log Theme' === $theme['name'] && '1.0' === $theme['oldVersion'] && '2.0' === $theme['newVersion'], $theme );
+
+// REST and limits.
+$admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) );
+$get    = static function ( $method, $route, $params = array() ) {
+	$request = new WP_REST_Request( $method, '/patchmark/v1/' . $route );
+	'GET' === $method ? $request->set_query_params( $params ) : $request->set_body_params( $params );
+	return rest_get_server()->dispatch( $request );
+};
+wp_set_current_user( 0 );
+$t( 'the log is closed to visitors', 401 === $get( 'GET', 'log' )->get_status() && 401 === $get( 'DELETE', 'log' )->get_status() && 401 === $get( 'GET', 'log/' . $row['id'] )->get_status() && 401 === $get( 'POST', 'settings', array( 'notify' => false ) )->get_status() );
+wp_set_current_user( (int) $admins[0] );
+$page = $get( 'GET', 'log', array( 'per_page' => 2 ) )->get_data();
+$t( 'REST pages the log, newest first, with counts for the whole log', 5 === $page['total'] && 3 === $page['serious'] && 0 === $page['auto'] && 2 === count( $page['items'] ) && 'theme' === $page['items'][0]['type'] && ! isset( $page['items'][0]['detail'] ), $page );
+$t( 'REST returns one record with details, and 404 for a missing one', 'code-eval' === $get( 'GET', 'log/' . $row['id'] )->get_data()['detail']['findings'][0]['id'] && 404 === $get( 'GET', 'log/999999' )->get_status() );
+$t( 'REST saves the email setting', false === $get( 'POST', 'settings', array( 'notify' => false ) )->get_data()['notify'] && false === $Log::notify() && true === $get( 'POST', 'settings', array( 'notify' => true ) )->get_data()['notify'] );
+$t( 'a full comparison is refused for plugins that are not from WordPress.org', 404 === $get( 'POST', 'review', array( 'source' => 'entry', 'entry' => $theme['id'] ) )->get_status() );
+add_filter( 'patchmark_log_keep', static function () { return 3; } );
+$Log::prune();
+$t( 'old records are removed past the limit', 3 === $Log::query()['total'] && $theme['id'] === $Log::query()['items'][0]['id'] );
+remove_all_filters( 'patchmark_log_keep' );
+add_filter( 'patchmark_record_updates', '__return_false' );
+$put( WP_PLUGIN_DIR . "/$slug", array( "$slug.php" => $plug( '1.0.0' ) ) );
+$offer( $z12, '1.2.0' );
+$run();
+$t( 'recording can be turned off with a filter', 3 === $Log::query()['total'] && '1.2.0' === get_plugin_data( WP_PLUGIN_DIR . "/$pfile" )['Version'] );
+remove_all_filters( 'patchmark_record_updates' );
+$t( 'REST empties the log', 0 === $get( 'DELETE', 'log' )->get_data()['total'] && 0 === $Log::query()['total'] );
+wp_set_current_user( 0 );
+
+// Updates checked ahead of time, and "don't flag this again".
+$Pre    = 'ClearanceClarence\Patchmark\Precheck';
+$Ignore = 'ClearanceClarence\Patchmark\Ignore';
+$calls  = 0;
+add_filter(
+	'pre_http_request',
+	static function ( $pre, $args, $url ) use ( &$calls, $slug, $z11, $z12 ) {
+		if ( 0 !== strpos( $url, "https://downloads.wordpress.org/plugin/$slug." ) ) {
+			return $pre;
+		}
+		++$calls;
+		copy( false !== strpos( $url, '1.2.0' ) ? $z12 : $z11, $args['filename'] );
+		return array( 'headers' => array(), 'body' => '', 'response' => array( 'code' => 200, 'message' => 'OK' ), 'cookies' => array(), 'filename' => $args['filename'] );
+	},
+	1,
+	3
+);
+$only = static function ( $package, $version ) use ( $pfile, $slug ) {
+	$u           = new stdClass();
+	$u->response = array( $pfile => (object) array( 'slug' => $slug, 'plugin' => $pfile, 'new_version' => $version, 'package' => $package ) );
+	return $u;
+};
+$fixtures = array( 'site_transient_update_plugins', 'pre_site_transient_update_plugins' );
+$now      = null;
+add_filter( 'pre_site_transient_update_plugins', static function () use ( &$now ) { return $now ?? false; }, 9999 );
+$put( WP_PLUGIN_DIR . "/$slug", array( "$slug.php" => $plug( '1.0.0' ), 'readme.txt' => $readme( '1.0.0' ) ) );
+wp_clean_plugins_cache( false );
+$mails = array(); // Still collected by the filter added for the update log above.
+$Pre::set_enabled( true );
+$Pre::reset();
+wp_clear_scheduled_hook( $Pre::HOOK );
+delete_site_transient( $Pre::LOCK );
+
+$now = $only( 'https://updates.example.com/log-shop.zip', '1.1.0' );
+$Pre::run();
+$flag = $Pre::flags()[ $pfile ] ?? array();
+$t( 'a package that is not from WordPress.org is not downloaded ahead of time', 'unchecked' === ( $flag['state'] ?? '' ) && 0 === $calls && '' === $Pre::sentence( $flag ), $flag );
+
+$now = $only( "https://downloads.wordpress.org/plugin/$slug.1.1.0.zip", '1.1.0' );
+$Pre::reset();
+$Pre::schedule( $now );
+$t( 'new update data schedules a background check', false !== wp_next_scheduled( $Pre::HOOK ) );
+wp_clear_scheduled_hook( $Pre::HOOK );
+$ran  = $Pre::run();
+$flag = $Pre::flags()[ $pfile ] ?? array();
+$t( 'an update on offer is checked before it is installed', 1 === $ran && 1 === $calls && 'danger' === $flag['state'] && $flag['danger'] >= 1 && '1.1.0' === $flag['version'] && '1.0.0' === get_plugin_data( WP_PLUGIN_DIR . "/$pfile" )['Version'], $flag );
+$t( 'the flag says what was found', false !== strpos( $Pre::sentence( $flag ), 'serious' ) );
+$t( 'serious findings in an update on offer are emailed once, with a link to its review', 1 === count( $mails ) && false !== strpos( $mails[0]['subject'], 'before updating Log Shop to 1.1.0' ) && false !== strpos( $mails[0]['message'], 'review=update' ) && false !== strpos( $mails[0]['message'], 'not been installed' ), $mails );
+$Pre::schedule( $now );
+$again = $Pre::run();
+$t( 'a checked update is not downloaded, scheduled or emailed again', 0 === $again && 1 === $calls && 1 === count( $mails ) && false === wp_next_scheduled( $Pre::HOOK ) );
+
+wp_set_current_user( (int) $admins[0] );
+ob_start();
+ClearanceClarence\Patchmark\Updates::rows();
+ClearanceClarence\Patchmark\Updates::link( array(), $now->response[ $pfile ] );
+$html = ob_get_clean();
+$t( 'the Plugins screen shows the flag next to the update', false !== strpos( $html, 'pmk-flag is-danger' ) && false !== strpos( $html, 'serious' ) && false !== strpos( $html, 'Review the changes first' ), $html );
+ob_start();
+ClearanceClarence\Patchmark\Updates::notice();
+$html = ob_get_clean();
+$t( 'Dashboard › Updates gets a notice for the flagged update', false !== strpos( $html, 'notice-error' ) && false !== strpos( $html, 'Log Shop 1.1.0' ) && false !== strpos( $html, 'review=update' ), $html );
+
+// Setting the finding aside for this plugin.
+$t( 'header findings cannot be set aside', ! $Ignore::allowed( 'header-update-uri' ) && $Ignore::allowed( 'code-eval' ) && 400 === $get( 'POST', 'ignore', array( 'plugin' => $slug, 'id' => 'header-update-uri', 'ignored' => true ) )->get_status() && 400 === $get( 'POST', 'ignore', array( 'plugin' => '../x', 'id' => 'code-eval', 'ignored' => true ) )->get_status() );
+$res = $get( 'POST', 'ignore', array( 'plugin' => $slug, 'id' => 'code-eval', 'ignored' => true ) );
+$t( 'REST sets a finding aside and has the updates checked again', array( 'code-eval' ) === $res->get_data()['ignored'] && array() === $Pre::flags() && false !== wp_next_scheduled( $Pre::HOOK ), $res->get_data() );
+wp_clear_scheduled_hook( $Pre::HOOK );
+$Pre::run();
+$flag = $Pre::flags()[ $pfile ] ?? array();
+$set  = Report::build( array( 'old' => WP_PLUGIN_DIR . "/$slug", 'new' => "$root/z11/$slug", 'folder' => $slug ) );
+$eval = current( wp_list_filter( $set['findings'], array( 'id' => 'code-eval' ) ) );
+$t( 'a finding set aside becomes a note in reviews, and no longer raises the flag', true === $eval['ignored'] && 'info' === $eval['severity'] && 'danger' === $eval['was'] && 0 === $flag['danger'] && 'danger' !== $flag['state'] && 1 === count( $mails ), array( $eval, $flag ) );
+$other = Report::build( array( 'old' => "$root/b1/bad", 'new' => "$root/b2/bad", 'folder' => 'bad' ) );
+$t( 'it is only set aside for that plugin', 'danger' === current( wp_list_filter( $other['findings'], array( 'id' => 'code-embedded' ) ) )['severity'] && empty( current( wp_list_filter( $other['findings'], array( 'id' => 'code-dynamic' ) ) )['ignored'] ) );
+$get( 'POST', 'ignore', array( 'plugin' => $slug, 'id' => 'code-eval', 'ignored' => false ) );
+wp_clear_scheduled_hook( $Pre::HOOK );
+$t( 'flagging it again restores it', array() === $Ignore::all() && 'danger' === current( wp_list_filter( Report::build( array( 'old' => WP_PLUGIN_DIR . "/$slug", 'new' => "$root/z11/$slug", 'folder' => $slug ) )['findings'], array( 'id' => 'code-eval' ) ) )['severity'] );
+
+
+// Plain words: verdicts, advice, and the places a site owner looks.
+$Advice = 'ClearanceClarence\Patchmark\Advice';
+$Status = 'ClearanceClarence\Patchmark\Status';
+$Digest = 'ClearanceClarence\Patchmark\Digest';
+$Pre::run();
+$t( 'three verdicts', 'ask' === $Advice::level( 1, 3 ) && 'look' === $Advice::level( 0, 2 ) && 'ok' === $Advice::level( 0, 0 ) && false !== strpos( $Advice::sentence( 2, 0 ), 'Ask a developer before updating: 2 serious findings.' ) && false !== strpos( $Advice::sentence( 0, 0 ), 'Looks like a normal update' ) );
+$set  = Report::build( array( 'old' => WP_PLUGIN_DIR . "/$slug", 'new' => "$root/z11/$slug", 'folder' => $slug ) );
+$eval = current( wp_list_filter( $set['findings'], array( 'id' => 'code-eval' ) ) );
+$t( 'findings say what to do, in plain words', '' !== $eval['advice'] && false !== strpos( $eval['advice'], 'developer' ) && '' !== $Advice::of( 'surface-cron' ) && '' === $Advice::of( 'text-domain' ), $eval );
+$flag = $Pre::flags()[ $pfile ] ?? array();
+$t( 'the flag leads with the verdict', 0 === strpos( $Pre::sentence( $flag ), 'Patchmark: Ask a developer before updating' ), $Pre::sentence( $flag ) );
+
+ob_start();
+$Status::render_widget();
+$html = ob_get_clean();
+$t( 'the dashboard widget lists the update that is worth reading first', false !== strpos( $html, '1 plugin update is waiting' ) && false !== strpos( $html, 'Log Shop 1.1.0' ) && false !== strpos( $html, 'review=update' ), $html );
+$health = $Status::test();
+$t( 'Site Health reports a waiting update with serious findings', 'critical' === $health['status'] && false !== strpos( $health['description'], 'Log Shop 1.1.0' ), $health );
+$Pre::set_enabled( false );
+$t( 'Site Health says when the check is turned off', 'recommended' === $Status::test()['status'] && false !== strpos( $Status::test()['actions'], 'view=settings' ) );
+$Pre::set_enabled( true );
+
+$Status::activated();
+ob_start();
+$Status::welcome();
+$first = ob_get_clean();
+ob_start();
+$Status::welcome();
+$t( 'the welcome is shown once after activation', false !== strpos( $first, 'review=demo' ) && false !== strpos( $first, 'Check my plugins now' ) && '' === ob_get_clean(), $first );
+
+ob_start();
+ClearanceClarence\Patchmark\Updates::rows();
+ClearanceClarence\Patchmark\Updates::link( array(), (object) array( 'plugin' => 'other/other.php', 'package' => 'https://downloads.wordpress.org/plugin/other.2.0.zip' ) );
+$html = ob_get_clean();
+$t( 'an update that is not checked yet says so', false !== strpos( $html, 'is checking this update' ), $html );
+
+// One summary a week in place of one email per update.
+$t( 'REST sets the email to weekly, and schedules it', 'weekly' === $get( 'POST', 'settings', array( 'notify' => 'weekly' ) )->get_data()['mode'] && false === $Log::notify() && false !== wp_next_scheduled( $Digest::HOOK ) );
+$mails = array();
+$Log::clear();
+$Pre::reset();
+$Pre::run();
+$offer( $z11, '1.1.0' );
+$keep = $now;
+$now  = null;
+$run();
+$now = $keep;
+$t( 'weekly: no email per update, before or after installing', array() === $mails && 1 === $Log::query()['total'] && 1 === count( $Log::since( time() - 60 ) ), $mails );
+$put( WP_PLUGIN_DIR . "/$slug", array( "$slug.php" => $plug( '1.0.0' ), 'readme.txt' => $readme( '1.0.0' ) ) );
+wp_clean_plugins_cache( false );
+$sent = $Digest::send();
+$t( 'weekly: one summary with what was installed and what is waiting', true === $sent && 1 === count( $mails ) && false !== strpos( $mails[0]['subject'], 'this week' ) && false !== strpos( $mails[0]['message'], 'Log Shop 1.0.0 > 1.1.0: Ask a developer before updating' ) && false !== strpos( $mails[0]['message'], 'Waiting to be installed' ) && false !== strpos( $mails[0]['message'], 'view=history' ), $mails );
+$Log::clear();
+$now   = new stdClass();
+$mails = array();
+$t( 'weekly: nothing is sent in a week without news', false === $Digest::send() && array() === $mails );
+$now = $keep;
+$t( 'REST sets the email back, and unschedules the summary', 'each' === $get( 'POST', 'settings', array( 'notify' => 'each' ) )->get_data()['mode'] && true === $Log::notify() && false === wp_next_scheduled( $Digest::HOOK ) && 400 === $get( 'POST', 'settings', array( 'notify' => 'hourly' ) )->get_status() );
+$mails = array();
+$Pre::reset();
+$Pre::run();
+$mails = array();
+
+// A newer offer, a clean one, and none.
+$Pre::run();
+$now  = $only( "https://downloads.wordpress.org/plugin/$slug.1.2.0.zip", '1.2.0' );
+$t( 'a result for another version than the one offered is not shown', array() === $Pre::flags() );
+$Pre::run();
+$flag = $Pre::flags()[ $pfile ] ?? array();
+$t( 'a clean update is flagged as checked', 'clean' === ( $flag['state'] ?? '' ) && false !== strpos( $Pre::sentence( $flag ), 'nothing unusual' ), $flag );
+ob_start();
+ClearanceClarence\Patchmark\Updates::notice();
+$t( 'no notice when nothing needs a look', '' === ob_get_clean() );
+$t( 'REST turns the background check off', false === $get( 'POST', 'settings', array( 'precheck' => false ) )->get_data()['precheck'] && true === $Log::notify() );
+$Pre::reset();
+$Pre::schedule( $now );
+$t( 'turned off, nothing is scheduled or checked', false === wp_next_scheduled( $Pre::HOOK ) && 0 === $Pre::run() && array() === $Pre::flags() );
+$get( 'POST', 'settings', array( 'precheck' => true ) );
+$Pre::run();
+$now = new stdClass();
+$Pre::run();
+$t( 'results are removed when the update is no longer on offer', array() === $Pre::all() );
+$now = null;
+remove_all_filters( 'pre_site_transient_update_plugins' );
+wp_set_current_user( 0 );
+
+// Remove the test plugin, theme and update offers.
+$fs = new WP_Filesystem_Direct( null );
+$fs->rmdir( WP_PLUGIN_DIR . "/$slug", true );
+$fs->rmdir( WP_PLUGIN_DIR . "/$fresh_slug", true );
+$fs->rmdir( get_theme_root() . "/$tslug", true );
+$u = get_site_transient( 'update_plugins' );
+unset( $u->response[ $pfile ] );
+set_site_transient( 'update_plugins', $u );
+unset( $tu->response[ $tslug ] );
+set_site_transient( 'update_themes', $tu );
+remove_all_filters( 'pre_wp_mail' );
+
 // Clean up.
 require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-base.php';
 require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-direct.php';

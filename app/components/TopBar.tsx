@@ -25,50 +25,80 @@ export default function TopBar( {
 	guide?: string;
 	children?: ReactNode;
 } ) {
+	const config = window.patchmarkConfig;
+	// Patchmark's own screens share a row of tabs. A review has "Back" in its place.
+	const nav =
+		config && config.view !== 'review' && config.nav?.length
+			? config.nav
+			: null;
+
 	return (
-		<div className="pmk-topbar">
-			<span className="pmk-brand">
-				<Mark size={ 26 } />
-				<span className="pmk-brand-name">
-					Patch<em>mark</em>
+		<>
+			<div className="pmk-topbar">
+				<span className="pmk-brand">
+					<Mark size={ 26 } />
+					<span className="pmk-brand-name">
+						Patch<em>mark</em>
+					</span>
+					<span className="pmk-brand-version">{ version }</span>
 				</span>
-				<span className="pmk-brand-version">{ version }</span>
-			</span>
-			<span className="pmk-topbar-note">{ note }</span>
-			<div className="pmk-topbar-tools">
-				{ report && <ExportMenu report={ report } /> }
-				{ onTour && (
-					<button
-						type="button"
-						className="button pmk-tool-btn pmk-help-btn"
-						onClick={ onTour }
-						title={ __(
-							'Take a tour of this screen',
-							'patchmark'
-						) }
-					>
-						<HelpIcon />
-						<span className="screen-reader-text">
-							{ __( 'Tour', 'patchmark' ) }
-						</span>
-					</button>
-				) }
-				{ ! onTour && guide && (
-					<a
-						className="button pmk-tool-btn pmk-help-btn"
-						href={ guide }
-						title={ __( 'How Patchmark works', 'patchmark' ) }
-					>
-						<HelpIcon />
-						<span className="screen-reader-text">
-							{ __( 'Guide', 'patchmark' ) }
-						</span>
-					</a>
-				) }
-				<ThemeToggle />
+				<span className="pmk-topbar-note">{ note }</span>
+				<div className="pmk-topbar-tools">
+					{ report && <ExportMenu report={ report } /> }
+					{ onTour && (
+						<button
+							type="button"
+							className="button pmk-tool-btn pmk-help-btn"
+							onClick={ onTour }
+							title={ __(
+								'Take a tour of this screen',
+								'patchmark'
+							) }
+						>
+							<HelpIcon />
+							<span className="screen-reader-text">
+								{ __( 'Tour', 'patchmark' ) }
+							</span>
+						</button>
+					) }
+					{ ! onTour && guide && (
+						<a
+							className="button pmk-tool-btn pmk-help-btn"
+							href={ guide }
+							title={ __( 'How Patchmark works', 'patchmark' ) }
+						>
+							<HelpIcon />
+							<span className="screen-reader-text">
+								{ __( 'Guide', 'patchmark' ) }
+							</span>
+						</a>
+					) }
+					<ThemeToggle />
+				</div>
+				{ children }
 			</div>
-			{ children }
-		</div>
+			{ nav && (
+				<nav
+					className="pmk-nav"
+					aria-label={ __( 'Patchmark', 'patchmark' ) }
+				>
+					{ nav.map( ( item ) => (
+						<a
+							key={ item.id }
+							href={ item.url }
+							className={ `pmk-nav-link${
+								item.id === config?.view ? ' is-current' : ''
+							}` }
+							aria-current={
+								item.id === config?.view ? 'page' : undefined
+							}
+						>
+							{ item.label }
+						</a>
+					) ) }
+				</nav>
+			) }
+		</>
 	);
 }
 

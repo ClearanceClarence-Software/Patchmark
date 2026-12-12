@@ -15,16 +15,20 @@ const SEVERITY_LABELS = {
 export default function Findings( {
 	report,
 	onOpen,
+	onIgnore,
 }: {
 	report: Report;
 	onOpen: ( path: string, line?: number ) => void;
+	// Sets a finding aside for this plugin, or flags it again. Absent where that makes no sense.
+	onIgnore?: ( id: string, ignored: boolean ) => Promise< void >;
 } ) {
 	const labels = useLabels();
 	const { findings } = report;
 
 	return (
 		<div className="pmk-findings">
-			{ findings.length === 0 && (
+			{ report.mode !== 'integrity' && <Verdict report={ report } /> }
+			{ findings.length === 0 && report.mode === 'integrity' && (
 				<div className="pmk-callout is-ok">
 					<Dashicon name="yes-alt" />
 					<div>
@@ -46,6 +50,7 @@ export default function Findings( {
 							key={ f.id }
 							finding={ f }
 							onOpen={ onOpen }
+							onIgnore={ onIgnore }
 						/>
 					) ) }
 				</ul>
@@ -87,15 +92,122 @@ export default function Findings( {
 	);
 }
 
+// The answer most people came for, before any detail: update, look first, or ask someone.
+function Verdict( { report }: { report: Report } ) {
+	const danger = report.findings.filter(
+		( f ) => f.severity === 'danger'
+	).length;
+	const warn = report.findings.filter(
+		( f ) => f.severity === 'warn'
+	).length;
+	// From the update log the update is already installed, so the wording looks back.
+	const past = report.mode === 'versions';
+
+	let level: 'ask' | 'look' | 'ok' = 'ok';
+	let icon = 'yes-alt';
+	let headline: string = past
+		? __( 'This looked like a normal update', 'patchmark' )
+		: __( 'Looks like a normal update', 'patchmark' );
+	let text: string = __(
+		'Nothing unusual in the header, the file names or the new code. The Changelog tab says what the author changed. A clean review is not a guarantee: only install code from sources you trust.',
+		'patchmark'
+	);
+	if ( danger > 0 ) {
+		level = 'ask';
+		icon = 'warning';
+		headline = past
+			? __( 'This update deserved a developer’s eye', 'patchmark' )
+			: __( 'Ask a developer before updating', 'patchmark' );
+		text = sprintf(
+			/* translators: %s: number of findings */
+			_n(
+				'%s finding is of the kind that shows up in hacked or hijacked plugins. That does not mean this update is bad, and many plugins have good reasons. But someone who reads code should look at it before it runs on your site.',
+				'%s findings are of the kind that shows up in hacked or hijacked plugins. That does not mean this update is bad, and many plugins have good reasons. But someone who reads code should look at them before they run on your site.',
+				danger,
+				'patchmark'
+			),
+			num( danger )
+		);
+	} else if ( warn > 0 ) {
+		level = 'look';
+		icon = 'flag';
+		headline = past
+			? __( 'This update was worth a look', 'patchmark' )
+			: __( 'Worth a look before updating', 'patchmark' );
+		text = sprintf(
+			/* translators: %s: number of findings */
+			_n(
+				'Nothing here is alarming, but %s thing is unusual enough to read. It says when it is normal and what to do.',
+				'Nothing here is alarming, but %s things are unusual enough to read. Each one says when it is normal and what to do.',
+				warn,
+				'patchmark'
+			),
+			num( warn )
+		);
+	}
+
+	return (
+		<div className={ `pmk-verdict-box is-${ level }` }>
+			<Dashicon name={ icon } />
+			<div>
+				<p className="pmk-verdict-headline">{ headline }</p>
+				<p className="pmk-verdict-text">{ text }</p>
+				{ level !== 'ok' && report.plugin.support && (
+					<p className="pmk-verdict-text">
+						{ __( 'Not sure what to make of it?', 'patchmark' ) }{ ' ' }
+						<a
+							href={ report.plugin.support }
+							target="_blank"
+							rel="noreferrer"
+						>
+							{ __(
+								'Ask the plugin’s author in its support forum',
+								'patchmark'
+							) }
+						</a>
+						{ '. ' }
+						{ __(
+							'Export › Markdown gives you the findings to paste.',
+							'patchmark'
+						) }
+					</p>
+				) }
+			</div>
+		</div>
+	);
+}
+
 function FindingItem( {
 	finding: f,
 	onOpen,
+	onIgnore,
 }: {
 	finding: Finding;
 	onOpen: ( path: string, line?: number ) => void;
+	onIgnore?: ( id: string, ignored: boolean ) => Promise< void >;
 } ) {
+	const [ busy, setBusy ] = useState( false );
+	const [ failed, setFailed ] = useState( false );
+	const toggle = async () => {
+		if ( ! onIgnore ) {
+			return;
+		}
+		setBusy( true );
+		setFailed( false );
+		try {
+			await onIgnore( f.id, ! f.ignored );
+		} catch {
+			setFailed( true );
+		}
+		setBusy( false );
+	};
+
 	return (
-		<li className={ `pmk-finding is-${ f.severity }` }>
+		<li
+			className={ `pmk-finding is-${ f.severity }${
+				f.ignored ? ' is-ignored' : ''
+			}` }
+		>
 			<span className="pmk-finding-icon">
 				<Dashicon
 					name={ SEVERITY_ICONS[ f.severity ] }
@@ -106,6 +218,12 @@ function FindingItem( {
 				<p className="pmk-finding-title">{ f.title }</p>
 				{ f.detail && (
 					<p className="pmk-finding-detail">{ f.detail }</p>
+				) }
+				{ f.advice && (
+					<p className="pmk-finding-advice">
+						<strong>{ __( 'What to do:', 'patchmark' ) }</strong>{ ' ' }
+						{ f.advice }
+					</p>
 				) }
 				{ f.refs.length > 0 && (
 					<ul className="pmk-refs">
@@ -152,6 +270,39 @@ function FindingItem( {
 							</li>
 						) }
 					</ul>
+				) }
+				{ onIgnore && f.ignorable && (
+					<p className="pmk-finding-ignore">
+						{ f.ignored && (
+							<span className="pmk-muted">
+								{ __(
+									'You set this aside for this plugin, so it no longer counts as a warning.',
+									'patchmark'
+								) }
+							</span>
+						) }
+						<button
+							type="button"
+							className="button-link"
+							onClick={ toggle }
+							disabled={ busy }
+						>
+							{ f.ignored
+								? __( 'Flag it again', 'patchmark' )
+								: __(
+										'Don’t flag this again for this plugin',
+										'patchmark'
+									) }
+						</button>
+						{ failed && (
+							<span className="pmk-muted" role="alert">
+								{ __(
+									'That didn’t save. Try again.',
+									'patchmark'
+								) }
+							</span>
+						) }
+					</p>
 				) }
 			</div>
 		</li>

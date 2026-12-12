@@ -1,3 +1,4 @@
+import apiFetch from '@wordpress/api-fetch';
 import { useCallback, useMemo, useRef, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import type { KeyboardEvent } from 'react';
@@ -26,8 +27,10 @@ export interface Target {
 	seq: number;
 }
 
+const RANK = { danger: 0, warn: 1, info: 2 };
+
 export default function App( {
-	report,
+	report: initial,
 	page,
 	startTour = false,
 }: {
@@ -36,6 +39,58 @@ export default function App( {
 	startTour?: boolean;
 } ) {
 	const [ touring, setTouring ] = useState( startTour );
+	// Findings can be set aside for this plugin, which changes what counts as serious here.
+	const [ findings, setFindings ] = useState( initial.findings );
+	const report = useMemo(
+		() => ( { ...initial, findings } ),
+		[ initial, findings ]
+	);
+	const canIgnore =
+		initial.type === 'plugin' &&
+		! initial.demo &&
+		initial.mode !== 'integrity' &&
+		!! initial.plugin.folder &&
+		!! window.patchmarkConfig?.rest;
+
+	const setIgnored = useCallback(
+		async ( id: string, ignored: boolean ) => {
+			await apiFetch( {
+				path: '/patchmark/v1/ignore',
+				method: 'POST',
+				data: { plugin: initial.plugin.folder, id, ignored },
+			} );
+			setFindings( ( prev ) =>
+				prev
+					.map( ( f, i ) => {
+						if ( f.id !== id ) {
+							return { f, i };
+						}
+						return {
+							i,
+							f: ignored
+								? {
+										...f,
+										ignored: true,
+										was: f.severity,
+										severity: 'info' as const,
+									}
+								: {
+										...f,
+										ignored: false,
+										severity: f.was ?? f.severity,
+									},
+						};
+					} )
+					.sort(
+						( a, b ) =>
+							RANK[ a.f.severity ] - RANK[ b.f.severity ] ||
+							a.i - b.i
+					)
+					.map( ( x ) => x.f )
+			);
+		},
+		[ initial.plugin.folder ]
+	);
 	const guide = window.patchmarkConfig?.guide ?? '';
 	const c = report.counts;
 	const changed = c.added + c.removed + c.renamed + c.modified + c.whitespace;
@@ -58,6 +113,31 @@ export default function App( {
 		setTarget( { path, line, seq: ++seq.current } );
 		setTab( 'files' );
 	}, [] );
+
+	// "Next finding": every place a serious finding or one to check points at, in order.
+	const stops = useMemo(
+		() =>
+			findings
+				.filter( ( f ) => f.severity !== 'info' )
+				.flatMap( ( f ) =>
+					f.refs
+						.filter( ( r ) => r.path )
+						.map( ( r ) => ( {
+							path: r.path,
+							line: r.lines?.[ 0 ],
+						} ) )
+				),
+		[ findings ]
+	);
+	const [ stop, setStop ] = useState( 0 );
+	const nextStop = useCallback( () => {
+		if ( ! stops.length ) {
+			return;
+		}
+		const at = stop % stops.length;
+		open( stops[ at ].path, stops[ at ].line );
+		setStop( at + 1 );
+	}, [ stops, stop, open ] );
 
 	const { plugin } = report;
 	const direction = versionDirection( plugin.oldVersion, plugin.newVersion );
@@ -135,6 +215,11 @@ export default function App( {
 	} else if ( report.mode === 'update' ) {
 		note = __(
 			'What the update from WordPress.org changes, before you install it',
+			'patchmark'
+		);
+	} else if ( report.mode === 'versions' ) {
+		note = __(
+			'What this update changed: both versions, downloaded again from WordPress.org',
 			'patchmark'
 		);
 	} else if ( report.mode === 'integrity' ) {
@@ -359,7 +444,11 @@ export default function App( {
 					aria-labelledby={ `pmk-tab-${ tab }` }
 				>
 					{ tab === 'review' && (
-						<Findings report={ report } onOpen={ open } />
+						<Findings
+							report={ report }
+							onOpen={ open }
+							onIgnore={ canIgnore ? setIgnored : undefined }
+						/>
 					) }
 					{ tab === 'review' && page.notice && (
 						<p className="pmk-backup">
@@ -391,7 +480,15 @@ export default function App( {
 						resetKey={ tab }
 					>
 						{ tab === 'files' && (
-							<Files report={ report } target={ target } />
+							<Files
+								report={ report }
+								target={ target }
+								finding={ {
+									at: stop,
+									total: stops.length,
+									next: nextStop,
+								} }
+							/>
 						) }
 						{ tab === 'changelog' && (
 							<Changelog report={ report } />
@@ -404,7 +501,7 @@ export default function App( {
 					{ sprintf(
 						/* translators: 1: milliseconds, 2: plugin or theme folder */
 						__(
-							'Compared in %1$s ms. Folder: %2$s. Nothing is stored; leaving this page discards the review.',
+							'Compared in %1$s ms. Folder: %2$s. This review is not stored; leaving the page discards it.',
 							'patchmark'
 						),
 						num( report.ms ),

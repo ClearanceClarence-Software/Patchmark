@@ -1,0 +1,210 @@
+// The tabs across Patchmark's own screens.
+
+.pmk-nav {
+	display: flex;
+	gap: 4px;
+	padding: 0 24px;
+	background: var(--pmk-panel);
+	border-bottom: 1px solid var(--pmk-line);
+	overflow-x: auto;
+}
+
+.pmk .pmk-nav-link {
+	padding: 12px 12px 9px;
+	font-weight: 600;
+	color: var(--pmk-text-2);
+	text-decoration: none;
+	white-space: nowrap;
+	border-bottom: 3px solid transparent;
+
+	&:hover,
+	&:focus {
+		color: var(--pmk-text);
+	}
+
+	&.is-current {
+		color: var(--pmk-text);
+		border-bottom-color: var(--pmk-accent);
+	}
+}
+
+// The verdict at the top of a review.
+
+.pmk-verdict-box {
+	display: flex;
+	gap: 14px;
+	margin: 0 0 16px;
+	padding: 16px 18px;
+	background: var(--pmk-ok-bg);
+	border: 1px solid var(--pmk-ok-line);
+	border-radius: 6px;
+
+	> .dashicons {
+		flex: none;
+		width: 28px;
+		height: 28px;
+		font-size: 28px;
+		color: var(--pmk-ok);
+	}
+
+	&.is-look {
+		background: var(--pmk-warn-bg);
+		border-color: var(--pmk-warn-line);
+
+		> .dashicons {
+			color: var(--pmk-warn);
+		}
+	}
+
+	&.is-ask {
+		background: var(--pmk-danger-bg);
+		border-color: var(--pmk-danger-line);
+
+		> .dashicons {
+			color: var(--pmk-danger);
+		}
+	}
+}
+
+.pmk .pmk-verdict-headline {
+	margin: 2px 0 4px;
+	font-size: 17px;
+	font-weight: 700;
+	color: var(--pmk-text);
+}
+
+.pmk .pmk-verdict-text {
+	max-width: 90ch;
+	margin: 0 0 4px;
+	color: var(--pmk-text-2);
+	line-height: 1.55;
+}
+
+.pmk .pmk-finding-advice {
+	max-width: 90ch;
+	margin: 6px 0 0;
+	color: var(--pmk-text);
+
+	strong {
+		font-weight: 600;
+	}
+}
+
+// The file browser: a summary in words, viewed marks and progress.
+
+.pmk-files-top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 6px 16px;
+	margin: 0 0 12px;
+}
+
+.pmk .pmk-files-summary {
+	margin: 0;
+	color: var(--pmk-text-2);
+
+	strong {
+		color: var(--pmk-text);
+	}
+}
+
+.pmk .pmk-viewed {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	border-bottom: 1px solid var(--pmk-line);
+}
+
+.pmk .pmk-tree-file.is-viewed {
+
+	.pmk-tree-name {
+		color: var(--pmk-text-3);
+	}
+
+	> .dashicons {
+		width: 16px;
+		height: 16px;
+		font-size: 16px;
+		color: var(--pmk-ok);
+	}
+}
+
+.pmk-progress {
+	display: block;
+	height: 4px;
+	margin-top: 6px;
+	background: var(--pmk-line);
+	border-radius: 2px;
+	overflow: hidden;
+
+	span {
+		display: block;
+		height: 100%;
+		background: var(--pmk-ok);
+		transition: width 0.2s;
+	}
+}
+
+.pmk-tree-foot + .pmk-tree-foot {
+	margin-top: 0 !important;
+	padding-top: 0;
+}
+
+// Settings.
+
+.pmk-settings-panel {
+	padding: 4px 24px 12px;
+
+	section {
+		padding: 18px 0;
+	}
+
+	section + section {
+		border-top: 1px solid var(--pmk-line);
+	}
+
+	h3 {
+		margin: 0 0 12px;
+		font-size: 14px;
+		color: var(--pmk-text);
+	}
+}
+
+.pmk-settings-option {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	max-width: 90ch;
+	padding: 6px 0;
+
+	input {
+		flex: none;
+		margin-top: 3px;
+	}
+
+	label {
+		font-weight: 600;
+		color: var(--pmk-text);
+	}
+
+	p {
+		margin: 2px 0 0;
+		line-height: 1.5;
+	}
+}
+
+.pmk-settings-state {
+	min-height: 20px;
+	margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.pmk-progress span {
+		transition: none;
+	}
+}

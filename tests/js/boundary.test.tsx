@@ -17,7 +17,10 @@ describe( 'ErrorBoundary', () => {
 				root.render(
 					<div>
 						<p>outside</p>
-						<ErrorBoundary what="This file could not be shown." resetKey={ key }>
+						<ErrorBoundary
+							what="This file could not be shown."
+							resetKey={ key }
+						>
 							<Broken fail={ fail } />
 						</ErrorBoundary>
 					</div>

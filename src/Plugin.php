@@ -10,7 +10,8 @@ namespace ClearanceClarence\Patchmark;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Registers the parts that apply to this request. Nothing runs on the front end.
+ * Registers the parts that apply to this request. Nothing runs on the front end, except the
+ * recorder when WordPress installs an automatic update from there.
  */
 final class Plugin {
 
@@ -18,10 +19,16 @@ final class Plugin {
 	 * Hooks.
 	 */
 	public static function boot() {
+		// Two filters on the upgrader; they do nothing until an update is installed.
+		Recorder::register();
+		// Checks the updates WordPress finds, in the background. Runs from cron.
+		Precheck::register();
+		Digest::register();
 		if ( is_admin() ) {
 			Upload::register();
 			Updates::register();
 			Screen::register();
+			Status::register();
 		}
 		add_action( 'rest_api_init', array( Rest::class, 'register' ) );
 		if ( defined( 'WP_CLI' ) && WP_CLI && class_exists( '\WP_CLI' ) ) {

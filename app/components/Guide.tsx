@@ -59,6 +59,9 @@ export default function Guide( { config }: { config: Config } ) {
 		[ 'findings', __( 'Findings', 'patchmark' ) ],
 		[ 'files', __( 'Files and diffs', 'patchmark' ) ],
 		[ 'more', __( 'Changelog and API changes', 'patchmark' ) ],
+		[ 'verdict', __( 'The verdict, in plain words', 'patchmark' ) ],
+		[ 'flags', __( 'Flags before you update', 'patchmark' ) ],
+		[ 'log', __( 'Update log', 'patchmark' ) ],
 		[ 'topbar', __( 'Export, theme and buttons', 'patchmark' ) ],
 		[ 'cli', __( 'WP-CLI', 'patchmark' ) ],
 		[ 'privacy', __( 'What is sent where', 'patchmark' ) ],
@@ -90,11 +93,6 @@ export default function Guide( { config }: { config: Config } ) {
 				note={ __( 'How Patchmark works', 'patchmark' ) }
 			>
 				<div className="pmk-actions">
-					{ config.base && (
-						<a className="button" href={ config.base }>
-							{ __( 'Check plugins', 'patchmark' ) }
-						</a>
-					) }
 					{ config.demo && (
 						<a className="button" href={ config.demo }>
 							{ __( 'See a sample review', 'patchmark' ) }
@@ -375,6 +373,72 @@ export default function Guide( { config }: { config: Config } ) {
 					</Section>
 
 					<Section
+						id="verdict"
+						title={ __(
+							'The verdict, in plain words',
+							'patchmark'
+						) }
+					>
+						<p>
+							{ __(
+								'You don’t have to read code to use Patchmark. Every review opens with one of three verdicts: “Looks like a normal update”, “Worth a look before updating”, or “Ask a developer before updating”, with a sentence on why.',
+								'patchmark'
+							) }
+						</p>
+						<p>
+							{ __(
+								'Each finding then says what to do: when that kind of code is normal, when it isn’t, and who to ask. For plugins from WordPress.org there is a link to the plugin’s support forum; Export › Markdown gives you the findings to paste there.',
+								'patchmark'
+							) }
+						</p>
+						<p>
+							{ __(
+								'On the Files tab, a line in words says what kind of files changed, built and bundled files are folded away, “Viewed” marks a file as read and moves to the next one, and “Next finding” steps through the places the findings point at.',
+								'patchmark'
+							) }
+						</p>
+					</Section>
+
+					<Section
+						id="flags"
+						title={ __( 'Flags before you update', 'patchmark' ) }
+					>
+						<p>
+							{ __(
+								'When WordPress finds a plugin update, Patchmark checks it in the background: it downloads the new version from WordPress.org and compares it with your installed copy. The update notice on the Plugins screen then says what was found, Dashboard › Updates lists the updates that deserve a look, and the site’s admin address gets an email when an update has serious findings.',
+								'patchmark'
+							) }
+						</p>
+						<p>
+							{ __(
+								'It only warns: no update is held back, and automatic updates install as usual. Plugins with their own update server are not downloaded ahead of time. The checkbox under Settings turns the check off.',
+								'patchmark'
+							) }
+						</p>
+						<p>
+							{ __(
+								'Some plugins have a good reason for code that looks alarming, and would be flagged at every release. “Don’t flag this again for this plugin” on a finding turns it into a note for that plugin; “Flag it again” undoes it. Header changes, such as a new update source or a different author, are always flagged.',
+								'patchmark'
+							) }
+						</p>
+					</Section>
+
+					<Section id="log" title={ __( 'Update log', 'patchmark' ) }>
+						<p>
+							{ __(
+								'Most updates are never reviewed first: they install automatically, in bulk, or with one click. So every plugin and theme update is compared with the copy it replaces in the moment WordPress installs it, and what was found is kept under Tools › Patchmark › Update log: the findings, the changelog and the list of changed files.',
+								'patchmark'
+							) }
+						</p>
+						<p>
+							{ __(
+								'When an update has serious findings, the site’s admin address gets a short email with a link to the record. Under Settings you choose between an email right away, one summary a week, or none. For plugins from WordPress.org, “See the full diff” downloads both versions again and opens the complete review.',
+								'patchmark'
+							) }
+						</p>
+					</Section>
+
+					<Section
 						id="topbar"
 						title={ __( 'Export, theme and buttons', 'patchmark' ) }
 					>
@@ -454,7 +518,7 @@ export default function Guide( { config }: { config: Config } ) {
 					>
 						<p>
 							{ __(
-								'Uploaded zips are compared on your server and never leave it. Patchmark contacts downloads.wordpress.org only when you ask: to download an update you want to review, the checksums for an integrity check, or WordPress.org’s copy for “See what changed”. Reviews are not stored; the only thing saved is your light or dark choice.',
+								'Uploaded zips are compared on your server and never leave it. Patchmark downloads plugin updates from downloads.wordpress.org in the background to check them before they are installed, which one checkbox turns off. Everything else happens only when you ask: downloading an update you want to review, the checksums for an integrity check, or WordPress.org’s copy for “See what changed”. Full reviews are not stored. What is saved in your site’s database is the update log (findings and file names for each update, never file contents) and your light or dark choice; both are removed when you delete Patchmark.',
 								'patchmark'
 							) }
 						</p>

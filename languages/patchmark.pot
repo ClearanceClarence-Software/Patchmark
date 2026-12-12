@@ -2,24 +2,21 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Patchmark 1.2.1\n"
+"Project-Id-Version: Patchmark – Update Review, File Diff & Integrity Check 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/patchmark\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-11T09:44:02+00:00\n"
+"POT-Creation-Date: 2026-12-12T20:05:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: patchmark\n"
 
 #. Plugin Name of the plugin
 #: patchmark.php
-#: src/Screen.php:40
-#: src/Screen.php:41
-#: src/Screen.php:183
-msgid "Patchmark"
+msgid "Patchmark – Update Review, File Diff & Integrity Check"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -42,12 +39,256 @@ msgstr ""
 msgid "https://github.com/ClearanceClarence-Software"
 msgstr ""
 
+#: src/Advice.php:30
+msgid "Normal when the changelog mentions a new feature that needs it. Otherwise ask what it is for."
+msgstr ""
+
+#: src/Advice.php:45
+msgid "Fine if you are rolling back on purpose. If you expected a newer version, you have the wrong zip."
+msgstr ""
+
+#: src/Advice.php:46
+msgid "Someone changed files without changing the version number. Find out who and why before replacing."
+msgstr ""
+
+#: src/Advice.php:47
+msgid "Make sure this zip is for the plugin you think it is. A different name usually means a different plugin."
+msgstr ""
+
+#: src/Advice.php:48
+msgid "Plugins are sold and handed over, and new owners have added unwanted code before. Check the plugin’s page for news about the change."
+msgstr ""
+
+#: src/Advice.php:49
+msgid "Only accept this if the plugin’s author has announced it. If you don’t recognize the address, don’t update."
+msgstr ""
+
+#: src/Advice.php:50
+msgid "Don’t update until your host has moved the site to a newer PHP version."
+msgstr ""
+
+#: src/Advice.php:51
+msgid "Update WordPress first, then this."
+msgstr ""
+
+#: src/Advice.php:52
+msgid "Install and activate the plugins it needs first."
+msgstr ""
+
+#: src/Advice.php:53
+msgid "WordPress will see this as a new plugin and deactivate the old one. Reactivate it after updating and check that your settings are still there."
+msgstr ""
+
+#: src/Advice.php:54
+msgid "Install the parent theme first, or the site will break."
+msgstr ""
+
+#: src/Advice.php:56
+msgid "Common in security, caching and redirect plugins. In any other plugin, ask the author why it is there."
+msgstr ""
+
+#: src/Advice.php:57
+msgid "There is rarely an honest reason to disguise a PHP file. Don’t update until the author has explained it."
+msgstr ""
+
+#: src/Advice.php:58
+msgid "Often an empty index.php that only hides the folder, which is harmless. Open the file: anything longer than a line or two deserves a question."
+msgstr ""
+
+#: src/Advice.php:59
+msgid "Some plugins bundle a tool for images or PDFs. If this plugin has no such feature, ask the author."
+msgstr ""
+
+#: src/Advice.php:60
+msgid "Normal after a big new version. It does mean the changelog matters more than the diff: read it."
+msgstr ""
+
+#: src/Advice.php:62
+msgid "This is how backdoors are hidden. Don’t update, and report it to the plugin’s author or to WordPress.org."
+msgstr ""
+
+#: src/Advice.php:63
+msgid "This lets a visitor choose what the server runs. Don’t update without a developer’s opinion."
+msgstr ""
+
+#: src/Advice.php:64
+msgid "Don’t update until a developer has looked at the file that is included."
+msgstr ""
+
+#: src/Advice.php:65
+msgid "A few page builders and code-snippet plugins need this. In any other plugin it is a strong warning sign: ask a developer or the author."
+msgstr ""
+
+#: src/Advice.php:66
+msgid "A classic security hole. Ask a developer before updating."
+msgstr ""
+
+#: src/Advice.php:67
+msgid "A known way into a site. Ask a developer before updating."
+msgstr ""
+
+#: src/Advice.php:68
+msgid "Expected in backup, image and deployment plugins. In anything else, ask the author what it runs."
+msgstr ""
+
+#: src/Advice.php:69
+msgid "Sometimes an embedded image or font. If it sits in a PHP file next to code that decodes it, ask a developer."
+msgstr ""
+
+#: src/Advice.php:70
+msgid "Usually harmless plumbing. Worth a developer’s minute if the plugin handles logins, payments or uploads."
+msgstr ""
+
+#: src/Advice.php:71
+msgid "Old-fashioned more often than dangerous. Fine in a plugin you have trusted for years."
+msgstr ""
+
+#: src/Advice.php:72
+msgid "Expected in membership, shop and login plugins. In a plugin that has nothing to do with accounts, don’t update before asking."
+msgstr ""
+
+#: src/Advice.php:73
+msgid "Very common and usually harmless. It only matters together with other findings."
+msgstr ""
+
+#: src/Advice.php:74
+msgid "Honest code doesn’t hide its own names. Don’t update without a developer’s opinion."
+msgstr ""
+
+#: src/Advice.php:75
+msgid "Often a bundled library. If the file is the plugin’s own code, someone made it hard to read on purpose."
+msgstr ""
+
+#: src/Advice.php:76
+msgid "Normal when the changelog mentions new roles or permissions. Otherwise ask what changed."
+msgstr ""
+
+#: src/Advice.php:77
+msgid "Usually analytics. Check that your privacy policy covers it, or that it can be turned off."
+msgstr ""
+
+#: src/Advice.php:78
+msgid "Most plugins talk to some service. Only a concern if you don’t recognize where it connects."
+msgstr ""
+
+#: src/Advice.php:79
+msgid "Normal for caching, backup, export and upload features."
+msgstr ""
+
+#: src/Advice.php:80
+msgid "Look at the names. A service you know, or the author’s own site, is fine. An address you can’t place is worth a search."
+msgstr ""
+
+#: src/Advice.php:81
+msgid "Ask the author what this address is. Don’t update if nobody can tell you."
+msgstr ""
+
+#: src/Advice.php:83
+msgid "If nobody on your team changed this plugin, treat the site as possibly hacked: reinstall the plugin from WordPress.org and change your passwords."
+msgstr ""
+
+#: src/Advice.php:84
+msgid "Often a translation or a leftover file. Look at each one; reinstalling the plugin from WordPress.org removes the doubt."
+msgstr ""
+
+#: src/Advice.php:111
+#: build/index.js:5905
+msgid "Ask a developer before updating"
+msgstr ""
+
+#: src/Advice.php:114
+#: build/index.js:5911
+msgid "Worth a look before updating"
+msgstr ""
+
+#: src/Advice.php:116
+#: build/index.js:5900
+msgid "Looks like a normal update"
+msgstr ""
+
+#. translators: 1: verdict, 2: number of findings.
+#: src/Advice.php:130
+#, php-format
+msgid "%1$s: %2$d serious finding."
+msgid_plural "%1$s: %2$d serious findings."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: verdict, 2: number of findings.
+#: src/Advice.php:134
+#, php-format
+msgid "%1$s: %2$d thing to check."
+msgid_plural "%1$s: %2$d things to check."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: verdict.
+#: src/Advice.php:137
+#, php-format
+msgid "%s: nothing unusual found."
+msgstr ""
+
+#: src/Assets.php:72
+msgid "Plugin check"
+msgstr ""
+
+#: src/Assets.php:77
+#: src/Status.php:164
+#: src/Updates.php:142
+#: build/index.js:7394
+#: build/index.js:7599
+#: build/index.js:7779
+msgid "Update log"
+msgstr ""
+
+#: src/Assets.php:82
+#: build/index.js:8140
+#: build/index.js:8148
+msgid "Settings"
+msgstr ""
+
+#: src/Assets.php:87
+#: src/Updates.php:143
+#: build/index.js:6532
+msgid "Guide"
+msgstr ""
+
 #: src/Demo.php:50
 msgid "Could not write the sample to a temporary folder."
 msgstr ""
 
+#. translators: 1: number of updates, 2: site address.
+#: src/Digest.php:71
+#, php-format
+msgid "%1$d update was installed on %2$s in the past week."
+msgid_plural "%1$d updates were installed on %2$s in the past week."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of updates.
+#: src/Digest.php:78
+#, php-format
+msgid "%d of them had serious findings:"
+msgid_plural "%d of them had serious findings:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Digest.php:88
+msgid "Waiting to be installed, and worth reading first:"
+msgstr ""
+
+#: src/Digest.php:93
+msgid "The details are in the update log:"
+msgstr ""
+
+#. translators: %s: site name.
+#: src/Digest.php:99
+#, php-format
+msgid "[%s] Patchmark: this week’s updates"
+msgstr ""
+
 #: src/Integrity.php:36
-#: src/Remote.php:214
+#: src/Remote.php:254
 msgid "That plugin is not installed."
 msgstr ""
 
@@ -57,6 +298,68 @@ msgstr ""
 
 #: src/Integrity.php:63
 msgid "Not on WordPress.org, or WordPress.org has no checksums for this version."
+msgstr ""
+
+#. translators: 1: site name, 2: plugin or theme name, 3: version.
+#: src/Notify.php:42
+#, php-format
+msgid "[%1$s] Patchmark: the update of %2$s to %3$s needs a look"
+msgstr ""
+
+#. translators: 1: plugin or theme name, 2: old version, 3: new version, 4: site address.
+#: src/Notify.php:51
+#, php-format
+msgid "%1$s was updated from %2$s to %3$s on %4$s."
+msgstr ""
+
+#. translators: %d: number of findings.
+#: src/Notify.php:60
+#, php-format
+msgid "Patchmark compared the new version with the old one and found %d thing that deserves a look:"
+msgid_plural "Patchmark compared the new version with the old one and found %d things that deserve a look:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Notify.php:77
+msgid "These are things to read, not proof that anything is wrong. The details are here:"
+msgstr ""
+
+#: src/Notify.php:85
+msgid "You can turn this email off, or get one summary a week, under Tools > Patchmark > Settings."
+msgstr ""
+
+#. translators: 1: site name, 2: plugin name, 3: version.
+#: src/Notify.php:109
+#, php-format
+msgid "[%1$s] Patchmark: read this before updating %2$s to %3$s"
+msgstr ""
+
+#. translators: 1: plugin name, 2: version, 3: site address.
+#: src/Notify.php:118
+#, php-format
+msgid "An update for %1$s (%2$s) is available on %3$s. It has not been installed."
+msgstr ""
+
+#. translators: %d: number of findings.
+#: src/Notify.php:126
+#, php-format
+msgid "Patchmark compared it with the installed version and found %d thing that deserves a look:"
+msgid_plural "Patchmark compared it with the installed version and found %d things that deserve a look:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Notify.php:143
+msgid "These are things to read, not proof that anything is wrong. Review the changes before you update:"
+msgstr ""
+
+#: src/Notify.php:146
+msgid "If automatic updates are on for this plugin, WordPress installs it anyway; Patchmark only warns. You can turn this email off, or get one summary a week, under Tools > Patchmark > Settings."
+msgstr ""
+
+#. translators: %s: a verdict such as "Looks like a normal update: nothing unusual found."
+#: src/Precheck.php:344
+#, php-format
+msgid "Patchmark: %s"
 msgstr ""
 
 #: src/Remote.php:52
@@ -73,114 +376,134 @@ msgstr ""
 msgid "WordPress.org answered with HTTP %d."
 msgstr ""
 
-#: src/Remote.php:222
+#: src/Remote.php:221
+msgid "WordPress.org no longer has one of these versions, so the full comparison can’t be shown."
+msgstr ""
+
+#: src/Remote.php:262
 msgid "WordPress has not found an update for this plugin. Check for updates on Dashboard › Updates and try again."
 msgstr ""
 
-#: src/Remote.php:226
+#: src/Remote.php:266
 msgid "This plugin is not from WordPress.org, so there is no original to compare with. Upload its zip on Plugins › Add New to review it."
 msgstr ""
 
 #. translators: %s: version.
-#: src/Remote.php:237
+#: src/Remote.php:277
 #, php-format
 msgid "WordPress.org has no copy of version %s of this plugin, so there is nothing to compare with. Plugins from elsewhere can only be checked by uploading their zip."
 msgstr ""
 
-#: src/Report.php:160
+#: src/Report.php:176
 msgid "WordPress.org"
 msgstr ""
 
-#: src/Report.php:161
-#: src/Report.php:166
-#: src/Report.php:171
-#: build/index.js:4086
+#: src/Report.php:177
+#: src/Report.php:182
+#: src/Report.php:193
+#: build/index.js:4089
 msgid "Installed"
 msgstr ""
 
-#: src/Report.php:167
+#: src/Report.php:183
 msgid "Update"
 msgstr ""
 
-#: src/Report.php:172
-#: build/index.js:4087
+#: src/Report.php:188
+msgid "Before"
+msgstr ""
+
+#: src/Report.php:189
+msgid "After"
+msgstr ""
+
+#: src/Report.php:194
+#: build/index.js:4090
 msgid "Uploaded"
 msgstr ""
 
-#: src/Report.php:218
+#: src/Report.php:240
 msgid "Theme name"
 msgstr ""
 
-#: src/Report.php:218
+#: src/Report.php:240
 msgid "Plugin name"
 msgstr ""
 
-#: src/Report.php:219
+#: src/Report.php:241
 msgid "Version"
 msgstr ""
 
-#: src/Report.php:220
+#: src/Report.php:242
 msgid "Author"
 msgstr ""
 
-#: src/Report.php:221
+#: src/Report.php:243
 msgid "Requires WordPress"
 msgstr ""
 
-#: src/Report.php:222
+#: src/Report.php:244
 msgid "Requires PHP"
 msgstr ""
 
-#: src/Report.php:226
+#: src/Report.php:248
 msgid "Parent theme"
 msgstr ""
 
-#: src/Report.php:227
-#: src/Report.php:235
+#: src/Report.php:249
+#: src/Report.php:257
 msgid "Description"
 msgstr ""
 
-#: src/Report.php:228
+#: src/Report.php:250
 msgid "Theme URI"
 msgstr ""
 
-#: src/Report.php:229
-#: src/Report.php:237
+#: src/Report.php:251
+#: src/Report.php:259
 #: src/Review.php:326
 msgid "Author URI"
 msgstr ""
 
-#: src/Report.php:230
-#: src/Report.php:238
+#: src/Report.php:252
+#: src/Report.php:260
 msgid "Update URI"
 msgstr ""
 
-#: src/Report.php:231
-#: src/Report.php:239
+#: src/Report.php:253
+#: src/Report.php:261
 msgid "Text domain"
 msgstr ""
 
-#: src/Report.php:236
+#: src/Report.php:258
 #: src/Review.php:325
 msgid "Plugin URI"
 msgstr ""
 
-#: src/Report.php:240
+#: src/Report.php:262
 msgid "Requires plugins"
 msgstr ""
 
-#: src/Report.php:241
+#: src/Report.php:263
 msgid "Network only"
 msgstr ""
 
-#: src/Report.php:250
-#: src/Report.php:251
+#: src/Report.php:272
+#: src/Report.php:273
 msgid "Yes"
 msgstr ""
 
-#: src/Report.php:250
-#: src/Report.php:251
+#: src/Report.php:272
+#: src/Report.php:273
 msgid "No"
+msgstr ""
+
+#: src/Rest.php:211
+msgid "The full comparison is only available for plugins from WordPress.org."
+msgstr ""
+
+#: src/Rest.php:236
+msgid "That update is no longer in the log."
 msgstr ""
 
 #. translators: 1: uploaded version, 2: installed version.
@@ -650,45 +973,158 @@ msgstr ""
 msgid "New pages in wp-admin."
 msgstr ""
 
-#: src/Screen.php:115
+#: src/Screen.php:40
+#: src/Screen.php:41
+#: src/Screen.php:247
+#: src/Status.php:74
+#: build/index.js:6538
+msgid "Patchmark"
+msgstr ""
+
+#: src/Screen.php:151
+msgid "Back to the update log"
+msgstr ""
+
+#: src/Screen.php:167
 msgid "Sample Shop"
 msgstr ""
 
-#: src/Screen.php:119
-#: src/Screen.php:139
+#: src/Screen.php:171
+#: src/Screen.php:191
 msgid "Back to the check"
 msgstr ""
 
-#: src/Screen.php:139
+#: src/Screen.php:191
 msgid "Back to Plugins"
 msgstr ""
 
 #. translators: %s: version.
-#: src/Screen.php:146
+#: src/Screen.php:206
 #, php-format
 msgid "Update to %s"
 msgstr ""
 
-#: src/Screen.php:184
+#: src/Screen.php:248
+#: build/index.js:7969
 msgid "Loading…"
 msgstr ""
 
-#: src/Screen.php:185
+#: src/Screen.php:249
 msgid "Patchmark needs JavaScript to show its checks."
 msgstr ""
 
-#: src/Updates.php:55
-msgid "Review the changes first"
+#: src/Status.php:51
+msgid "Patchmark is on."
 msgstr ""
 
-#: src/Updates.php:69
-#: build/index.js:7052
+#: src/Status.php:52
+msgid "From now on, plugin updates are checked before you install them and flagged here on the Plugins screen, and every update is recorded with what it changed. There is nothing to set up."
+msgstr ""
+
+#: src/Status.php:61
+#: build/index.js:7406
+#: build/index.js:8350
+msgid "See a sample review"
+msgstr ""
+
+#: src/Status.php:63
+msgid "Check my plugins now"
+msgstr ""
+
+#: src/Status.php:65
+msgid "How it works"
+msgstr ""
+
+#: src/Status.php:103
+msgid "No plugin updates are waiting."
+msgstr ""
+
+#. translators: %d: number of updates.
+#: src/Status.php:109
+#, php-format
+msgid "%d plugin update is waiting."
+msgid_plural "%d plugin updates are waiting."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Status.php:115
+msgid "Checking them ahead of time is turned off."
+msgstr ""
+
+#. translators: %d: number of updates.
+#: src/Status.php:120
+#, php-format
+msgid "%d of them is worth reading first:"
+msgid_plural "%d of them are worth reading first:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Status.php:125
+msgid "Nothing in them needs a look so far."
+msgstr ""
+
+#: src/Status.php:141
+#: src/Status.php:222
+#: src/Updates.php:91
+#: src/Updates.php:127
+msgid "Review the changes"
+msgstr ""
+
+#: src/Status.php:149
+msgid "Last updates installed"
+msgstr ""
+
+#: src/Status.php:166
+#: src/Updates.php:141
 msgid "Check plugins"
 msgstr ""
 
-#: src/Updates.php:70
-#: build/index.js:6256
-msgid "Guide"
+#: src/Status.php:178
+msgid "Plugin updates checked by Patchmark"
+msgstr ""
+
+#: src/Status.php:193
+msgid "No waiting plugin update needs a look"
+msgstr ""
+
+#: src/Status.php:196
+msgid "Security"
+msgstr ""
+
+#: src/Status.php:199
+msgid "Patchmark compares each plugin update from WordPress.org with the installed version before it is installed, and flags the ones with findings."
+msgstr ""
+
+#: src/Status.php:200
+msgid "Open the update log"
+msgstr ""
+
+#: src/Status.php:204
+msgid "Patchmark is not checking updates ahead of time"
+msgstr ""
+
+#: src/Status.php:206
+msgid "Turn it on in Patchmark’s settings"
+msgstr ""
+
+#. translators: %d: number of updates.
+#: src/Status.php:228
+#, php-format
+msgid "%d waiting plugin update is worth reading first"
+msgid_plural "%d waiting plugin updates are worth reading first"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Updates.php:100
+msgid "Patchmark checked the plugin updates below. Have a look at these before you update:"
+msgstr ""
+
+#: src/Updates.php:122
+msgid "Patchmark is checking this update…"
+msgstr ""
+
+#: src/Updates.php:127
+msgid "Review the changes first"
 msgstr ""
 
 #. translators: %s: error message.
@@ -707,240 +1143,241 @@ msgstr ""
 msgid "Loading the comparison…"
 msgstr ""
 
-#: build/index.js:3843
+#: build/index.js:3846
 msgid "Cancel and go back"
 msgstr ""
 
-#: build/index.js:3849
+#: build/index.js:3852
 msgid "Click again to update anyway"
 msgstr ""
 
-#: build/index.js:3849
+#: build/index.js:3852
 msgid "Click again to replace anyway"
 msgstr ""
 
-#: build/index.js:3849
+#: build/index.js:3852
 msgid "Replace current with uploaded"
 msgstr ""
 
-#: build/index.js:3854
+#: build/index.js:3857
 msgid "Can’t replace"
 msgstr ""
 
-#: build/index.js:3858
+#: build/index.js:3861
 msgid "There are serious findings. Updating takes a second click."
 msgstr ""
 
-#: build/index.js:3858
+#: build/index.js:3861
 msgid "There are serious findings. Replacing takes a second click."
 msgstr ""
 
-#: build/index.js:3979
-#: build/index.js:4139
-#: build/index.js:5756
+#: build/index.js:3982
+#: build/index.js:4142
+#: build/index.js:6031
 msgid "Added"
 msgstr ""
 
-#: build/index.js:3980
-#: build/index.js:4135
-#: build/index.js:5762
+#: build/index.js:3983
+#: build/index.js:4138
+#: build/index.js:6037
 msgid "Removed"
 msgstr ""
 
-#: build/index.js:3981
+#: build/index.js:3984
 msgid "Renamed"
 msgstr ""
 
-#: build/index.js:3982
-#: build/index.js:7563
+#: build/index.js:3985
+#: build/index.js:8557
 msgid "Modified"
 msgstr ""
 
-#: build/index.js:3983
+#: build/index.js:3986
 msgid "Whitespace only"
 msgstr ""
 
-#: build/index.js:4095
+#: build/index.js:4098
 msgid "Functions"
 msgstr ""
 
-#: build/index.js:4095
+#: build/index.js:4098
 msgid "Classes"
 msgstr ""
 
-#: build/index.js:4095
+#: build/index.js:4098
 msgid "Public methods"
 msgstr ""
 
-#: build/index.js:4095
+#: build/index.js:4098
 msgid "Hooks it fires"
 msgstr ""
 
-#: build/index.js:4095
+#: build/index.js:4098
 msgid "REST routes"
 msgstr ""
 
-#: build/index.js:4095
+#: build/index.js:4098
 msgid "Shortcodes"
 msgstr ""
 
-#: build/index.js:4095
+#: build/index.js:4098
 msgid "Post types"
 msgstr ""
 
-#: build/index.js:4095
+#: build/index.js:4098
 msgid "Blocks"
 msgstr ""
 
-#: build/index.js:4095
+#: build/index.js:4098
 msgid "Scheduled events"
 msgstr ""
 
-#: build/index.js:4095
+#: build/index.js:4098
 msgid "Admin screens"
 msgstr ""
 
-#: build/index.js:4095
+#: build/index.js:4098
 msgid "Database tables"
 msgstr ""
 
-#: build/index.js:4095
+#: build/index.js:4098
 msgid "Options it saves"
 msgstr ""
 
-#: build/index.js:4095
+#: build/index.js:4098
 msgid "Capabilities it grants"
 msgstr ""
 
-#: build/index.js:4116
+#: build/index.js:4119
 msgid "No functions, classes, hooks or routes were added or removed."
 msgstr ""
 
-#: build/index.js:4117
+#: build/index.js:4120
 msgid "Code that calls into this plugin, such as a theme or another plugin, keeps working as far as names go."
 msgstr ""
 
 #. translators: %d: number of removed names
-#: build/index.js:4129
+#: build/index.js:4132
 #, js-format
 msgid "%d name is removed."
 msgid_plural "%d names are removed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/index.js:4130
+#: build/index.js:4133
 msgid "A theme, snippet or other plugin that uses one of them will fail or silently stop working after the replacement. Search your site’s code for them first."
 msgstr ""
 
-#: build/index.js:4146
+#: build/index.js:4149
 msgid "Bundled libraries (Composer)"
 msgstr ""
 
-#: build/index.js:4153
+#: build/index.js:4156
 msgid "Package"
 msgstr ""
 
-#: build/index.js:4173
+#: build/index.js:4176
 msgid "removed"
 msgstr ""
 
-#: build/index.js:4181
+#: build/index.js:4184
 msgid "Read from the PHP in files that changed. Names built at runtime (for example hooks with a variable name) are shown as written in the code."
 msgstr ""
 
-#: build/index.js:4181
+#: build/index.js:4184
 msgid "Some very large files were not read."
 msgstr ""
 
-#: build/index.js:4197
+#: build/index.js:4200
 msgid "Nothing"
 msgstr ""
 
 #. translators: %d: number of more items
-#: build/index.js:4215
-#: build/index.js:5742
+#: build/index.js:4218
+#: build/index.js:6001
+#: build/index.js:8032
 #, js-format
 msgid "and %d more"
 msgstr ""
 
-#: build/index.js:4237
+#: build/index.js:4240
 msgid "No changelog entries between these versions."
 msgstr ""
 
 #. translators: %s: file name
-#: build/index.js:4239
+#: build/index.js:4242
 #, js-format
 msgid "%s has a changelog, but no entry for a version after the installed one."
 msgstr ""
 
-#: build/index.js:4239
+#: build/index.js:4242
 msgid "The upload has no readme.txt or CHANGELOG.md to read it from."
 msgstr ""
 
 #. translators: 1: installed version, 2: uploaded version, 3: file name
-#: build/index.js:4247
+#: build/index.js:4250
 #, js-format
 msgid "Going back from %1$s to %2$s removes these changes (from the installed %3$s):"
 msgstr ""
 
 #. translators: 1: installed version, 2: uploaded version, 3: file name
-#: build/index.js:4248
+#: build/index.js:4251
 #, js-format
 msgid "Changes after %1$s, up to %2$s, from %3$s:"
 msgstr ""
 
-#: build/index.js:4255
+#: build/index.js:4258
 msgid "Upgrade notice:"
 msgstr ""
 
 #. translators: %d: number of older entries
-#: build/index.js:4281
+#: build/index.js:4284
 #, js-format
 msgid "%d older entries are not shown."
 msgstr ""
 
-#: build/index.js:4326
+#: build/index.js:4329
 msgid "The rest of the review still works. If this keeps happening, please report it with the message below."
 msgstr ""
 
 #. translators: %s: number of bytes
-#: build/index.js:4651
+#: build/index.js:4703
 #, js-format
 msgid "%s byte"
 msgid_plural "%s bytes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/index.js:4669
+#: build/index.js:4721
 msgid "same size"
 msgstr ""
 
-#: build/index.js:5008
+#: build/index.js:5060
 msgid "Moved without changes. The contents are identical."
 msgstr ""
 
-#: build/index.js:5011
+#: build/index.js:5063
 msgid "Binary file. Only the size and checksum are compared."
 msgstr ""
 
-#: build/index.js:5011
+#: build/index.js:5063
 msgid "This file is over 512 KB, so its contents are not shown. It was still compared and checked."
 msgstr ""
 
-#: build/index.js:5011
+#: build/index.js:5063
 msgid "Left out to keep the page light: the upload has more changed text than fits. It was still compared and checked."
 msgstr ""
 
-#: build/index.js:5014
+#: build/index.js:5066
 msgid "Only line endings or trailing spaces differ. Turn off “Ignore whitespace” to see them."
 msgstr ""
 
-#: build/index.js:5017
+#: build/index.js:5069
 msgid "The file is empty."
 msgstr ""
 
 #. translators: %s: number of lines
-#: build/index.js:5045
+#: build/index.js:5097
 #, js-format
 msgid "Show %s unchanged line"
 msgid_plural "Show %s unchanged lines"
@@ -948,463 +1385,622 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of lines
-#: build/index.js:5063
+#: build/index.js:5115
 #, js-format
 msgid "Show all %s lines"
 msgstr ""
 
-#: build/index.js:5251
+#: build/index.js:5303
 msgid "None"
 msgstr ""
 
-#: build/index.js:5388
+#. translators: %s: number of files
+#: build/index.js:5342
+#, js-format
+msgid "%s with code changes"
+msgstr ""
+
+#. translators: %s: number of files
+#: build/index.js:5345
+#, js-format
+msgid "%s style"
+msgid_plural "%s styles"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of files
+#: build/index.js:5348
+#, js-format
+msgid "%s image"
+msgid_plural "%s images"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of files
+#: build/index.js:5351
+#, js-format
+msgid "%s text or data"
+msgstr ""
+
+#. translators: %s: number of files
+#: build/index.js:5354
+#, js-format
+msgid "%s built or bundled"
+msgstr ""
+
+#. translators: %s: number of files
+#: build/index.js:5357
+#, js-format
+msgid "%s other"
+msgstr ""
+
+#: build/index.js:5513
 msgid "The upload is identical to the installed copy."
 msgstr ""
 
 #. translators: %s: number of files
-#: build/index.js:5390
+#: build/index.js:5515
 #, js-format
 msgid "All %s files have the same contents."
 msgstr ""
 
-#: build/index.js:5404
-#: build/index.js:5409
-msgid "Filter files"
-msgstr ""
+#. translators: %s: number of files
+#: build/index.js:5526
+#, js-format
+msgid "%s file changed:"
+msgid_plural "%s files changed:"
+msgstr[0] ""
+msgstr[1] ""
 
-#: build/index.js:5420
-msgid "Search contents"
-msgstr ""
-
-#: build/index.js:5424
-msgid "Show"
-msgstr ""
-
-#: build/index.js:5435
-msgid "Whitespace"
-msgstr ""
-
-#: build/index.js:5453
-msgid "Ignore whitespace"
-msgstr ""
-
-#: build/index.js:5457
-msgid "Layout"
-msgstr ""
-
-#: build/index.js:5458
-msgid "Split"
-msgstr ""
-
-#: build/index.js:5458
-msgid "Unified"
-msgstr ""
-
-#: build/index.js:5473
-msgid "Changed files"
-msgstr ""
-
-#: build/index.js:5477
-msgid "No files match."
+#: build/index.js:5528
+msgid "The files with code changes are the ones worth reading."
 msgstr ""
 
 #. translators: %s: number of files
-#: build/index.js:5497
+#: build/index.js:5539
+#, js-format
+msgid "Hide built files (%s)"
+msgstr ""
+
+#: build/index.js:5550
+#: build/index.js:5555
+msgid "Filter files"
+msgstr ""
+
+#: build/index.js:5566
+msgid "Search contents"
+msgstr ""
+
+#: build/index.js:5570
+msgid "Show"
+msgstr ""
+
+#: build/index.js:5581
+msgid "Whitespace"
+msgstr ""
+
+#: build/index.js:5599
+msgid "Ignore whitespace"
+msgstr ""
+
+#: build/index.js:5603
+msgid "Layout"
+msgstr ""
+
+#: build/index.js:5604
+msgid "Split"
+msgstr ""
+
+#: build/index.js:5604
+msgid "Unified"
+msgstr ""
+
+#: build/index.js:5619
+msgid "Changed files"
+msgstr ""
+
+#: build/index.js:5623
+msgid "No files match."
+msgstr ""
+
+#. translators: 1: files looked at, 2: files in the list
+#: build/index.js:5644
+#, js-format
+msgid "%1$s of %2$s viewed"
+msgstr ""
+
+#. translators: %s: number of files
+#: build/index.js:5656
 #, js-format
 msgid "%s file"
 msgid_plural "%s files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/index.js:5506
+#. translators: 1: position, 2: total
+#: build/index.js:5671
+#, js-format
+msgid "Next finding (%1$s of %2$s)"
+msgstr ""
+
+#. translators: %s: number of places
+#: build/index.js:5672
+#, js-format
+msgid "Go to findings (%s)"
+msgstr ""
+
+#: build/index.js:5683
+msgid "Viewed. Go to the next file."
+msgstr ""
+
+#: build/index.js:5686
 msgid "This file could not be shown."
 msgstr ""
 
-#: build/index.js:5517
+#: build/index.js:5697
 msgid "Pick a file to see its changes."
 msgstr ""
 
-#: build/index.js:5660
-#: build/index.js:6030
-#: build/index.js:7164
+#: build/index.js:5818
+msgid "Viewed"
+msgstr ""
+
+#: build/index.js:5845
+#: build/index.js:6305
+#: build/index.js:7514
+#: build/index.js:7665
 msgid "Serious"
 msgstr ""
 
-#: build/index.js:5661
-#: build/index.js:6032
-#: build/index.js:7176
-#: build/index.js:7556
+#: build/index.js:5846
+#: build/index.js:6307
+#: build/index.js:7526
+#: build/index.js:7666
+#: build/index.js:8550
 msgid "Check"
 msgstr ""
 
-#: build/index.js:5662
-#: build/index.js:6032
-#: build/index.js:7188
+#: build/index.js:5847
+#: build/index.js:6307
+#: build/index.js:7538
+#: build/index.js:7667
 msgid "Note"
 msgstr ""
 
-#: build/index.js:5680
-#: build/index.js:6056
-#: build/index.js:6117
+#: build/index.js:5868
+#: build/index.js:6331
+#: build/index.js:6392
 msgid "Nothing unusual found."
 msgstr ""
 
-#: build/index.js:5681
+#: build/index.js:5869
 msgid "The header (name, author, version, update source, requirements, main file), file names and locations, and the changed code (eval, shell commands, decoding, request input, new web addresses, user and login changes) were checked. A clean review is not a guarantee: only install code from sources you trust."
 msgstr ""
 
-#: build/index.js:5691
+#: build/index.js:5880
 msgid "Theme header"
 msgstr ""
 
-#: build/index.js:5691
+#: build/index.js:5880
 msgid "Plugin header"
 msgstr ""
 
-#: build/index.js:5695
+#: build/index.js:5884
 msgid "One of the packages has more than 20,000 files; the rest were not compared."
 msgstr ""
 
 #. translators: %s: number of files
-#: build/index.js:5696
+#: build/index.js:5885
 #, js-format
 msgid "The contents of %s file were left out of the viewer to keep the page light. It is still listed and was still checked."
 msgid_plural "The contents of %s files were left out of the viewer to keep the page light. They are still listed and were still checked."
 msgstr[0] ""
 msgstr[1] ""
 
+#: build/index.js:5900
+msgid "This looked like a normal update"
+msgstr ""
+
+#: build/index.js:5901
+msgid "Nothing unusual in the header, the file names or the new code. The Changelog tab says what the author changed. A clean review is not a guarantee: only install code from sources you trust."
+msgstr ""
+
+#: build/index.js:5905
+msgid "This update deserved a developer’s eye"
+msgstr ""
+
+#. translators: %s: number of findings
+#: build/index.js:5907
+#, js-format
+msgid "%s finding is of the kind that shows up in hacked or hijacked plugins. That does not mean this update is bad, and many plugins have good reasons. But someone who reads code should look at it before it runs on your site."
+msgid_plural "%s findings are of the kind that shows up in hacked or hijacked plugins. That does not mean this update is bad, and many plugins have good reasons. But someone who reads code should look at them before they run on your site."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:5911
+msgid "This update was worth a look"
+msgstr ""
+
+#. translators: %s: number of findings
+#: build/index.js:5913
+#, js-format
+msgid "Nothing here is alarming, but %s thing is unusual enough to read. It says when it is normal and what to do."
+msgid_plural "Nothing here is alarming, but %s things are unusual enough to read. Each one says when it is normal and what to do."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:5928
+msgid "Not sure what to make of it?"
+msgstr ""
+
+#: build/index.js:5932
+msgid "Ask the plugin’s author in its support forum"
+msgstr ""
+
+#: build/index.js:5933
+msgid "Export › Markdown gives you the findings to paste."
+msgstr ""
+
+#: build/index.js:5977
+#: build/index.js:8017
+msgid "What to do:"
+msgstr ""
+
 #. translators: %d: number of places
-#: build/index.js:5737
+#: build/index.js:5996
 #, js-format
 msgid "%d places"
 msgstr ""
 
-#: build/index.js:5769
+#: build/index.js:6007
+msgid "You set this aside for this plugin, so it no longer counts as a warning."
+msgstr ""
+
+#: build/index.js:6013
+msgid "Flag it again"
+msgstr ""
+
+#: build/index.js:6013
+msgid "Don’t flag this again for this plugin"
+msgstr ""
+
+#: build/index.js:6017
+#: build/index.js:8129
+msgid "That didn’t save. Try again."
+msgstr ""
+
+#: build/index.js:6044
 msgid "Upgrade"
 msgstr ""
 
-#: build/index.js:5772
+#: build/index.js:6047
 msgid "Downgrade"
 msgstr ""
 
-#: build/index.js:5778
+#: build/index.js:6053
 msgid "Raised"
 msgstr ""
 
-#: build/index.js:5781
+#: build/index.js:6056
 msgid "Lowered"
 msgstr ""
 
-#: build/index.js:5786
-#: build/index.js:7405
+#: build/index.js:6061
+#: build/index.js:8396
 msgid "Changed"
 msgstr ""
 
 #. translators: 1: changed fields, 2: all fields
-#: build/index.js:5810
+#: build/index.js:6085
 #, js-format
 msgid "%1$d of %2$d field changed"
 msgid_plural "%1$d of %2$d fields changed"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/index.js:5810
+#: build/index.js:6085
 msgid "Nothing in the header changed"
 msgstr ""
 
-#: build/index.js:5820
+#: build/index.js:6095
 msgid "Field"
 msgstr ""
 
-#: build/index.js:5830
+#: build/index.js:6105
 msgid "becomes"
 msgstr ""
 
-#: build/index.js:5840
+#: build/index.js:6115
 msgid "Change"
 msgstr ""
 
-#: build/index.js:5891
+#: build/index.js:6166
 msgid "Hide unchanged fields"
 msgstr ""
 
 #. translators: %d: number of fields
-#: build/index.js:5892
+#: build/index.js:6167
 #, js-format
 msgid "Show %d unchanged field"
 msgid_plural "Show %d unchanged fields"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/index.js:5907
+#: build/index.js:6182
 msgid "Same"
 msgstr ""
 
 #. translators: 1: new side, 2: old side, 3: added files, 4: modified files, 5: removed files, 6: renamed files, 7: unchanged files
-#: build/index.js:6041
+#: build/index.js:6316
 #, js-format
 msgid "%1$s compared with %2$s: %3$d added, %4$d modified, %5$d removed, %6$d renamed, %7$d unchanged."
 msgstr ""
 
-#: build/index.js:6054
-#: build/index.js:6144
-#: build/index.js:7040
-#: build/index.js:7150
+#: build/index.js:6329
+#: build/index.js:6419
+#: build/index.js:7394
+#: build/index.js:7500
+#: build/index.js:7992
 msgid "Findings"
 msgstr ""
 
-#: build/index.js:6070
-#: build/index.js:6118
+#: build/index.js:6345
+#: build/index.js:6393
 msgid "Headers"
 msgstr ""
 
-#: build/index.js:6077
-#: build/index.js:6147
-#: build/index.js:6752
-#: build/index.js:7135
+#: build/index.js:6352
+#: build/index.js:6422
+#: build/index.js:7098
+#: build/index.js:7485
 msgid "Files"
 msgstr ""
 
 #. translators: %d: number of files
-#: build/index.js:6083
+#: build/index.js:6358
 #, js-format
 msgid "…and %d more"
 msgstr ""
 
-#: build/index.js:6088
-#: build/index.js:6149
+#: build/index.js:6363
+#: build/index.js:6424
 msgid "Diff"
 msgstr ""
 
 #. translators: 1: Patchmark version, 2: date
-#: build/index.js:6151
+#: build/index.js:6426
 #, js-format
 msgid "Made with Patchmark %1$s on %2$s."
 msgstr ""
 
-#: build/index.js:6245
+#: build/index.js:6521
 msgid "Take a tour of this screen"
 msgstr ""
 
-#: build/index.js:6248
-#: build/index.js:7237
+#: build/index.js:6524
+#: build/index.js:7615
 msgid "Tour"
 msgstr ""
 
-#: build/index.js:6253
-#: build/index.js:7046
+#: build/index.js:6529
+#: build/index.js:7400
 msgid "How Patchmark works"
 msgstr ""
 
-#: build/index.js:6273
+#: build/index.js:6559
 msgid "Switch to the light theme"
 msgstr ""
 
-#: build/index.js:6273
+#: build/index.js:6559
 msgid "Switch to the dark theme"
 msgstr ""
 
-#: build/index.js:6276
+#: build/index.js:6562
 msgid "Dark theme"
 msgstr ""
 
-#: build/index.js:6309
+#: build/index.js:6595
 msgid "Report (HTML)"
 msgstr ""
 
-#: build/index.js:6310
+#: build/index.js:6596
 msgid "Opens in any browser; print it to PDF"
 msgstr ""
 
-#: build/index.js:6314
+#: build/index.js:6600
 msgid "Report (Markdown)"
 msgstr ""
 
-#: build/index.js:6315
+#: build/index.js:6601
 msgid "For tickets, pull requests and chat"
 msgstr ""
 
-#: build/index.js:6319
+#: build/index.js:6605
 msgid "Patch"
 msgstr ""
 
-#: build/index.js:6320
+#: build/index.js:6606
 msgid "Applies with git apply"
 msgstr ""
 
-#: build/index.js:6332
-#: build/index.js:7233
+#: build/index.js:6618
+#: build/index.js:7611
 msgid "Export"
 msgstr ""
 
-#: build/index.js:6441
+#: build/index.js:6727
 msgid "Your choice lives up here"
 msgstr ""
 
-#: build/index.js:6442
+#: build/index.js:6728
 msgid "On a real upload this bar has Replace and Cancel; on an update review it has Update. When there are serious findings, replacing or updating takes a second click, so it can’t happen by accident. This sample is read-only."
 msgstr ""
 
-#: build/index.js:6442
+#: build/index.js:6728
 msgid "Replace or Update is on the right, next to Cancel. When there are serious findings, it takes a second click, so it can’t happen by accident."
 msgstr ""
 
-#: build/index.js:6445
+#: build/index.js:6731
 msgid "The summary"
 msgstr ""
 
-#: build/index.js:6446
+#: build/index.js:6732
 msgid "Name, the version you have and the one you’d get, whether it’s an upgrade or a downgrade, and the verdict. On the right: how many files changed, the breakdown (+ added, ~ modified, − removed, ↷ moved) and how the size changes."
 msgstr ""
 
-#: build/index.js:6450
+#: build/index.js:6736
 msgid "Findings, most serious first"
 msgstr ""
 
-#: build/index.js:6451
+#: build/index.js:6737
 msgid "Red is serious, yellow is worth checking, blue is a note. Each finding says why it matters and names the files and lines; click one to jump straight to that line in the diff."
 msgstr ""
 
-#: build/index.js:6455
+#: build/index.js:6741
 msgid "Header changes"
 msgstr ""
 
-#: build/index.js:6456
+#: build/index.js:6742
 msgid "The plugin’s own header: changed fields first, old value → new value, each tagged Upgrade, Raised, Added, Changed and so on. A new author or a new Update URI is easy to miss otherwise. Unchanged fields are folded below."
 msgstr ""
 
-#: build/index.js:6460
+#: build/index.js:6746
 msgid "Every changed file"
 msgstr ""
 
-#: build/index.js:6461
+#: build/index.js:6747
 msgid "A added, M modified, D deleted, R moved or renamed, W whitespace only, with the lines added and removed. Use j and k to go to the next and previous file."
 msgstr ""
 
-#: build/index.js:6465
+#: build/index.js:6751
 msgid "Filter and search"
 msgstr ""
 
-#: build/index.js:6466
+#: build/index.js:6752
 msgid "The colored tags show one kind of change at a time. Search matches file names, or the code itself with “Search contents”. Ignore whitespace hides indentation-only changes; Split and Unified switch the layout."
 msgstr ""
 
-#: build/index.js:6470
+#: build/index.js:6756
 msgid "The diff"
 msgstr ""
 
-#: build/index.js:6471
+#: build/index.js:6757
 msgid "Old on the left, new on the right, with syntax highlighting and the changed words marked inside each line. Long unchanged stretches are folded; click “Show unchanged lines” to open them."
 msgstr ""
 
-#: build/index.js:6475
+#: build/index.js:6761
 msgid "Only the changelog that matters"
 msgstr ""
 
-#: build/index.js:6476
+#: build/index.js:6762
 msgid "The entries between your version and the new one, read from readme.txt or CHANGELOG.md, with the upgrade notice on top."
 msgstr ""
 
-#: build/index.js:6480
+#: build/index.js:6766
 msgid "What other code relies on"
 msgstr ""
 
-#: build/index.js:6481
+#: build/index.js:6767
 msgid "Functions, methods, hooks, shortcodes, REST routes, blocks and more that were added or removed. Removed names are what break themes, snippets and add-ons. Bundled libraries are compared at the bottom."
 msgstr ""
 
-#: build/index.js:6484
+#: build/index.js:6770
 msgid "Keep a copy"
 msgstr ""
 
-#: build/index.js:6485
+#: build/index.js:6771
 msgid "Export saves the review as an HTML report (print it to PDF), as Markdown for a ticket or pull request, or as a patch that applies with git apply."
 msgstr ""
 
-#: build/index.js:6488
+#: build/index.js:6774
 msgid "Light or dark"
 msgstr ""
 
-#: build/index.js:6489
+#: build/index.js:6775
 msgid "Your choice is saved for your user and used on every Patchmark screen."
 msgstr ""
 
-#: build/index.js:6491
+#: build/index.js:6777
 msgid "Where you’ll see Patchmark"
 msgstr ""
 
-#: build/index.js:6492
+#: build/index.js:6778
 msgid "When you upload a zip for a plugin or theme you already have. Behind “Review the changes first” next to plugin updates. Under Tools › Patchmark, which checks your plugins against WordPress.org. And in WP-CLI as wp patchmark. The guide explains each one."
 msgstr ""
 
 #. translators: 1: step number, 2: number of steps
-#: build/index.js:6659
+#: build/index.js:6945
 #, js-format
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: build/index.js:6679
+#: build/index.js:6965
 msgid "Close"
 msgstr ""
 
-#: build/index.js:6679
+#: build/index.js:6965
 msgid "Skip tour"
 msgstr ""
 
-#: build/index.js:6686
+#: build/index.js:6972
 msgid "Back"
 msgstr ""
 
-#: build/index.js:6690
+#: build/index.js:6976
 msgid "Open the guide"
 msgstr ""
 
-#: build/index.js:6695
+#: build/index.js:6981
 msgid "Done"
 msgstr ""
 
-#: build/index.js:6695
+#: build/index.js:6981
 msgid "Next"
 msgstr ""
 
-#: build/index.js:6747
-#: build/index.js:6929
-#: build/index.js:7131
+#: build/index.js:7093
+#: build/index.js:7277
+#: build/index.js:7481
 msgid "Review"
 msgstr ""
 
-#: build/index.js:6757
-#: build/index.js:7139
+#: build/index.js:7103
+#: build/index.js:7489
+#: build/index.js:8040
 msgid "Changelog"
 msgstr ""
 
-#: build/index.js:6762
-#: build/index.js:7143
+#: build/index.js:7108
+#: build/index.js:7493
 msgid "API changes"
 msgstr ""
 
-#: build/index.js:6792
+#: build/index.js:7138
 msgid "A sample review of a made-up plugin. Nothing is installed or changed."
 msgstr ""
 
-#: build/index.js:6794
+#: build/index.js:7140
 msgid "What the update from WordPress.org changes, before you install it"
 msgstr ""
 
-#: build/index.js:6796
+#: build/index.js:7142
+msgid "What this update changed: both versions, downloaded again from WordPress.org"
+msgstr ""
+
+#: build/index.js:7144
 msgid "Your installed copy, compared with WordPress.org’s original of the same version"
 msgstr ""
 
-#: build/index.js:6799
+#: build/index.js:7147
 msgid "Reviewing"
 msgstr ""
 
-#: build/index.js:6804
+#: build/index.js:7152
 msgid "What the upload changes, before it replaces the installed copy"
 msgstr ""
 
 #. translators: %d: number of serious findings
-#: build/index.js:6813
+#: build/index.js:7161
 #, js-format
 msgid "%d serious finding"
 msgid_plural "%d serious findings"
@@ -1412,330 +2008,590 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of findings to check
-#: build/index.js:6821
+#: build/index.js:7169
 #, js-format
 msgid "%d thing to check"
 msgid_plural "%d things to check"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/index.js:6828
+#: build/index.js:7176
 msgid "Matches WordPress.org’s copy"
 msgstr ""
 
-#: build/index.js:6828
+#: build/index.js:7176
 msgid "Nothing unusual found"
 msgstr ""
 
-#: build/index.js:6853
+#: build/index.js:7201
 msgid "WordPress won’t replace the theme:"
 msgstr ""
 
-#: build/index.js:6853
+#: build/index.js:7201
 msgid "WordPress won’t replace the plugin:"
 msgstr ""
 
-#: build/index.js:6880
+#: build/index.js:7228
 msgid "upgrade"
 msgstr ""
 
-#: build/index.js:6880
+#: build/index.js:7228
 msgid "downgrade"
 msgstr ""
 
-#: build/index.js:6880
+#: build/index.js:7228
 msgid "same version"
 msgstr ""
 
-#: build/index.js:6888
+#: build/index.js:7236
 msgid "Files changed"
 msgstr ""
 
 #. translators: %s: number of unchanged files
-#: build/index.js:6893
+#: build/index.js:7241
 #, js-format
 msgid "of %s"
 msgstr ""
 
-#: build/index.js:6898
+#: build/index.js:7246
 msgid "Breakdown"
 msgstr ""
 
-#: build/index.js:6917
+#: build/index.js:7265
 msgid "Size"
 msgstr ""
 
-#: build/index.js:6964
+#: build/index.js:7313
 msgid "This tab could not be shown."
 msgstr ""
 
 #. translators: 1: milliseconds, 2: plugin or theme folder
-#: build/index.js:6978
+#: build/index.js:7332
 #, js-format
-msgid "Compared in %1$s ms. Folder: %2$s. Nothing is stored; leaving this page discards the review."
+msgid "Compared in %1$s ms. Folder: %2$s. This review is not stored; leaving the page discards it."
 msgstr ""
 
-#: build/index.js:7040
-#: build/index.js:7098
+#: build/index.js:7394
+#: build/index.js:7448
 msgid "Where it appears"
 msgstr ""
 
-#: build/index.js:7040
-#: build/index.js:7125
+#: build/index.js:7394
+#: build/index.js:7475
 msgid "Reading a review"
 msgstr ""
 
-#: build/index.js:7040
-#: build/index.js:7195
+#: build/index.js:7394
+#: build/index.js:7545
 msgid "Files and diffs"
 msgstr ""
 
-#: build/index.js:7040
-#: build/index.js:7221
+#: build/index.js:7394
+#: build/index.js:7571
 msgid "Changelog and API changes"
 msgstr ""
 
-#: build/index.js:7040
-#: build/index.js:7229
+#: build/index.js:7394
+#: build/index.js:7579
+msgid "The verdict, in plain words"
+msgstr ""
+
+#: build/index.js:7394
+#: build/index.js:7589
+msgid "Flags before you update"
+msgstr ""
+
+#: build/index.js:7394
+#: build/index.js:7607
 msgid "Export, theme and buttons"
 msgstr ""
 
-#: build/index.js:7040
-#: build/index.js:7118
-#: build/index.js:7252
+#: build/index.js:7394
+#: build/index.js:7468
+#: build/index.js:7630
+#: build/index.js:7661
 msgid "WP-CLI"
 msgstr ""
 
-#: build/index.js:7040
-#: build/index.js:7261
+#: build/index.js:7394
+#: build/index.js:7639
 msgid "What is sent where"
 msgstr ""
 
-#: build/index.js:7041
+#: build/index.js:7395
 msgid "New in this version."
 msgstr ""
 
-#: build/index.js:7041
+#: build/index.js:7395
 msgid "Changed."
 msgstr ""
 
-#: build/index.js:7041
+#: build/index.js:7395
 msgid "Gone from this version."
 msgstr ""
 
-#: build/index.js:7041
+#: build/index.js:7395
 msgid "Moved or renamed: the same contents under a new path."
 msgstr ""
 
-#: build/index.js:7041
+#: build/index.js:7395
 msgid "Only line endings or trailing spaces changed."
 msgstr ""
 
-#: build/index.js:7056
-#: build/index.js:7359
-msgid "See a sample review"
-msgstr ""
-
-#: build/index.js:7060
-#: build/index.js:7091
+#: build/index.js:7410
+#: build/index.js:7441
 msgid "Take the tour"
 msgstr ""
 
-#: build/index.js:7067
-#: build/index.js:7069
+#: build/index.js:7417
+#: build/index.js:7419
 msgid "On this page"
 msgstr ""
 
-#: build/index.js:7083
+#: build/index.js:7433
 msgid "See what changes before it replaces what you have"
 msgstr ""
 
-#: build/index.js:7085
+#: build/index.js:7435
 msgid "Patchmark compares the copy of a plugin or theme you have installed with the one that would replace it: every file, line by line, with the changes worth a second look listed first. Nothing is installed or changed until you choose to."
 msgstr ""
 
-#: build/index.js:7093
+#: build/index.js:7443
 msgid "Two minutes, on a sample review of a made-up plugin."
 msgstr ""
 
-#: build/index.js:7103
+#: build/index.js:7453
 msgid "Uploading a zip"
 msgstr ""
 
-#: build/index.js:7104
+#: build/index.js:7454
 msgid "Plugins › Add New › Upload Plugin, and Appearance › Themes › Add New › Upload Theme"
 msgstr ""
 
-#: build/index.js:7105
+#: build/index.js:7455
 msgid "Upload a zip of a plugin or theme you already have. WordPress normally shows a small table and a Replace button; Patchmark takes over that screen with a full review. Replace and Cancel move to its top bar."
 msgstr ""
 
-#: build/index.js:7108
+#: build/index.js:7458
 msgid "Before an update"
 msgstr ""
 
-#: build/index.js:7109
+#: build/index.js:7459
 msgid "Plugins, in the yellow update row"
 msgstr ""
 
-#: build/index.js:7110
+#: build/index.js:7460
 msgid "“Review the changes first” downloads the update WordPress found, compares it with your copy and shows the review, with Update in the top bar. Nothing is installed until you click it."
 msgstr ""
 
-#: build/index.js:7113
+#: build/index.js:7463
 msgid "Integrity check"
 msgstr ""
 
-#: build/index.js:7114
+#: build/index.js:7464
 msgid "Tools › Patchmark"
 msgstr ""
 
-#: build/index.js:7115
+#: build/index.js:7465
 msgid "Checks installed plugins against the checksums WordPress.org publishes for every version, and lists files that were modified, added or deleted after installation. “See what changed” opens a review of your copy against WordPress.org’s original."
 msgstr ""
 
-#: build/index.js:7119
+#: build/index.js:7469
 msgid "wp patchmark diff | update | check"
 msgstr ""
 
-#: build/index.js:7120
+#: build/index.js:7470
 msgid "The same review in a terminal or a deploy script, as a table, JSON or Markdown. It exits with an error when there are serious findings."
 msgstr ""
 
-#: build/index.js:7127
+#: build/index.js:7477
 msgid "At the top: the name, the installed and the new version (with upgrade or downgrade), the verdict, how many files changed, the breakdown and the change in size. Below it are four tabs:"
 msgstr ""
 
-#: build/index.js:7133
+#: build/index.js:7483
 msgid "The findings, most serious first, and the header fields: what changed comes first, as old → new with a tag (Upgrade or Downgrade, Raised or Lowered, Added, Removed, Changed). Unchanged fields are folded away."
 msgstr ""
 
-#: build/index.js:7137
+#: build/index.js:7487
 msgid "Every changed file in a tree, with the diff next to it."
 msgstr ""
 
-#: build/index.js:7141
+#: build/index.js:7491
 msgid "The entries between the two versions, and the upgrade notice."
 msgstr ""
 
-#: build/index.js:7145
+#: build/index.js:7495
 msgid "Names other code may rely on that were added or removed."
 msgstr ""
 
-#: build/index.js:7152
+#: build/index.js:7502
 msgid "Findings point at what deserves a human look. They are not a verdict on the plugin: a new outgoing request can be a license check or a leak, and only reading the code tells which. Each finding names files and lines; click one to open the diff at that line."
 msgstr ""
 
-#: build/index.js:7165
+#: build/index.js:7515
 msgid "Code that runs other code, hides what it does, opens a shell, moves updates away from WordPress.org, or can’t run on this site. Replacing takes a second click."
 msgstr ""
 
-#: build/index.js:7177
+#: build/index.js:7527
 msgid "A new author, new users or capabilities, data sent from visitors’ browsers, removed functions other code may call, or a downgrade."
 msgstr ""
 
-#: build/index.js:7189
+#: build/index.js:7539
 msgid "Worth knowing: new outgoing requests, scheduled tasks, database tables, admin screens and changed requirements."
 msgstr ""
 
-#: build/index.js:7208
+#: build/index.js:7558
 msgid "The colored tags above the tree show one kind of change at a time; click again to show all."
 msgstr ""
 
-#: build/index.js:7210
+#: build/index.js:7560
 msgid "Filter files searches names. Tick “Search contents” to search the code itself."
 msgstr ""
 
-#: build/index.js:7212
+#: build/index.js:7562
 msgid "Ignore whitespace hides changes that are only indentation or spacing. Split shows old and new side by side; Unified shows them in one column."
 msgstr ""
 
-#: build/index.js:7214
+#: build/index.js:7564
 msgid "Unchanged stretches are folded. Click “Show unchanged lines” to open them."
 msgstr ""
 
-#: build/index.js:7216
+#: build/index.js:7566
 msgid "Press j and k to go to the next and previous file."
 msgstr ""
 
-#: build/index.js:7223
+#: build/index.js:7573
 msgid "The changelog is read from readme.txt, CHANGELOG.md or changelog.txt in the new version, and only the entries newer than your version are shown."
 msgstr ""
 
-#: build/index.js:7225
+#: build/index.js:7575
 msgid "API changes lists functions, classes, public methods, hooks, REST routes, shortcodes, post types, blocks, scheduled events, admin screens, database tables, options and capabilities. Removed names are the ones that break themes, code snippets and add-ons built on the plugin. Bundled Composer libraries are compared too."
 msgstr ""
 
-#: build/index.js:7235
+#: build/index.js:7581
+msgid "You don’t have to read code to use Patchmark. Every review opens with one of three verdicts: “Looks like a normal update”, “Worth a look before updating”, or “Ask a developer before updating”, with a sentence on why."
+msgstr ""
+
+#: build/index.js:7583
+msgid "Each finding then says what to do: when that kind of code is normal, when it isn’t, and who to ask. For plugins from WordPress.org there is a link to the plugin’s support forum; Export › Markdown gives you the findings to paste there."
+msgstr ""
+
+#: build/index.js:7585
+msgid "On the Files tab, a line in words says what kind of files changed, built and bundled files are folded away, “Viewed” marks a file as read and moves to the next one, and “Next finding” steps through the places the findings point at."
+msgstr ""
+
+#: build/index.js:7591
+msgid "When WordPress finds a plugin update, Patchmark checks it in the background: it downloads the new version from WordPress.org and compares it with your installed copy. The update notice on the Plugins screen then says what was found, Dashboard › Updates lists the updates that deserve a look, and the site’s admin address gets an email when an update has serious findings."
+msgstr ""
+
+#: build/index.js:7593
+msgid "It only warns: no update is held back, and automatic updates install as usual. Plugins with their own update server are not downloaded ahead of time. The checkbox under Settings turns the check off."
+msgstr ""
+
+#: build/index.js:7595
+msgid "Some plugins have a good reason for code that looks alarming, and would be flagged at every release. “Don’t flag this again for this plugin” on a finding turns it into a note for that plugin; “Flag it again” undoes it. Header changes, such as a new update source or a different author, are always flagged."
+msgstr ""
+
+#: build/index.js:7601
+msgid "Most updates are never reviewed first: they install automatically, in bulk, or with one click. So every plugin and theme update is compared with the copy it replaces in the moment WordPress installs it, and what was found is kept under Tools › Patchmark › Update log: the findings, the changelog and the list of changed files."
+msgstr ""
+
+#: build/index.js:7603
+msgid "When an update has serious findings, the site’s admin address gets a short email with a link to the record. Under Settings you choose between an email right away, one summary a week, or none. For plugins from WordPress.org, “See the full diff” downloads both versions again and opens the complete review."
+msgstr ""
+
+#: build/index.js:7613
 msgid "An HTML report that opens in any browser and prints to PDF, Markdown for a ticket or pull request, or a patch for git apply. Built in your browser."
 msgstr ""
 
-#: build/index.js:7239
+#: build/index.js:7617
 msgid "The question mark walks through the review you’re looking at."
 msgstr ""
 
-#: build/index.js:7241
+#: build/index.js:7619
+#: build/index.js:7930
 msgid "Theme"
 msgstr ""
 
-#: build/index.js:7243
+#: build/index.js:7621
 msgid "The moon and sun switch between light and dark. It is remembered for your user."
 msgstr ""
 
-#: build/index.js:7245
+#: build/index.js:7623
 msgid "Replace, Update, Cancel"
 msgstr ""
 
-#: build/index.js:7247
+#: build/index.js:7625
 msgid "WordPress’s own buttons, moved to the top bar. With serious findings, the first click arms the button and the second one goes ahead."
 msgstr ""
 
-#: build/index.js:7256
+#: build/index.js:7634
 msgid "Compare the installed copy with a zip"
 msgstr ""
 
-#: build/index.js:7256
+#: build/index.js:7634
 msgid "Two folders or zips, as Markdown"
 msgstr ""
 
-#: build/index.js:7256
+#: build/index.js:7634
 msgid "The update WordPress found; fail on warnings too"
 msgstr ""
 
-#: build/index.js:7256
+#: build/index.js:7634
 msgid "Every plugin against WordPress.org, with diffs"
 msgstr ""
 
-#: build/index.js:7263
-msgid "Uploaded zips are compared on your server and never leave it. Patchmark contacts downloads.wordpress.org only when you ask: to download an update you want to review, the checksums for an integrity check, or WordPress.org’s copy for “See what changed”. Reviews are not stored; the only thing saved is your light or dark choice."
+#: build/index.js:7641
+msgid "Uploaded zips are compared on your server and never leave it. Patchmark downloads plugin updates from downloads.wordpress.org in the background to check them before they are installed, which one checkbox turns off. Everything else happens only when you ask: downloading an update you want to review, the checksums for an integrity check, or WordPress.org’s copy for “See what changed”. Full reviews are not stored. What is saved in your site’s database is the update log (findings and file names for each update, never file contents) and your light or dark choice; both are removed when you delete Patchmark."
 msgstr ""
 
-#: build/index.js:7280
+#: build/index.js:7659
+#: build/index.js:7802
+msgid "Automatic"
+msgstr ""
+
+#: build/index.js:7660
+msgid "By hand"
+msgstr ""
+
+#: build/index.js:7662
+msgid "Uploaded zip"
+msgstr ""
+
+#: build/index.js:7670
+msgid "That didn’t work. Reload the page and try again."
+msgstr ""
+
+#: build/index.js:7771
+msgid "Every update, compared as it was installed"
+msgstr ""
+
+#: build/index.js:7782
+msgid "Most updates install automatically or with one click, with nobody reading them first. So Patchmark compares every plugin and theme update with the copy it replaces, in the moment it is installed, and keeps what it found here: the findings, the changelog and the list of changed files."
+msgstr ""
+
+#: build/index.js:7789
+msgid "Updates"
+msgstr ""
+
+#: build/index.js:7795
+msgid "With serious findings"
+msgstr ""
+
+#: build/index.js:7824
+msgid "No updates recorded yet."
+msgstr ""
+
+#: build/index.js:7827
+msgid "There is nothing to set up. The next time a plugin or theme is updated, automatically or by you, it shows up here."
+msgstr ""
+
+#: build/index.js:7835
+msgid "Updated"
+msgstr ""
+
+#: build/index.js:7838
+msgid "Plugin or theme"
+msgstr ""
+
+#: build/index.js:7841
+msgid "How"
+msgstr ""
+
+#: build/index.js:7844
+msgid "Found"
+msgstr ""
+
+#: build/index.js:7849
+#: build/index.js:8425
+msgid "Actions"
+msgstr ""
+
+#. translators: %d: number of updates not shown yet
+#: build/index.js:7870
+#, js-format
+msgid "Show older updates (%d more)"
+msgstr ""
+
+#: build/index.js:7877
+msgid "Emails and the background check are under Settings."
+msgstr ""
+
+#: build/index.js:7883
+msgid "Click again to empty the log"
+msgstr ""
+
+#: build/index.js:7883
+msgid "Empty the log"
+msgstr ""
+
+#: build/index.js:7887
+msgid "The log is stored in this site’s database: the newest 500 updates, never the contents of files. It is removed when you delete Patchmark."
+msgstr ""
+
+#: build/index.js:7899
+msgid "Nothing unusual"
+msgstr ""
+
+#. translators: %s: number of files
+#: build/index.js:7948
+#, js-format
+msgid "%s file changed"
+msgid_plural "%s files changed"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:7957
+msgid "Hide details"
+msgstr ""
+
+#: build/index.js:7957
+msgid "Details"
+msgstr ""
+
+#: build/index.js:7995
+msgid "Nothing unusual in the header, the file names or the new code."
+msgstr ""
+
+#. translators: %s: number of files
+#: build/index.js:8058
+#, js-format
+msgid "Changed files (%s)"
+msgstr ""
+
+#: build/index.js:8061
+msgid "No file was changed."
+msgstr ""
+
+#. translators: %d: number of files
+#: build/index.js:8075
+#: build/index.js:8571
+#, js-format
+msgid "…and %d more."
+msgstr ""
+
+#: build/index.js:8078
+msgid "This plugin has more files than Patchmark compares, so the list is not complete."
+msgstr ""
+
+#: build/index.js:8086
+msgid "See the full diff"
+msgstr ""
+
+#: build/index.js:8089
+msgid "Downloads both versions from WordPress.org and compares them."
+msgstr ""
+
+#: build/index.js:8093
+msgid "The old files are gone, so a line-by-line diff is only available for plugins from WordPress.org, where both versions can be downloaded again."
+msgstr ""
+
+#: build/index.js:8132
+msgid "the site’s admin address"
+msgstr ""
+
+#: build/index.js:8133
+msgid "Right away"
+msgstr ""
+
+#. translators: %s: email address
+#: build/index.js:8134
+#, js-format
+msgid "One email to %s for each update with serious findings: when it becomes available, and again if it is installed."
+msgstr ""
+
+#: build/index.js:8134
+msgid "Once a week"
+msgstr ""
+
+#. translators: %s: email address
+#: build/index.js:8135
+#, js-format
+msgid "One summary to %s of the week’s updates: what was installed, what had findings, and what is waiting. Nothing is sent in a week without updates."
+msgstr ""
+
+#: build/index.js:8135
+msgid "Never"
+msgstr ""
+
+#: build/index.js:8135
+msgid "No emails. The flags and the update log still show everything."
+msgstr ""
+
+#: build/index.js:8151
+msgid "Patchmark works without setting anything up. These are the two things you can change. Changes are saved as you make them."
+msgstr ""
+
+#: build/index.js:8161
+msgid "Saved"
+msgstr ""
+
+#: build/index.js:8177
+msgid "Check updates before they are installed"
+msgstr ""
+
+#: build/index.js:8195
+msgid "Check plugin updates in the background and flag the ones with findings"
+msgstr ""
+
+#: build/index.js:8199
+msgid "When WordPress finds a plugin update, Patchmark downloads it from WordPress.org, compares it with your installed copy, and says what it found on the Plugins and Updates screens. Nothing is ever held back. Plugins with their own update server are not downloaded ahead of time."
+msgstr ""
+
+#: build/index.js:8206
+msgid "Email about serious findings"
+msgstr ""
+
+#: build/index.js:8240
+msgid "Findings you set aside for a plugin (“Don’t flag this again”) are changed in that plugin’s review, with “Flag it again”."
+msgstr ""
+
+#. translators: %d: number of findings
+#: build/index.js:8260
+#, js-format
+msgid "Patchmark found %d serious thing to read in this update."
+msgid_plural "Patchmark found %d serious things to read in this update."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of findings
+#: build/index.js:8264
+#, js-format
+msgid "Patchmark found %d thing to check in this update."
+msgid_plural "Patchmark found %d things to check in this update."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:8267
+msgid "Patchmark checked this update and found nothing unusual."
+msgstr ""
+
+#: build/index.js:8272
 msgid "The check failed."
 msgstr ""
 
-#: build/index.js:7352
+#: build/index.js:8344
 msgid "Installed plugins, checked against WordPress.org"
 msgstr ""
 
-#: build/index.js:7364
+#: build/index.js:8355
 msgid "Stop"
 msgstr ""
 
-#: build/index.js:7370
+#: build/index.js:8361
 msgid "Check all plugins"
 msgstr ""
 
-#: build/index.js:7380
+#: build/index.js:8371
 msgid "Plugin integrity"
 msgstr ""
 
-#: build/index.js:7383
+#: build/index.js:8374
 msgid "WordPress.org publishes a checksum for every file of every plugin version it hosts. A file that doesn’t match was changed after it was installed: by you, by another plugin, or by an attacker. Plugins from elsewhere can’t be checked this way; review their updates by uploading the zip."
 msgstr ""
 
 #. translators: %d: number of plugins
-#: build/index.js:7392
+#: build/index.js:8383
 #, js-format
 msgid "%d plugin was changed"
 msgid_plural "%d plugins were changed"
@@ -1743,47 +2599,43 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: checked, 2: total
-#: build/index.js:7393
+#: build/index.js:8384
 #, js-format
 msgid "%1$d of %2$d checked, nothing changed"
 msgstr ""
 
-#: build/index.js:7398
+#: build/index.js:8389
 msgid "Matches"
 msgstr ""
 
-#: build/index.js:7412
+#: build/index.js:8403
 msgid "Can’t check"
 msgstr ""
 
-#: build/index.js:7426
+#: build/index.js:8417
 msgid "Plugin"
 msgstr ""
 
-#: build/index.js:7429
+#: build/index.js:8420
 msgid "Result"
 msgstr ""
 
-#: build/index.js:7434
-msgid "Actions"
+#: build/index.js:8451
+msgid "Checksums are downloaded from downloads.wordpress.org when you run a check. The results are not stored."
 msgstr ""
 
-#: build/index.js:7460
-msgid "Checksums are downloaded from downloads.wordpress.org when you run a check. Nothing is stored."
-msgstr ""
-
-#: build/index.js:7481
+#: build/index.js:8472
 msgid "Checking…"
 msgstr ""
 
 #. translators: %s: number of files
-#: build/index.js:7496
+#: build/index.js:8487
 #, js-format
 msgid "All %s files match"
 msgstr ""
 
 #. translators: %d: number of files
-#: build/index.js:7500
+#: build/index.js:8491
 #, js-format
 msgid "%d modified"
 msgid_plural "%d modified"
@@ -1791,7 +2643,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of files
-#: build/index.js:7501
+#: build/index.js:8492
 #, js-format
 msgid "%d added"
 msgid_plural "%d added"
@@ -1799,79 +2651,79 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of files
-#: build/index.js:7502
+#: build/index.js:8493
 #, js-format
 msgid "%d missing"
 msgid_plural "%d missing"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/index.js:7510
+#: build/index.js:8501
 msgid "Changed:"
 msgstr ""
 
-#: build/index.js:7522
+#: build/index.js:8513
 msgid "Not checked yet"
 msgstr ""
 
-#: build/index.js:7536
+#: build/index.js:8527
 msgid "Active"
 msgstr ""
 
-#: build/index.js:7545
+#: build/index.js:8536
 msgid "See what changed"
 msgstr ""
 
 #. translators: %s: version
-#: build/index.js:7550
+#: build/index.js:8544
 #, js-format
 msgid "Review update to %s"
 msgstr ""
 
-#: build/index.js:7556
+#: build/index.js:8550
 msgid "Check again"
 msgstr ""
 
-#: build/index.js:7563
+#: build/index.js:8557
 msgid "Not in WordPress.org’s copy"
 msgstr ""
 
-#: build/index.js:7563
+#: build/index.js:8557
 msgid "Missing"
 msgstr ""
 
-#. translators: %d: number of files
-#: build/index.js:7577
-#, js-format
-msgid "…and %d more."
-msgstr ""
-
-#: build/index.js:7667
+#: build/index.js:8664
 msgid "The review could not be built."
 msgstr ""
 
 #. translators: %s: plugin name
-#: build/index.js:7677
+#: build/index.js:8676
 #, js-format
 msgid "Building a sample review of %s…"
 msgstr ""
 
 #. translators: %s: plugin name
-#: build/index.js:7678
+#: build/index.js:8679
 #, js-format
 msgid "Downloading the update to %s and comparing it…"
 msgstr ""
 
 #. translators: %s: plugin name
-#: build/index.js:7679
+#: build/index.js:8682
+#, js-format
+msgid "Downloading both versions of %s from WordPress.org and comparing them…"
+msgstr ""
+
+#. translators: %s: plugin name
+#: build/index.js:8685
 #, js-format
 msgid "Downloading WordPress.org’s copy of %s and comparing it…"
 msgstr ""
 
-#: build/index.js:7701
+#: build/index.js:8708
 msgid "No review this time"
 msgstr ""
 
-#: build/index.js:7791
+#: build/index.js:8809
 msgid "Patchmark could not be shown."
 msgstr ""

@@ -9,8 +9,19 @@
 const defaultConfig = require( '@wordpress/scripts/config/webpack.config' );
 
 const expandSass = ( use ) =>
-	use && typeof use === 'object' && String( use.loader ).includes( 'sass-loader' )
-		? { ...use, options: { ...use.options, sassOptions: { ...use.options?.sassOptions, style: 'expanded' } } }
+	use &&
+	typeof use === 'object' &&
+	String( use.loader ).includes( 'sass-loader' )
+		? {
+				...use,
+				options: {
+					...use.options,
+					sassOptions: {
+						...use.options?.sassOptions,
+						style: 'expanded',
+					},
+				},
+			}
 		: use;
 
 module.exports = {
@@ -27,7 +38,9 @@ module.exports = {
 	module: {
 		...defaultConfig.module,
 		rules: defaultConfig.module.rules.map( ( rule ) =>
-			Array.isArray( rule.use ) ? { ...rule, use: rule.use.map( expandSass ) } : rule
+			Array.isArray( rule.use )
+				? { ...rule, use: rule.use.map( expandSass ) }
+				: rule
 		),
 	},
 };

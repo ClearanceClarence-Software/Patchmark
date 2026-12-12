@@ -21,9 +21,11 @@ export default function Loader( { config }: { config: Config } ) {
 		apiFetch< Report >( {
 			path: '/patchmark/v1/review',
 			method: 'POST',
-			data: fetchArgs.plugin
-				? { plugin: fetchArgs.plugin, source: fetchArgs.source }
-				: { source: fetchArgs.source },
+			data: {
+				source: fetchArgs.source,
+				...( fetchArgs.plugin ? { plugin: fetchArgs.plugin } : {} ),
+				...( fetchArgs.entry ? { entry: fetchArgs.entry } : {} ),
+			},
 		} )
 			.then( setReport )
 			.catch( ( err ) =>
@@ -33,7 +35,7 @@ export default function Loader( { config }: { config: Config } ) {
 						: __( 'The review could not be built.', 'patchmark' )
 				)
 			);
-	}, [ fetchArgs.plugin, fetchArgs.source ] );
+	}, [ fetchArgs.plugin, fetchArgs.source, fetchArgs.entry ] );
 
 	if ( report ) {
 		return (
@@ -45,21 +47,38 @@ export default function Loader( { config }: { config: Config } ) {
 		);
 	}
 
-	const what =
-		fetchArgs.source === 'demo'
-			? /* translators: %s: plugin name */
-				__( 'Building a sample review of %s…', 'patchmark' )
-			: fetchArgs.source === 'update'
-				? /* translators: %s: plugin name */
-					__(
-						'Downloading the update to %s and comparing it…',
-						'patchmark'
-					)
-				: /* translators: %s: plugin name */
-					__(
-						'Downloading WordPress.org’s copy of %s and comparing it…',
-						'patchmark'
-					);
+	let what;
+	if ( fetchArgs.source === 'demo' ) {
+		what = sprintf(
+			/* translators: %s: plugin name */
+			__( 'Building a sample review of %s…', 'patchmark' ),
+			fetchArgs.name
+		);
+	} else if ( fetchArgs.source === 'update' ) {
+		what = sprintf(
+			/* translators: %s: plugin name */
+			__( 'Downloading the update to %s and comparing it…', 'patchmark' ),
+			fetchArgs.name
+		);
+	} else if ( fetchArgs.source === 'entry' ) {
+		what = sprintf(
+			/* translators: %s: plugin name */
+			__(
+				'Downloading both versions of %s from WordPress.org and comparing them…',
+				'patchmark'
+			),
+			fetchArgs.name
+		);
+	} else {
+		what = sprintf(
+			/* translators: %s: plugin name */
+			__(
+				'Downloading WordPress.org’s copy of %s and comparing it…',
+				'patchmark'
+			),
+			fetchArgs.name
+		);
+	}
 
 	return (
 		<div className={ `pmk${ theme === 'dark' ? ' is-dark' : '' }` }>
@@ -86,7 +105,7 @@ export default function Loader( { config }: { config: Config } ) {
 				) : (
 					<>
 						<span className="pmk-spinner" />
-						<p>{ sprintf( what, fetchArgs.name ) }</p>
+						<p>{ what }</p>
 					</>
 				) }
 			</div>

@@ -15,8 +15,8 @@ export function Dashicon( { name, label }: { name: string; label?: string } ) {
 }
 
 // The CC Software hex well, as in Routemark, holding a diff: a removed line, an added line
-// that ends in Routemark's marker, and an unchanged line. Always graphite inside, so it works
-// on light and dark backgrounds.
+// that ends in Routemark's marker, and an unchanged line. The ring is cut as six bevelled
+// faces. Always graphite inside, so it works on light and dark backgrounds.
 export function Mark( { size = 28 }: { size?: number } ) {
 	return (
 		<svg
@@ -27,40 +27,76 @@ export function Mark( { size = 28 }: { size?: number } ) {
 			aria-hidden="true"
 			focusable="false"
 		>
-			<path d="M24 2 43.05 13v22L24 46 4.95 35V13z" fill="#3b82f6" />
-			<path
-				d="M24 8.5 37.42 16.25v15.5L24 39.5 10.58 31.75v-15.5z"
+			<polygon
+				points="24.00,1.50 43.49,12.75 37.96,15.94 24.00,7.88"
+				fill="#5A97FB"
+				stroke="#5A97FB"
+				strokeWidth="0.2"
+			/>
+			<polygon
+				points="43.49,12.75 43.49,35.25 37.96,32.06 37.96,15.94"
+				fill="#2F74EE"
+				stroke="#2F74EE"
+				strokeWidth="0.2"
+			/>
+			<polygon
+				points="43.49,35.25 24.00,46.50 24.00,40.12 37.96,32.06"
+				fill="#1E55D6"
+				stroke="#1E55D6"
+				strokeWidth="0.2"
+			/>
+			<polygon
+				points="24.00,46.50 4.51,35.25 10.04,32.06 24.00,40.12"
+				fill="#2459D8"
+				stroke="#2459D8"
+				strokeWidth="0.2"
+			/>
+			<polygon
+				points="4.51,35.25 4.51,12.75 10.04,15.94 10.04,32.06"
+				fill="#4C8DF9"
+				stroke="#4C8DF9"
+				strokeWidth="0.2"
+			/>
+			<polygon
+				points="4.51,12.75 24.00,1.50 24.00,7.88 10.04,15.94"
+				fill="#8BBBFF"
+				stroke="#8BBBFF"
+				strokeWidth="0.2"
+			/>
+			<polygon
+				points="24.00,7.88 37.96,15.94 37.96,32.06 24.00,40.12 10.04,32.06 10.04,15.94"
+				fill="#07090c"
+			/>
+			<polygon
+				points="24.00,9.00 36.99,16.50 36.99,31.50 24.00,39.00 11.01,31.50 11.01,16.50"
 				fill="#16181b"
 			/>
-			{ /* The diff lines and dot, scaled down so the hexagon has room. */ }
-			<g transform="translate(23.4 24) scale(0.78) translate(-23.4 -24)">
-				<rect
-					x="14.5"
-					y="16.6"
-					width="13"
-					height="3.2"
-					rx="1.6"
-					fill="#f87171"
-				/>
-				<rect
-					x="14.5"
-					y="22.4"
-					width="13.5"
-					height="3.2"
-					rx="1.6"
-					fill="#4ade80"
-				/>
-				<circle cx="32.2" cy="24" r="3.6" fill="#ffffff" />
-				<circle cx="32.2" cy="24" r="1.5" fill="#1e40af" />
-				<rect
-					x="14.5"
-					y="28.2"
-					width="9"
-					height="3.2"
-					rx="1.6"
-					fill="#93c5fd"
-				/>
-			</g>
+			<rect
+				x="13.69"
+				y="17.25"
+				width="12.00"
+				height="3"
+				rx="1.5"
+				fill="#f87171"
+			/>
+			<rect
+				x="13.69"
+				y="22.50"
+				width="13.88"
+				height="3"
+				rx="1.5"
+				fill="#4ade80"
+			/>
+			<rect
+				x="13.69"
+				y="27.75"
+				width="7.50"
+				height="3"
+				rx="1.5"
+				fill="#93c5fd"
+			/>
+			<circle cx="31.69" cy="24" r="3.2" fill="#ffffff" />
+			<circle cx="31.69" cy="24" r="1.45" fill="#1e40af" />
 		</svg>
 	);
 }

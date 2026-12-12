@@ -16,7 +16,10 @@ function apply( oldText: string, lines: string[] ): string {
 		const line = lines[ i ];
 		const head = line.match( /^@@ -(\d+),(\d+) \+\d+,\d+ @@$/ );
 		if ( head ) {
-			const start = Number( head[ 2 ] ) === 0 ? Number( head[ 1 ] ) : Number( head[ 1 ] ) - 1;
+			const start =
+				Number( head[ 2 ] ) === 0
+					? Number( head[ 1 ] )
+					: Number( head[ 1 ] ) - 1;
 			while ( at < start ) {
 				out.push( src[ at++ ] );
 			}
@@ -49,8 +52,18 @@ function apply( oldText: string, lines: string[] ): string {
 }
 
 const cases: Array< [ string, string, string ] > = [
-	[ 'a change in the middle', 'a\nb\nc\nd\ne\nf\ng\nh\ni\nj\n', 'a\nb\nc\nd\nE\nf\ng\nh\ni\nj\n' ],
-	[ 'two distant changes', Array.from( { length: 60 }, ( _, i ) => `l${ i }` ).join( '\n' ) + '\n', Array.from( { length: 60 }, ( _, i ) => ( i === 4 || i === 50 ? `L${ i }` : `l${ i }` ) ).join( '\n' ) + '\n' ],
+	[
+		'a change in the middle',
+		'a\nb\nc\nd\ne\nf\ng\nh\ni\nj\n',
+		'a\nb\nc\nd\nE\nf\ng\nh\ni\nj\n',
+	],
+	[
+		'two distant changes',
+		Array.from( { length: 60 }, ( _, i ) => `l${ i }` ).join( '\n' ) + '\n',
+		Array.from( { length: 60 }, ( _, i ) =>
+			i === 4 || i === 50 ? `L${ i }` : `l${ i }`
+		).join( '\n' ) + '\n',
+	],
 	[ 'a new file', '', 'one\ntwo\n' ],
 	[ 'a removed file', 'one\ntwo\n', '' ],
 	[ 'lines added at the start and the end', 'b\nc\n', 'a\nb\nc\nd\n' ],
@@ -65,7 +78,13 @@ describe( 'hunks', () => {
 	} );
 
 	it( 'writes git hunk headers', () => {
-		expect( hunks( 'a\nb\nc\n', 'a\nB\nc\n' ) ).toEqual( [ '@@ -1,3 +1,3 @@', ' a', '-b', '+B', ' c' ] );
+		expect( hunks( 'a\nb\nc\n', 'a\nB\nc\n' ) ).toEqual( [
+			'@@ -1,3 +1,3 @@',
+			' a',
+			'-b',
+			'+B',
+			' c',
+		] );
 		expect( hunks( '', 'x\n' )[ 0 ] ).toBe( '@@ -0,0 +1,1 @@' );
 	} );
 } );
@@ -84,8 +103,20 @@ describe( 'buildPatch', () => {
 	it( 'writes git headers for modified, added, removed and renamed files', () => {
 		const patch = buildPatch( [
 			file( { old: 'a\n', new: 'b\n' } ),
-			file( { path: 'new.php', status: 'added', oldPath: null, old: '', new: 'x\n' } ),
-			file( { path: 'gone.php', status: 'removed', oldPath: 'gone.php', old: 'x\n', new: '' } ),
+			file( {
+				path: 'new.php',
+				status: 'added',
+				oldPath: null,
+				old: '',
+				new: 'x\n',
+			} ),
+			file( {
+				path: 'gone.php',
+				status: 'removed',
+				oldPath: 'gone.php',
+				old: 'x\n',
+				new: '',
+			} ),
 			file( { path: 'to.php', status: 'renamed', oldPath: 'from.php' } ),
 		] );
 		expect( patch ).toContain( 'diff --git a/a.php b/a.php\n' );
@@ -96,7 +127,10 @@ describe( 'buildPatch', () => {
 	} );
 
 	it( 'lists files it cannot include instead of dropping them silently', () => {
-		const patch = buildPatch( [ file( { path: 'logo.png', kind: 'image' } ), file( { path: 'big.js', note: 'large' } ) ] );
+		const patch = buildPatch( [
+			file( { path: 'logo.png', kind: 'image' } ),
+			file( { path: 'big.js', note: 'large' } ),
+		] );
 		expect( patch ).toContain( 'logo.png' );
 		expect( patch ).toContain( 'big.js' );
 		expect( patch ).not.toContain( 'diff --git' );

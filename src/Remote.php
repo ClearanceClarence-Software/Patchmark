@@ -201,6 +201,46 @@ final class Remote {
 	}
 
 	/**
+	 * A review of one WordPress.org version of a plugin against another, both downloaded. This
+	 * is how the update log shows the full diff of an update that is already installed.
+	 *
+	 * @param string $slug WordPress.org slug.
+	 * @param string $from Older version.
+	 * @param string $to   Newer version.
+	 * @return array|WP_Error The report.
+	 */
+	public static function versions( $slug, $from, $to ) {
+		self::prepare();
+		$old = self::unpack_url( self::plugin_zip( $slug, $from ) );
+		$new = is_wp_error( $old ) ? $old : self::unpack_url( self::plugin_zip( $slug, $to ) );
+		if ( is_wp_error( $new ) ) {
+			if ( ! is_wp_error( $old ) ) {
+				self::cleanup( $old['dir'] );
+			}
+			if ( 'http_404' === $new->get_error_code() ) {
+				return new WP_Error( 'patchmark_not_org', __( 'WordPress.org no longer has one of these versions, so the full comparison can’t be shown.', 'patchmark' ), array( 'status' => 404 ) );
+			}
+			return $new;
+		}
+		try {
+			$report = Report::build(
+				array(
+					'mode'   => 'versions',
+					'old'    => $old['folder'],
+					'new'    => $new['folder'],
+					'folder' => $slug,
+				)
+			);
+		} catch ( \Throwable $e ) {
+			$report = new WP_Error( 'patchmark_build', $e->getMessage() );
+		} finally {
+			self::cleanup( $old['dir'] );
+			self::cleanup( $new['dir'] );
+		}
+		return $report;
+	}
+
+	/**
 	 * A review of an installed plugin against a download: the update WordPress has found
 	 * (update), or WordPress.org's copy of the installed version (original).
 	 *

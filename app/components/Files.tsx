@@ -3,6 +3,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 
 import type { Target } from '../App';
 import { diffLines, stats, type DiffStats } from '../lib/diff';
+import { isBuilt, summarize, type FileGroup } from '../lib/files';
 import { num } from '../lib/format';
 import type { FileEntry, Report, Status } from '../types';
 import DiffView, { type ViewMode } from './DiffView';
@@ -45,14 +46,83 @@ function writePref( key: string, value: string ) {
 	}
 }
 
+// The summary in words: "4 with code changes, 1 style, …".
+function groupText( group: FileGroup, n: number ) {
+	const count = num( n );
+	switch ( group ) {
+		case 'code':
+			return sprintf(
+				/* translators: %s: number of files */
+				__( '%s with code changes', 'patchmark' ),
+				count
+			);
+		case 'style':
+			return sprintf(
+				/* translators: %s: number of files */
+				_n( '%s style', '%s styles', n, 'patchmark' ),
+				count
+			);
+		case 'image':
+			return sprintf(
+				/* translators: %s: number of files */
+				_n( '%s image', '%s images', n, 'patchmark' ),
+				count
+			);
+		case 'text':
+			return sprintf(
+				/* translators: %s: number of files */
+				__( '%s text or data', 'patchmark' ),
+				count
+			);
+		case 'built':
+			return sprintf(
+				/* translators: %s: number of files */
+				__( '%s built or bundled', 'patchmark' ),
+				count
+			);
+		default:
+			return sprintf(
+				/* translators: %s: number of files */
+				__( '%s other', 'patchmark' ),
+				count
+			);
+	}
+}
+
+function readViewed( key: string ): Set< string > {
+	try {
+		const raw = window.sessionStorage.getItem( key );
+		const list = raw ? JSON.parse( raw ) : [];
+		return new Set( Array.isArray( list ) ? list.map( String ) : [] );
+	} catch {
+		return new Set();
+	}
+}
+
 export default function Files( {
 	report,
 	target,
+	finding,
 }: {
 	report: Report;
 	target: Target | null;
+	// "Next finding": where we are among the places the findings point at.
+	finding?: { at: number; total: number; next: () => void };
 } ) {
 	const files = report.files;
+	const built = useMemo(
+		() => files.filter( ( f ) => isBuilt( f.path ) ).length,
+		[ files ]
+	);
+	const groups = useMemo( () => summarize( files ), [ files ] );
+	// Built files are folded away unless they are all there is.
+	const [ hideBuilt, setHideBuilt ] = useState(
+		built > 0 && built < files.length
+	);
+	const viewedKey = `pmk-viewed:${ report.plugin.folder }:${ report.plugin.oldVersion }:${ report.plugin.newVersion }`;
+	const [ viewed, setViewed ] = useState< Set< string > >( () =>
+		readViewed( viewedKey )
+	);
 	const [ query, setQuery ] = useState( '' );
 	const [ inContents, setInContents ] = useState( false );
 	const [ statuses, setStatuses ] = useState< Set< Status > >( new Set() );
@@ -76,6 +146,9 @@ export default function Files( {
 			setSelected( target.path );
 			setQuery( '' );
 			setStatuses( new Set() );
+			if ( isBuilt( target.path ) ) {
+				setHideBuilt( false );
+			}
 		}
 	}, [ target ] );
 
@@ -114,6 +187,9 @@ export default function Files( {
 	const visible = useMemo(
 		() =>
 			files.filter( ( f ) => {
+				if ( hideBuilt && isBuilt( f.path ) ) {
+					return false;
+				}
 				if ( statuses.size && ! statuses.has( f.status ) ) {
 					return false;
 				}
@@ -132,7 +208,7 @@ export default function Files( {
 						( f.old ?? '' ).toLowerCase().includes( q ) )
 				);
 			} ),
-		[ files, statuses, q, inContents ]
+		[ files, statuses, q, inContents, hideBuilt ]
 	);
 
 	const tree = useMemo( () => buildTree( visible ), [ visible ] );
@@ -190,6 +266,38 @@ export default function Files( {
 		return () => document.removeEventListener( 'keydown', onKey );
 	}, [ order, selected ] );
 
+	const toggleViewed = ( path: string ) => {
+		const next = new Set( viewed );
+		const marking = ! next.has( path );
+		if ( marking ) {
+			next.add( path );
+		} else {
+			next.delete( path );
+		}
+		setViewed( next );
+		try {
+			window.sessionStorage.setItem(
+				viewedKey,
+				JSON.stringify( [ ...next ] )
+			);
+		} catch {
+			// Private windows: the marks last until the page is left.
+		}
+		// On to the next file that hasn't been looked at.
+		if ( marking ) {
+			const paths = order.map( ( f ) => f.path );
+			const from = paths.indexOf( path );
+			const to = [
+				...paths.slice( from + 1 ),
+				...paths.slice( 0, Math.max( 0, from ) ),
+			].find( ( p ) => ! next.has( p ) );
+			if ( to ) {
+				setSelected( to );
+			}
+		}
+	};
+	const viewedCount = visible.filter( ( f ) => viewed.has( f.path ) ).length;
+
 	const toggleStatus = ( s: Status ) =>
 		setStatuses( ( prev ) => {
 			const next = new Set( prev );
@@ -221,6 +329,62 @@ export default function Files( {
 
 	return (
 		<div className="pmk-files">
+			<div className="pmk-files-top">
+				<p className="pmk-files-summary">
+					<strong>
+						{ sprintf(
+							/* translators: %s: number of files */
+							_n(
+								'%s file changed:',
+								'%s files changed:',
+								files.length,
+								'patchmark'
+							),
+							num( files.length )
+						) }
+					</strong>{ ' ' }
+					{ (
+						[
+							'code',
+							'style',
+							'image',
+							'text',
+							'other',
+							'built',
+						] as FileGroup[]
+					 )
+						.filter( ( g ) => groups[ g ] > 0 )
+						.map( ( g ) => groupText( g, groups[ g ] ) )
+						.join( ', ' ) }
+					.
+					{ groups.code > 0 && groups.code < files.length && (
+						<>
+							{ ' ' }
+							{ __(
+								'The files with code changes are the ones worth reading.',
+								'patchmark'
+							) }
+						</>
+					) }
+				</p>
+				{ built > 0 && built < files.length && (
+					<label className="pmk-check" htmlFor="pmk-built">
+						<input
+							id="pmk-built"
+							type="checkbox"
+							checked={ hideBuilt }
+							onChange={ ( e ) =>
+								setHideBuilt( e.target.checked )
+							}
+						/>
+						{ sprintf(
+							/* translators: %s: number of files */
+							__( 'Hide built files (%s)', 'patchmark' ),
+							num( built )
+						) }
+					</label>
+				) }
+			</div>
 			<div className="pmk-toolbar">
 				<label className="pmk-search" htmlFor="pmk-filter">
 					<Dashicon name="search" />
@@ -337,8 +501,32 @@ export default function Files( {
 								} )
 							}
 							stats={ fileStats }
+							viewed={ viewed }
 						/>
 					) }
+					<p className="pmk-tree-foot pmk-muted">
+						{ sprintf(
+							/* translators: 1: files looked at, 2: files in the list */
+							__( '%1$s of %2$s viewed', 'patchmark' ),
+							num( viewedCount ),
+							num( visible.length )
+						) }
+						<span className="pmk-progress" role="presentation">
+							<span
+								style={ {
+									width: `${
+										visible.length
+											? Math.round(
+													( viewedCount /
+														visible.length ) *
+														100
+												)
+											: 0
+									}%`,
+								} }
+							/>
+						</span>
+					</p>
 					<p className="pmk-tree-foot pmk-muted">
 						{ sprintf(
 							/* translators: %s: number of files */
@@ -354,6 +542,51 @@ export default function Files( {
 					</p>
 				</div>
 				<div className="pmk-view">
+					{ current && (
+						<div className="pmk-viewed">
+							{ finding && finding.total > 0 && (
+								<button
+									type="button"
+									className="button pmk-next-finding"
+									onClick={ finding.next }
+								>
+									{ finding.at > 0
+										? sprintf(
+												/* translators: 1: position, 2: total */
+												__(
+													'Next finding (%1$s of %2$s)',
+													'patchmark'
+												),
+												num( finding.at ),
+												num( finding.total )
+											)
+										: sprintf(
+												/* translators: %s: number of places */
+												__(
+													'Go to findings (%s)',
+													'patchmark'
+												),
+												num( finding.total )
+											) }
+								</button>
+							) }
+							<span className="pmk-spacer" />
+							<label className="pmk-check" htmlFor="pmk-viewed">
+								<input
+									id="pmk-viewed"
+									type="checkbox"
+									checked={ viewed.has( current.path ) }
+									onChange={ () =>
+										toggleViewed( current.path )
+									}
+								/>
+								{ __(
+									'Viewed. Go to the next file.',
+									'patchmark'
+								) }
+							</label>
+						</div>
+					) }
 					{ current ? (
 						<ErrorBoundary
 							what={ __(
@@ -444,6 +677,7 @@ function TreeLevel( {
 	collapsed,
 	onToggle,
 	stats: fileStats,
+	viewed,
 }: {
 	folder: Folder;
 	depth: number;
@@ -452,6 +686,7 @@ function TreeLevel( {
 	collapsed: Set< string >;
 	onToggle: ( path: string ) => void;
 	stats: Map< string, DiffStats >;
+	viewed: Set< string >;
 } ) {
 	return (
 		<ul className="pmk-tree-level">
@@ -487,6 +722,7 @@ function TreeLevel( {
 								collapsed={ collapsed }
 								onToggle={ onToggle }
 								stats={ fileStats }
+								viewed={ viewed }
 							/>
 						) }
 					</li>
@@ -499,7 +735,9 @@ function TreeLevel( {
 						<button
 							type="button"
 							data-path={ f.path }
-							className={ `pmk-tree-file${ f.path === selected ? ' is-selected' : '' }` }
+							className={ `pmk-tree-file${
+								f.path === selected ? ' is-selected' : ''
+							}${ viewed.has( f.path ) ? ' is-viewed' : '' }` }
 							style={ { paddingLeft: 8 + depth * 14 + 18 } }
 							aria-current={
 								f.path === selected ? 'true' : undefined
@@ -515,6 +753,12 @@ function TreeLevel( {
 							<span className="pmk-tree-name">
 								{ f.path.split( '/' ).pop() }
 							</span>
+							{ viewed.has( f.path ) && (
+								<Dashicon
+									name="yes"
+									label={ __( 'Viewed', 'patchmark' ) }
+								/>
+							) }
 							{ s && ( s.added > 0 || s.removed > 0 ) && (
 								<span className="pmk-tree-stats">
 									{ s.added > 0 && (

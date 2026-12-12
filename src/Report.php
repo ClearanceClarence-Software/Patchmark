@@ -40,7 +40,7 @@ final class Report {
 	 *     Review arguments.
 	 *
 	 *     @type string $type     plugin or theme.
-	 *     @type string $mode     upload, update or integrity.
+	 *     @type string $mode     upload, update, versions (two downloads) or integrity.
 	 *     @type string $old      Folder of the installed (or original) copy.
 	 *     @type string $new      Folder of the copy that would replace it (or the installed copy).
 	 *     @type string $folder   Folder name in wp-content/plugins or wp-content/themes.
@@ -77,7 +77,7 @@ final class Report {
 		if ( 'plugin' === $type ) {
 			list( $main, $installed ) = self::installed_plugin( $folder );
 			// In the integrity check the old side is WordPress.org's copy, not the installed one.
-			if ( ! $current && 'integrity' !== $args['mode'] ) {
+			if ( ! $current && ! in_array( $args['mode'], array( 'integrity', 'versions' ), true ) ) {
 				$current = $installed;
 			}
 			if ( ! $current ) {
@@ -101,8 +101,8 @@ final class Report {
 			}
 		}
 
-		$cmp       = new Comparison( $old, $new );
-		$review    = new Review(
+		$cmp      = new Comparison( $old, $new );
+		$review   = new Review(
 			$cmp,
 			$current,
 			$uploaded,
@@ -112,10 +112,25 @@ final class Report {
 				'main' => $main,
 			)
 		);
-		$payload   = $cmp->payload();
-		$old_v     = isset( $current['Version'] ) ? (string) $current['Version'] : '';
-		$new_v     = isset( $uploaded['Version'] ) ? (string) $uploaded['Version'] : '';
-		$findings  = $review->findings();
+		$payload  = $cmp->payload();
+		$old_v    = isset( $current['Version'] ) ? (string) $current['Version'] : '';
+		$new_v    = isset( $uploaded['Version'] ) ? (string) $uploaded['Version'] : '';
+		$findings = $review->findings();
+		if ( 'plugin' === $type && '' !== $folder && 'integrity' !== $args['mode'] ) {
+			// Findings the owner set aside for this plugin become notes.
+			$findings = Ignore::apply( $folder, $findings );
+		}
+		foreach ( $findings as $i => $finding ) {
+			$findings[ $i ]['advice'] = Advice::of( (string) $finding['id'] );
+		}
+		// Where to ask the author: the plugin's forum on WordPress.org, when it is hosted there.
+		$support = '';
+		if ( 'plugin' === $type && '' !== $main ) {
+			$known = Plugin::plugins();
+			if ( isset( $known[ $main ] ) && $known[ $main ]['org'] ) {
+				$support = 'https://wordpress.org/support/plugin/' . rawurlencode( $known[ $main ]['slug'] ) . '/';
+			}
+		}
 		$api       = $review->api();
 		$changelog = 'integrity' === $args['mode'] ? null : Changelog::between( $old, $new, $old_v, $new_v );
 
@@ -131,6 +146,7 @@ final class Report {
 				'folder'     => $folder,
 				'oldVersion' => $old_v,
 				'newVersion' => $new_v,
+				'support'    => $support,
 			),
 			'counts'    => $cmp->counts(),
 			'bytes'     => array(
@@ -165,6 +181,12 @@ final class Report {
 			return array(
 				'old' => __( 'Installed', 'patchmark' ),
 				'new' => __( 'Update', 'patchmark' ),
+			);
+		}
+		if ( 'versions' === $mode ) {
+			return array(
+				'old' => __( 'Before', 'patchmark' ),
+				'new' => __( 'After', 'patchmark' ),
 			);
 		}
 		return array(

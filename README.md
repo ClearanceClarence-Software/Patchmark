@@ -14,7 +14,7 @@ The same review also covers:
 
 Reviews export as an HTML report, Markdown or a `.patch`, and there's a dark theme. **Tools › Patchmark › Guide** explains every part, and the question mark on any review starts a guided tour of it. To see it without a zip, **Tools › Patchmark › See a sample review** builds a review of a made-up plugin's update (it's also the landing page of the [Playground blueprint](.wordpress-org/blueprints/blueprint.json) behind the Live Preview button on WordPress.org).
 
-Requires WordPress 6.6+ and PHP 7.4+. Free and GPL. No settings and nothing stored; WordPress.org is contacted only when you ask for an update review or an integrity check.
+Requires WordPress 6.6+ and PHP 7.4+. Free and GPL. Nothing to set up; Update packages from WordPress.org are downloaded in the background to check them before they are installed (one checkbox turns that off); everything else that contacts WordPress.org happens only when you ask. The only data stored is the update log.
 
 <p align="center">
   <img src=".wordpress-org/screenshot-1.png" alt="The review: four serious findings, each linked to the file and line" width="900">
@@ -149,6 +149,22 @@ Removed names are the ones that break a theme, a snippet or another plugin that 
 
 **Integrity check.** Tools › Patchmark lists installed plugins. **Check all plugins** asks for one at a time (`POST patchmark/v1/integrity`): the server downloads `downloads.wordpress.org/plugin-checksums/<slug>/<version>.json` and compares every file's SHA-256 (or MD5, when that is all WordPress.org has) with it. Nothing in the plugin folder is skipped. Files that differ, files WordPress.org's copy doesn't have, and files that are missing are listed. **See what changed** downloads WordPress.org's zip of the same version and opens the regular review with WordPress.org on the left and your copy on the right. Plugins that aren't on WordPress.org, or at a version it no longer has, show as "can't check". A plugin with its own Update URI, or one WordPress.org didn't recognize at the last update check, is never looked up there, so a premium plugin isn't compared with a WordPress.org plugin that shares its folder name.
 
+**Flags before an update is installed.** `Precheck` runs after WordPress's own update check (the `wp_update_plugins` event, and when the Plugins and Updates screens load): when the stored update data holds an update that has no result yet, it schedules a single cron event 30 seconds out. The event downloads each pending package, builds the same review against the installed copy, and saves a short result in `{prefix}patchmark_checks` (one row per plugin: version, counts, findings). At most five packages or 90 seconds per run; the rest waits for the next run. Results for updates that are no longer on offer are removed.
+
+Only packages from `downloads.wordpress.org` are downloaded ahead of time; `patchmark_precheck_package` changes that per package, and `patchmark_precheck_enabled` or the checkbox under Settings turns the whole check off. The result shows in three places: the update notice on the Plugins screen (`in_plugin_update_message-{file}`), a notice on Dashboard › Updates, and the "Review update" button on Tools › Patchmark. Serious findings are emailed once per plugin version. Nothing is held back: this only warns.
+
+**Plain words.** `Advice` holds what a site owner needs that a developer doesn't: one of three verdicts for a set of findings (`ok`, `look`, `ask`: "Looks like a normal update", "Worth a look before updating", "Ask a developer before updating") and, per finding ID, when that kind of code is normal and what to do. `Report::build()` attaches the advice to every finding and, for WordPress.org plugins, the address of the plugin's support forum. The viewer shows the verdict above the findings; the flags, the widget, Site Health and the emails use `Advice::sentence()`.
+
+`Status` adds the places a site owner looks without knowing where Patchmark lives: a welcome notice shown once after activation, a dashboard widget (updates waiting, which are worth reading first, the last updates installed) and a Site Health test. `Digest` sends one summary a week when the email setting is `weekly`, and nothing in a week without updates.
+
+**Don't flag this again.** `Ignore` keeps, per plugin folder, the finding IDs the site's owner has read and accepted (`patchmark_ignored` option). `Report::build()` turns those findings into notes (`ignored: true`, `was: danger`) for that plugin, so they stop counting everywhere: the verdict, the second click before updating, the flags, the update log and the emails. Only findings about code and files can be set aside; header findings cannot.
+
+**Update log.** Most updates are never reviewed first, so every plugin and theme update is also compared as WordPress installs it. `Recorder` hooks `upgrader_source_selection` at priority 1000, the moment the new copy is unpacked and the old one is still there, builds the same review, and keeps a short record of it: versions, how the update ran (automatic, by hand, WP-CLI, uploaded zip), who ran it, the findings, the changelog entries and the list of changed files. The record is saved on `upgrader_install_package_result`, and only when the installation succeeded. Tools › Patchmark › **Update log** lists the records; `wp patchmark log` prints them.
+
+When an update has serious findings, the site's admin address gets a plain-text email with a link to the record. For plugins from WordPress.org, **See the full diff** downloads both versions again (`POST patchmark/v1/review` with `source: entry`) and opens the regular review.
+
+Recording must never get in the way of an update: every step is wrapped, a failure only means that update has no record, and nothing is sent anywhere. Records live in one table, `{prefix}patchmark_log` (the network's base prefix on multisite), at most 500 of them, without file contents. Both tables and the options (`patchmark_db`, `patchmark_notify`, `patchmark_precheck`, `patchmark_ignored`) are removed on uninstall.
+
 **WP-CLI.**
 
 ```sh
@@ -161,6 +177,13 @@ wp patchmark update akismet --fail-on=warn
 
 # Checksums, and a Markdown review with a unified diff for each changed plugin.
 wp patchmark check --all --diff
+
+# The update log, or one recorded update with its findings.
+wp patchmark log --limit=50
+wp patchmark log 12 --format=json
+
+# Check the updates on offer now; exits with 1 when one has serious findings.
+wp patchmark precheck
 ```
 
 `--format` is `table` (default), `json` (the full report, without file contents) or `markdown`. `diff` and `update` exit with status 1 when there are serious findings (`--fail-on=warn` includes "check" findings, `--fail-on=none` never fails); `check` exits with 1 when a plugin was changed.
@@ -182,7 +205,7 @@ If anything in the review throws, the upload screen shows a one-line notice and 
 
 Theme uploads work the same way, through `install_theme_overwrite_comparison`.
 
-Nothing runs on the front end. The stylesheet loads only on the upload screens and Tools › Patchmark, and the script only when there is something to show. The light or dark choice is the only thing saved, as the `patchmark_theme` user meta.
+Nothing loads on the front end. The stylesheet loads only on the upload screens and Tools › Patchmark, and the script only when there is something to show. Two filters on the upgrader are registered on every request (automatic updates run from cron), and do nothing until an update is installed. What is saved: the update log, the results of the background check, the findings set aside, two on/off settings, and the light or dark choice as the `patchmark_theme` user meta.
 
 ## Limits
 
@@ -221,11 +244,26 @@ add_filter( 'patchmark_ignore', function ( $names ) {
 } );
 ```
 
+`patchmark_record_updates` turns the update log's recording off, `patchmark_log_keep` changes how many updates are kept (500), and `patchmark_notify_recipients` changes who is emailed about an update with serious findings (an empty array sends nothing).
+
+```php
+add_filter( 'patchmark_notify_recipients', function ( $to, $record ) {
+	$to[] = 'security@example.com';
+	return $to;
+}, 10, 2 );
+```
+
 **REST routes** (all under `patchmark/v1`, for users who can `update_plugins`, except preferences):
 
 | Route | Does |
 | --- | --- |
 | `POST /review` `{plugin, source: update\|original}` | Downloads, compares and returns a review |
+| `POST /review` `{entry, source: entry}` | The full review of a recorded update of a WordPress.org plugin |
+| `GET /log` `{page, per_page}` | A page of the update log, newest first, with counts for the whole log |
+| `GET /log/<id>` | One recorded update with its findings, changelog and changed files |
+| `DELETE /log` | Empties the update log |
+| `POST /settings` `{notify?: each\|weekly\|off, precheck?: bool}` | How the admin is emailed about serious findings, and whether updates are checked in the background |
+| `POST /ignore` `{plugin, id, ignored: bool}` | Sets a finding aside for one plugin, or flags it again |
 | `POST /integrity` `{plugin}` | Checks one plugin against WordPress.org's checksums |
 | `POST /preferences` `{theme: light\|dark}` | Saves the viewer theme for the current user |
 
@@ -233,7 +271,7 @@ add_filter( 'patchmark_ignore', function ( $names ) {
 
 **Engine checks**
 
-`tests/check.php` builds an installed and an uploaded copy of a small plugin in a temporary folder (the upload with planted problems), runs the review and checks 65 results: counts, moves, whitespace, every finding type, API changes, changelog ranges, downgrades, identical copies, themes, the integrity labels and checksum comparison, the Markdown and unified diff WP-CLI prints, a hostile update that uses every hiding trick the scanner knows, who may call the REST routes, and the cleanup of temporary folders. The suspicious code is written at test time, so it never sits in the repository as PHP.
+`tests/check.php` builds an installed and an uploaded copy of a small plugin in a temporary folder (the upload with planted problems), runs the review and checks 115 results: counts, moves, whitespace, every finding type, API changes, changelog ranges, downgrades, identical copies, themes, the integrity labels and checksum comparison, the Markdown and unified diff WP-CLI prints, a hostile update that uses every hiding trick the scanner knows, who may call the REST routes, the cleanup of temporary folders, the background check of updates on offer (what is downloaded, the flags, the one email, findings set aside), and the update log with real upgrader runs (a failed update, a clean one, one with serious findings and its email, an install over an installed copy, a theme, paging, limits and the filters). The suspicious code is written at test time, so it never sits in the repository as PHP.
 
 ```bash
 wp eval-file tests/check.php
@@ -249,7 +287,7 @@ npm start          # watch build while developing
 npm run typecheck
 npm run lint:js
 npm run lint:css
-npm test           # unit tests for the diff and patch code (tests/js)
+npm test           # unit tests for the diff, patch and file-grouping code (tests/js)
 npm run zip        # build + dist/patchmark-<version>.zip
 ```
 
@@ -257,7 +295,7 @@ PHP follows the WordPress Coding Standards; `phpcs.xml.dist` is included.
 
 | Folder | What's in it |
 | --- | --- |
-| `src/` | PHP: capture and screen (`Plugin`), file listing (`Package`), comparison (`Comparison`), findings and API changes (`Review`), tokenizer scan (`CodeScan`), changelog (`Changelog`) |
+| `src/` | PHP: capture and screen (`Plugin`), file listing (`Package`), comparison (`Comparison`), findings and API changes (`Review`), tokenizer scan (`CodeScan`), changelog (`Changelog`), the update log (`Recorder`, `Log`, `Notify`), flags before installing (`Precheck`, `Ignore`), plain words and status (`Advice`, `Status`, `Digest`) |
 | `app/` | The viewer: React + TypeScript, with the diff and patch code in `app/lib` and the styles, one file per part, in `app/styles` |
 | `build/` | Compiled viewer (generated, not committed) |
 | `tests/` | Engine checks (`check.php`) and unit tests for the viewer's diff and patch code (`js/`) |

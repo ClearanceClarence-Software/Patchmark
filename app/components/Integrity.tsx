@@ -14,6 +14,44 @@ type State =
 	| { s: 'done'; r: IntegrityResult }
 	| { s: 'error'; message: string };
 
+// What the background check found in the update on offer, as a tooltip on its button.
+function flagText( flag: IntegrityPlugin[ 'flag' ] ) {
+	if ( ! flag ) {
+		return undefined;
+	}
+	if ( flag.state === 'danger' ) {
+		return sprintf(
+			/* translators: %d: number of findings */
+			_n(
+				'Patchmark found %d serious thing to read in this update.',
+				'Patchmark found %d serious things to read in this update.',
+				flag.danger,
+				'patchmark'
+			),
+			flag.danger
+		);
+	}
+	if ( flag.state === 'warn' ) {
+		return sprintf(
+			/* translators: %d: number of findings */
+			_n(
+				'Patchmark found %d thing to check in this update.',
+				'Patchmark found %d things to check in this update.',
+				flag.warn,
+				'patchmark'
+			),
+			flag.warn
+		);
+	}
+	if ( flag.state === 'clean' ) {
+		return __(
+			'Patchmark checked this update and found nothing unusual.',
+			'patchmark'
+		);
+	}
+	return undefined;
+}
+
 function errorText( err: unknown ) {
 	return err && typeof err === 'object' && 'message' in err
 		? String( ( err as { message: string } ).message )
@@ -96,7 +134,6 @@ export default function Integrity( {
 					'Installed plugins, checked against WordPress.org',
 					'patchmark'
 				) }
-				guide={ config.guide }
 			>
 				<div className="pmk-actions">
 					{ config.demo && (
@@ -231,7 +268,7 @@ export default function Integrity( {
 
 			<p className="pmk-foot">
 				{ __(
-					'Checksums are downloaded from downloads.wordpress.org when you run a check. Nothing is stored.',
+					'Checksums are downloaded from downloads.wordpress.org when you run a check. The results are not stored.',
 					'patchmark'
 				) }
 			</p>
@@ -363,7 +400,29 @@ function Row( {
 						</a>
 					) }
 					{ plugin.update && (
-						<a className="button" href={ updateUrl }>
+						<a
+							className={ `button${
+								plugin.flag?.state === 'danger'
+									? ' pmk-flagged is-danger'
+									: ''
+							}${
+								plugin.flag?.state === 'warn'
+									? ' pmk-flagged is-warn'
+									: ''
+							}` }
+							href={ updateUrl }
+							title={ flagText( plugin.flag ) }
+						>
+							{ ( plugin.flag?.state === 'danger' ||
+								plugin.flag?.state === 'warn' ) && (
+								<Dashicon
+									name={
+										plugin.flag.state === 'danger'
+											? 'warning'
+											: 'flag'
+									}
+								/>
+							) }
 							{ sprintf(
 								/* translators: %s: version */
 								__( 'Review update to %s', 'patchmark' ),

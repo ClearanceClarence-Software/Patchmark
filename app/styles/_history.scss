@@ -1,0 +1,236 @@
+// Tools › Patchmark › Update log
+
+.pmk-history-table {
+
+	td {
+		vertical-align: top;
+		line-height: 1.5;
+	}
+
+	.pmk-history-when {
+		white-space: nowrap;
+		color: var(--pmk-text-2);
+	}
+}
+
+.pmk-history-found {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+}
+
+.pmk-history-count {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-weight: 600;
+
+	.dashicons {
+		width: 16px;
+		height: 16px;
+		font-size: 16px;
+	}
+
+	&.is-danger {
+		color: var(--pmk-danger);
+	}
+
+	&.is-warn {
+		color: var(--pmk-warn);
+	}
+
+	&.is-info {
+		color: var(--pmk-info);
+	}
+}
+
+.pmk-history-empty {
+	padding: 40px 24px;
+	text-align: center;
+	color: var(--pmk-text-2);
+
+	.dashicons {
+		width: 36px;
+		height: 36px;
+		font-size: 36px;
+		color: var(--pmk-text-3);
+	}
+
+	p {
+		max-width: 56ch;
+		margin: 8px auto 0;
+	}
+
+	strong {
+		color: var(--pmk-text);
+	}
+}
+
+.pmk-history-more {
+	margin: 0;
+	padding: 12px;
+	text-align: center;
+}
+
+.pmk .pmk-history-detail td {
+	padding: 16px 20px 20px;
+}
+
+.pmk-history-body {
+	display: grid;
+	gap: 20px;
+	max-width: 110ch;
+
+	h4 {
+		margin: 0 0 8px;
+		font-size: 12px;
+		font-weight: 600;
+		color: var(--pmk-text-3);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+
+	.pmk-finding-list {
+		margin: 0;
+	}
+}
+
+.pmk-history-ref,
+.pmk-history-files code {
+	padding: 2px 6px;
+	font-family: var(--pmk-mono);
+	font-size: 12px;
+	background: var(--pmk-chip);
+	border-radius: 3px;
+	overflow-wrap: anywhere;
+}
+
+.pmk-history-version {
+	margin: 8px 0 2px;
+	font-weight: 700;
+	color: var(--pmk-text);
+}
+
+.pmk-history-notice {
+	margin: 0 0 8px;
+	padding: 8px 12px;
+	background: var(--pmk-warn-bg);
+	border: 1px solid var(--pmk-warn-line);
+	border-radius: 4px;
+}
+
+.pmk .pmk-history-lines {
+	margin: 0 0 0 18px;
+	list-style: disc;
+
+	li {
+		margin: 2px 0;
+	}
+}
+
+.pmk-history-files {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+	gap: 6px 16px;
+	margin: 0;
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0;
+		min-width: 0;
+	}
+}
+
+.pmk-history-diff {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 0;
+}
+
+.pmk-history-settings {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 16px 24px 0;
+	padding: 12px 16px;
+	background: var(--pmk-panel);
+	border: 1px solid var(--pmk-line);
+	border-radius: 6px;
+
+	label {
+		color: var(--pmk-text);
+	}
+}
+
+.pmk .pmk-danger-btn,
+.pmk .pmk-danger-btn:hover,
+.pmk .pmk-danger-btn:focus {
+	color: #fff;
+	background: var(--pmk-danger-btn);
+	border-color: var(--pmk-danger-btn);
+}
+
+@media (max-width: 782px) {
+
+	.pmk .pmk-history-table td.pmk-history-when {
+		white-space: normal;
+	}
+}
+
+// Flags from the background check of updates on offer.
+
+.pmk .button.pmk-flagged {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+
+	.dashicons {
+		width: 16px;
+		height: 16px;
+		margin: 0;
+		font-size: 16px;
+		line-height: 16px;
+	}
+
+	&.is-danger {
+		color: var(--pmk-danger);
+		border-color: var(--pmk-danger);
+	}
+
+	&.is-warn {
+		color: var(--pmk-warn);
+		border-color: var(--pmk-warn);
+	}
+}
+
+.pmk-history-settings + .pmk-history-settings {
+	margin-top: 8px;
+}
+
+// "Don't flag this again for this plugin", under a finding.
+
+.pmk-finding-ignore {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 12px;
+	margin: 8px 0 0;
+	font-size: 12px;
+
+	.button-link {
+		font-size: 12px;
+		color: var(--pmk-text-2);
+		text-decoration: underline;
+
+		&:hover,
+		&:focus {
+			color: var(--pmk-text);
+		}
+	}
+}

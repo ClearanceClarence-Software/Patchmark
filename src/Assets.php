@@ -43,7 +43,7 @@ final class Assets {
 	/**
 	 * The script, with what the viewer shows as data.
 	 *
-	 * @param string $view   review or integrity.
+	 * @param string $view   review, integrity, history or guide.
 	 * @param array  $data   Data for that view.
 	 * @param array  $config Extra settings: actions, zip label.
 	 */
@@ -64,6 +64,30 @@ final class Assets {
 				'nonce'   => wp_create_nonce( 'wp_rest' ),
 				'version' => PATCHMARK_VERSION,
 				'guide'   => current_user_can( 'update_plugins' ) ? Screen::url( array( 'view' => 'guide' ) ) : '',
+				'history' => current_user_can( 'update_plugins' ) ? Screen::url( array( 'view' => 'history' ) ) : '',
+				// The tabs across Patchmark's own screens.
+				'nav'     => current_user_can( 'update_plugins' ) ? array(
+					array(
+						'id'    => 'integrity',
+						'label' => __( 'Plugin check', 'patchmark' ),
+						'url'   => Screen::url(),
+					),
+					array(
+						'id'    => 'history',
+						'label' => __( 'Update log', 'patchmark' ),
+						'url'   => Screen::url( array( 'view' => 'history' ) ),
+					),
+					array(
+						'id'    => 'settings',
+						'label' => __( 'Settings', 'patchmark' ),
+						'url'   => Screen::url( array( 'view' => 'settings' ) ),
+					),
+					array(
+						'id'    => 'guide',
+						'label' => __( 'Guide', 'patchmark' ),
+						'url'   => Screen::url( array( 'view' => 'guide' ) ),
+					),
+				) : array(),
 			),
 			$config
 		);

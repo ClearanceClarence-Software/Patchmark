@@ -3,19 +3,33 @@
 //
 // The list is kept explicit on purpose: anything not named here (app source,
 // configs, node_modules, dotfiles) stays out of the zip.
-import { createWriteStream, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import {
+	createWriteStream,
+	existsSync,
+	mkdirSync,
+	readFileSync,
+} from 'node:fs';
 import archiver from 'archiver';
 
 const SLUG = 'patchmark';
 // The template only: translations come from translate.wordpress.org as language packs.
-const FILES = [ `${ SLUG }.php`, 'uninstall.php', 'readme.txt', `languages/${ SLUG }.pot` ];
+const FILES = [
+	`${ SLUG }.php`,
+	'uninstall.php',
+	'readme.txt',
+	`languages/${ SLUG }.pot`,
+];
 const DIRS = [ 'src', 'build', 'licenses' ];
 
 const { version } = JSON.parse( readFileSync( 'package.json', 'utf8' ) );
-const header = readFileSync( `${ SLUG }.php`, 'utf8' ).match( /Version:\s*([\d.]+)/ )?.[ 1 ];
+const header = readFileSync( `${ SLUG }.php`, 'utf8' ).match(
+	/Version:\s*([\d.]+)/
+)?.[ 1 ];
 
 if ( header !== version ) {
-	console.error( `Version mismatch: package.json says ${ version }, ${ SLUG }.php says ${ header }.` );
+	console.error(
+		`Version mismatch: package.json says ${ version }, ${ SLUG }.php says ${ header }.`
+	);
 	process.exit( 1 );
 }
 if ( ! existsSync( 'build/index.js' ) ) {

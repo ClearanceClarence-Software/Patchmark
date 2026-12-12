@@ -24,6 +24,9 @@ defined( 'ABSPATH' ) || exit;
  *
  *     # Check every installed plugin against WordPress.org's checksums.
  *     $ wp patchmark check --all
+ *
+ *     # List the updates Patchmark has recorded.
+ *     $ wp patchmark log
  */
 final class Cli {
 
@@ -284,6 +287,156 @@ final class Cli {
 		if ( 'none' !== $fail && $serious ) {
 			WP_CLI::halt( 1 );
 		}
+	}
+
+	/**
+	 * Checks the plugin updates WordPress has found, before they are installed.
+	 *
+	 * Patchmark does this in the background. This runs it now, for every update on offer, and
+	 * prints what was found. Only packages from WordPress.org are downloaded ahead of time.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--again]
+	 * : Check every update again, also the ones that already have a result.
+	 *
+	 * [--format=<format>]
+	 * : How to print the results.
+	 * ---
+	 * default: table
+	 * options:
+	 *   - table
+	 *   - json
+	 * ---
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     $ wp patchmark precheck
+	 *
+	 * @param array $args       Positional arguments.
+	 * @param array $assoc_args Options.
+	 */
+	public function precheck( $args, $assoc_args ) {
+		if ( ! Precheck::enabled() ) {
+			WP_CLI::error( 'Checking updates ahead of time is turned off under Tools > Patchmark > Update log.' );
+		}
+		if ( ! empty( $assoc_args['again'] ) ) {
+			Precheck::reset();
+		}
+		delete_site_transient( Precheck::LOCK );
+		Precheck::run( true );
+
+		$plugins = Plugin::plugins();
+		$rows    = array();
+		$serious = false;
+		foreach ( Precheck::flags() as $file => $flag ) {
+			$serious = $serious || 'danger' === $flag['state'];
+			$rows[]  = array(
+				'plugin'  => isset( $plugins[ $file ] ) ? $plugins[ $file ]['name'] : $file,
+				'update'  => $flag['version'],
+				'result'  => $flag['state'],
+				'serious' => $flag['danger'],
+				'check'   => $flag['warn'],
+			);
+		}
+		if ( isset( $assoc_args['format'] ) && 'json' === $assoc_args['format'] ) {
+			WP_CLI::line( (string) wp_json_encode( $rows, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) );
+		} elseif ( ! $rows ) {
+			WP_CLI::line( 'No plugin updates on offer.' );
+		} else {
+			WP_CLI\Utils\format_items( 'table', $rows, array( 'plugin', 'update', 'result', 'serious', 'check' ) );
+		}
+		if ( $serious ) {
+			WP_CLI::halt( 1 );
+		}
+	}
+
+	/**
+	 * Lists the updates Patchmark has recorded, newest first.
+	 *
+	 * Every plugin and theme update is compared as it installs. This prints that log.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [<id>]
+	 * : Show one update with its findings.
+	 *
+	 * [--limit=<number>]
+	 * : How many updates to list.
+	 * ---
+	 * default: 20
+	 * ---
+	 *
+	 * [--format=<format>]
+	 * : How to print the log.
+	 * ---
+	 * default: table
+	 * options:
+	 *   - table
+	 *   - json
+	 * ---
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     $ wp patchmark log --limit=50
+	 *     $ wp patchmark log 12 --format=json
+	 *
+	 * @param array $args       Positional arguments.
+	 * @param array $assoc_args Options.
+	 */
+	public function log( $args, $assoc_args ) {
+		$format = isset( $assoc_args['format'] ) && 'json' === $assoc_args['format'] ? 'json' : 'table';
+
+		if ( isset( $args[0] ) ) {
+			$entry = Log::get( (int) $args[0] );
+			if ( null === $entry ) {
+				WP_CLI::error( 'That update is not in the log.' );
+			}
+			if ( 'json' === $format ) {
+				WP_CLI::line( (string) wp_json_encode( $entry, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) );
+				return;
+			}
+			WP_CLI::line( sprintf( '%s %s → %s (%s, %s)', $entry['name'], $entry['oldVersion'], $entry['newVersion'], $entry['source'], $entry['created'] ) );
+			$rows = array();
+			foreach ( $entry['detail']['findings'] as $finding ) {
+				$rows[] = array(
+					'severity' => $finding['severity'],
+					'finding'  => $finding['title'],
+					'files'    => implode( ', ', array_slice( wp_list_pluck( $finding['refs'], 'path' ), 0, 3 ) ),
+				);
+			}
+			if ( $rows ) {
+				WP_CLI\Utils\format_items( 'table', $rows, array( 'severity', 'finding', 'files' ) );
+			} else {
+				WP_CLI::success( 'Nothing unusual found.' );
+			}
+			return;
+		}
+
+		$limit = isset( $assoc_args['limit'] ) ? max( 1, min( 100, (int) $assoc_args['limit'] ) ) : 20;
+		$items = Log::query( 1, $limit )['items'];
+		if ( 'json' === $format ) {
+			WP_CLI::line( (string) wp_json_encode( $items, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) );
+			return;
+		}
+		if ( ! $items ) {
+			WP_CLI::line( 'No updates recorded yet.' );
+			return;
+		}
+		$rows = array();
+		foreach ( $items as $item ) {
+			$rows[] = array(
+				'id'      => $item['id'],
+				'when'    => $item['created'],
+				'name'    => $item['name'],
+				'version' => $item['oldVersion'] . ' → ' . $item['newVersion'],
+				'how'     => $item['source'],
+				'serious' => $item['danger'],
+				'check'   => $item['warn'],
+				'files'   => $item['files'],
+			);
+		}
+		WP_CLI\Utils\format_items( 'table', $rows, array( 'id', 'when', 'name', 'version', 'how', 'serious', 'check', 'files' ) );
 	}
 
 	/**

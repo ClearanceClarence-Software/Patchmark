@@ -14,11 +14,13 @@ import '@fontsource/atkinson-hyperlegible-mono/latin-700.css';
 import App from './App';
 import ErrorBoundary from './components/ErrorBoundary';
 import Guide from './components/Guide';
+import History from './components/History';
+import Settings from './components/Settings';
 import Integrity from './components/Integrity';
 import Loader from './components/Loader';
 import { readCorePage, takeOver } from './lib/page';
 import { applyTheme, saveTheme, Theme, type ThemeName } from './lib/theme';
-import type { Config, IntegrityPlugin, Report } from './types';
+import type { Config, IntegrityPlugin, LogPage, Report } from './types';
 import './viewer.scss';
 
 function Root( {
@@ -55,6 +57,10 @@ const data = window.patchmarkReport;
 let view: ReactNode = null;
 if ( config.view === 'guide' ) {
 	view = <Guide config={ config } />;
+} else if ( config.view === 'settings' ) {
+	view = <Settings config={ config } />;
+} else if ( config.view === 'history' && data && 'items' in data ) {
+	view = <History config={ config } first={ data as LogPage } />;
 } else if ( config.view === 'integrity' && data && 'plugins' in data ) {
 	view = (
 		<Integrity

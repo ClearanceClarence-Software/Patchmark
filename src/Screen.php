@@ -10,7 +10,7 @@ namespace ClearanceClarence\Patchmark;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The integrity check, and the reviews of updates and of WordPress.org's originals. The page
+ * The integrity check, the update log, and the reviews of updates and of WordPress.org's originals. The page
  * itself only draws the viewer; the work happens in REST calls the viewer makes.
  */
 final class Screen {
@@ -103,6 +103,58 @@ final class Screen {
 			return;
 		}
 
+		if ( 'settings' === $view ) {
+			Assets::script(
+				'settings',
+				array(),
+				array(
+					'base'     => self::url(),
+					'mode'     => Log::notify_mode(),
+					'precheck' => Precheck::enabled(),
+					'email'    => (string) get_site_option( 'admin_email' ),
+				)
+			);
+			return;
+		}
+
+		if ( 'history' === $view ) {
+			Log::install();
+			Assets::script(
+				'history',
+				Log::query(),
+				array(
+					'base'     => self::url(),
+					'notify'   => Log::notify(),
+					'precheck' => Precheck::enabled(),
+					'entry'    => isset( $_GET['entry'] ) ? absint( wp_unslash( $_GET['entry'] ) ) : 0, // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Which record to open.
+					'email'    => (string) get_site_option( 'admin_email' ),
+				)
+			);
+			return;
+		}
+
+		$entry = isset( $_GET['entry'] ) ? absint( wp_unslash( $_GET['entry'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Which record to compare.
+		if ( 'entry' === $source && $entry > 0 ) {
+			$record = Log::get( $entry );
+			Assets::script(
+				'review',
+				array(),
+				array(
+					'fetch' => array(
+						'plugin' => '',
+						'source' => 'entry',
+						'entry'  => $entry,
+						'name'   => null !== $record ? $record['name'] : '',
+					),
+					'back'  => array(
+						'url'   => self::url( array( 'view' => 'history' ) ),
+						'label' => __( 'Back to the update log', 'patchmark' ),
+					),
+				)
+			);
+			return;
+		}
+
 		$plugins = Plugin::plugins();
 		if ( 'demo' === $source ) {
 			Assets::script(
@@ -140,7 +192,15 @@ final class Screen {
 					),
 					'update' => 'update' === $source && null !== $update && current_user_can( 'update_plugins' )
 						? array(
-							'url'   => wp_nonce_url( self_admin_url( 'update.php?action=upgrade-plugin&plugin=' . rawurlencode( $file ) ), 'upgrade-plugin_' . $file ),
+							// Not wp_nonce_url(): that escapes for HTML, and this address goes into JSON.
+							'url'   => add_query_arg(
+								array(
+									'action'   => 'upgrade-plugin',
+									'plugin'   => rawurlencode( $file ),
+									'_wpnonce' => wp_create_nonce( 'upgrade-plugin_' . $file ),
+								),
+								self_admin_url( 'update.php' )
+							),
 							'label' => sprintf(
 								/* translators: %s: version. */
 								__( 'Update to %s', 'patchmark' ),
@@ -153,15 +213,19 @@ final class Screen {
 			return;
 		}
 
-		$list = array();
+		$list  = array();
+		$flags = Precheck::flags();
 		foreach ( $plugins as $plugin ) {
 			$update = Plugin::update_for( $plugin['file'] );
+			$flag   = isset( $flags[ $plugin['file'] ] ) ? $flags[ $plugin['file'] ] : null;
 			$list[] = array(
 				'file'    => $plugin['file'],
 				'name'    => $plugin['name'],
 				'version' => $plugin['version'],
 				'update'  => null !== $update ? (string) $update->new_version : null,
 				'active'  => is_plugin_active( $plugin['file'] ),
+				// What the background check found in that update, when it has run.
+				'flag'    => null !== $update && null !== $flag ? $flag : null,
 			);
 		}
 		Assets::script(

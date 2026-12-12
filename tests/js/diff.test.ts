@@ -23,8 +23,13 @@ describe( 'splitLines', () => {
 
 describe( 'diffLines', () => {
 	it( 'finds one changed line and numbers both sides', () => {
-		const rows = diffLines( text( [ 'a', 'b', 'c' ] ), text( [ 'a', 'B', 'c' ] ) );
-		expect( rows.map( ( r ) => [ r.type, r.oldNo, r.newNo, r.text ] ) ).toEqual( [
+		const rows = diffLines(
+			text( [ 'a', 'b', 'c' ] ),
+			text( [ 'a', 'B', 'c' ] )
+		);
+		expect(
+			rows.map( ( r ) => [ r.type, r.oldNo, r.newNo, r.text ] )
+		).toEqual( [
 			[ 'equal', 1, 1, 'a' ],
 			[ 'del', 2, 0, 'b' ],
 			[ 'add', 0, 2, 'B' ],
@@ -34,8 +39,12 @@ describe( 'diffLines', () => {
 	} );
 
 	it( 'handles empty sides', () => {
-		expect( diffLines( '', text( [ 'a', 'b' ] ) ).map( ( r ) => r.type ) ).toEqual( [ 'add', 'add' ] );
-		expect( diffLines( text( [ 'a' ] ), '' ).map( ( r ) => r.type ) ).toEqual( [ 'del' ] );
+		expect(
+			diffLines( '', text( [ 'a', 'b' ] ) ).map( ( r ) => r.type )
+		).toEqual( [ 'add', 'add' ] );
+		expect(
+			diffLines( text( [ 'a' ] ), '' ).map( ( r ) => r.type )
+		).toEqual( [ 'del' ] );
 		expect( diffLines( '', '' ) ).toEqual( [] );
 	} );
 
@@ -43,7 +52,9 @@ describe( 'diffLines', () => {
 		const a = text( [ 'if (x) {', '  y();', '}' ] );
 		const b = text( [ 'if (x) {', '\t\ty( );', '}' ] );
 		expect( stats( diffLines( a, b ) ).added ).toBe( 1 );
-		expect( stats( diffLines( a, b.replace( 'y( )', 'y()' ), true ) ) ).toEqual( { added: 0, removed: 0 } );
+		expect(
+			stats( diffLines( a, b.replace( 'y( )', 'y()' ), true ) )
+		).toEqual( { added: 0, removed: 0 } );
 	} );
 
 	it( 'rebuilds both files from the rows, also past the edit limit', () => {
@@ -54,23 +65,38 @@ describe( 'diffLines', () => {
 			b.push( i % 2 ? `new ${ i }` : `old ${ i }` );
 		}
 		const rows = diffLines( text( a ), text( b ) );
-		expect( rows.filter( ( r ) => r.type !== 'add' ).map( ( r ) => r.text ) ).toEqual( a );
-		expect( rows.filter( ( r ) => r.type !== 'del' ).map( ( r ) => r.text ) ).toEqual( b );
+		expect(
+			rows.filter( ( r ) => r.type !== 'add' ).map( ( r ) => r.text )
+		).toEqual( a );
+		expect(
+			rows.filter( ( r ) => r.type !== 'del' ).map( ( r ) => r.text )
+		).toEqual( b );
 	} );
 } );
 
 describe( 'diffWords', () => {
 	it( 'marks only the words that changed', () => {
-		const result = diffWords( 'return get_option( "a" );', 'return get_site_option( "a" );' );
+		const result = diffWords(
+			'return get_option( "a" );',
+			'return get_site_option( "a" );'
+		);
 		expect( result ).not.toBeNull();
 		const [ before, after ] = result!;
-		expect( before.filter( ( p ) => p.changed ).map( ( p ) => p.text ) ).toEqual( [ 'get_option' ] );
-		expect( after.filter( ( p ) => p.changed ).map( ( p ) => p.text ) ).toEqual( [ 'get_site_option' ] );
-		expect( before.map( ( p ) => p.text ).join( '' ) ).toBe( 'return get_option( "a" );' );
+		expect(
+			before.filter( ( p ) => p.changed ).map( ( p ) => p.text )
+		).toEqual( [ 'get_option' ] );
+		expect(
+			after.filter( ( p ) => p.changed ).map( ( p ) => p.text )
+		).toEqual( [ 'get_site_option' ] );
+		expect( before.map( ( p ) => p.text ).join( '' ) ).toBe(
+			'return get_option( "a" );'
+		);
 	} );
 
 	it( 'gives up on lines with nothing in common', () => {
-		expect( diffWords( 'alpha beta gamma delta', '1 + 2 * 3 / 4 - 5' ) ).toBeNull();
+		expect(
+			diffWords( 'alpha beta gamma delta', '1 + 2 * 3 / 4 - 5' )
+		).toBeNull();
 	} );
 } );
 
@@ -82,9 +108,15 @@ describe( 'fold', () => {
 
 	it( 'folds long unchanged runs and keeps context around a change', () => {
 		const blocks = fold( rows, 3, new Set() );
-		expect( blocks.map( ( b ) => b.kind ) ).toEqual( [ 'gap', 'rows', 'gap' ] );
+		expect( blocks.map( ( b ) => b.kind ) ).toEqual( [
+			'gap',
+			'rows',
+			'gap',
+		] );
 		expect( blocks[ 0 ] ).toEqual( { kind: 'gap', from: 0, count: 17 } );
-		expect( blocks[ 1 ].kind === 'rows' && blocks[ 1 ].rows.length ).toBe( 8 );
+		expect( blocks[ 1 ].kind === 'rows' && blocks[ 1 ].rows.length ).toBe(
+			8
+		);
 	} );
 
 	it( 'opens a gap the reader expanded, or one holding a line to reveal', () => {
